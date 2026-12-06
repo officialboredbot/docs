@@ -18,6 +18,10 @@ bun run dev
 
 Run `bun run build` before opening a pull request.
 
+Public copy and commit messages use bored branding. Describe donations as
+optional support, separate from server-access payments; do not describe the
+entire bot as free.
+
 ## Community
 
 Join the [bored support server](https://discord.com/invite/UePr2KBcFY) if you
