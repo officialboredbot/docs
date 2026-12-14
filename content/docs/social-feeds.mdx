@@ -20,7 +20,7 @@ Feeds watch an account and post in a channel when it uploads a video, makes a po
 | SoundCloud | New tracks | 3 minutes |
 | Reddit | New posts in a subreddit | 5 minutes |
 | TikTok | New videos | 7 minutes |
-| X | New posts, not retweets | 10 minutes |
+| X | New posts, plus retweets if you turn them on | 10 minutes |
 | Instagram | New posts | 15 minutes |
 
 bored checks each account on a timer, so a post can take up to that long to show up. Adding a feed never posts old content: bored notes what is already there and only announces what comes after.
@@ -88,7 +88,7 @@ Every [server variable](/scripting/variables) works too.
 
 Twitch and Kick feeds post one card when the streamer goes live, with the title, category, viewers, and start time. Once the channel has been offline for 90 seconds, bored edits that card to say they **were live**, with how long they streamed and when it ended. A card you replaced with your own embed script is left as it is.
 
-## Bluesky options
+## Feed options
 
 ```text
 /feeds options feed:<feed> [option:<option>] [state:<on or off>]
@@ -96,10 +96,20 @@ Twitch and Kick feeds post one card when the streamer goes live, with the title,
 
 Leave `option` empty to see the current settings, or leave `state` empty to flip an option.
 
+### Bluesky
+
 * **Reposts**: Post the account's reposts, with the original author on top and who reposted it at the bottom. On for new feeds.
 * **Thread replies**: Post the account's replies inside its own threads. Replies to other people are never posted. Off for new feeds.
 
 Bluesky posts labeled as adult content only go to age-restricted channels. Feeds you added before options existed keep posting only the account's own posts until you change them.
+
+### X
+
+* **Retweets**: Post the account's retweets, linking the original post, with the original author on top and who retweeted it at the bottom. Off until you turn it on.
+
+```text
+,feeds options x nasa retweets on
+```
 
 ## Age-restricted content
 
