@@ -176,6 +176,36 @@ Bluesky posts labeled as adult content only go to age-restricted channels. Feeds
 ,feeds options reddit r/Python color #ff4500
 ```
 
+## Pinterest
+
+Pinterest has its own commands. It posts each new pin from an account or from a single board, checked every 5 minutes. For a board, use `username/board` or paste the board's link. The board has to be public.
+
+```text
+,pinterest add #pins pinterest
+,pinterest add #pins username/board
+```
+
+| Command | What it does |
+| --- | --- |
+| `,pinterest add channel account` | Follow an account or a board. Old pins aren't posted. |
+| `,pinterest remove channel account` | Stop a feed. |
+| `,pinterest list` | Every Pinterest feed in the server. |
+| `,pinterest embeds channel on` | Turn the default pin card on or off for a channel. |
+| `,pinterest message account message` | Set the message sent with new pins. Add `--pingable on` to let user and role mentions ping. |
+| `,pinterest message view account` | Show the current message. |
+
+Messages can use bleed's Pinterest variables, and every [server variable](/scripting/variables) works too.
+
+| Variable | Output |
+| --- | --- |
+| `{pinterest.url}` | The pin's link |
+| `{pinterest.title}` | The pin's title (possibly empty) |
+| `{pinterest.image}` | The pin's image |
+| `{pinterest.board}` | The board's name for a board feed, empty for an account |
+| `{pinterest.author}` | The account's username, or the board's owner |
+| `{pinterest.video}` | Always empty, because Pinterest's feed doesn't include videos |
+| `{pinterest.author.avatar}` | Always empty, because Pinterest's feed doesn't include it |
+
 ## Age-restricted content
 
 Images from NSFW posts are hidden outside age-restricted channels, and an NSFW subreddit can only be added to an age-restricted channel.
