@@ -1,0 +1,117 @@
+---
+title: Last.fm
+description: Link your Last.fm account, show what you're listening to, and track who knows which artist.
+section: Miscellaneous
+icon: musical-note
+---
+
+Last.fm keeps a record of what you listen to. Connect it to bored and your now-playing card, your scrobble counts, and your server's artist rankings all come from it.
+
+Every command works with `lastfm`, or the shorter `lf` and `fm`. Running `,lastfm` on its own shows what you're listening to.
+
+## Link your account
+
+| Command | What it does |
+| --- | --- |
+| `/fm login` | bored DMs you a link to authorize your Last.fm account. The link finishes the connection on its own. |
+| `/fm logout` | Unlinks your account from bored. |
+| `/fm update` | Rebuilds the stored copy of your library, which powers `whoknows`, crowns, recommendations, and scoreboards. |
+
+The library is stored so server ranking commands don't have to fetch every member's history on each use. Run `/fm update` after a big change, or if your plays look out of date. Last.fm syncs from Spotify on its own schedule, so a track can appear here slightly later than it plays.
+
+## Now playing
+
+```text
+,lastfm now [member]
+```
+
+Leave `member` empty for your own track, or name someone to see theirs. It shows **Now playing** when the track is playing right now, and **Last played** with the time when it isn't.
+
+You can make the card your own:
+
+* **Color**: `,lastfm color #658a95` sets the card's accent, and `,lastfm color off` clears it.
+* **Mode**: `,lastfm mode` picks `default`, `compact`, `minimal`, or `custom`. An invalid mode shows the current one instead of changing it.
+* **Custom layout**: `,lastfm embed <script>` writes your own card, then `,lastfm mode custom` uses it. See [Scripting](/scripting/embeds) for the syntax.
+* **Your own album art**: `,lastfm artwork Artist - Album https://example.com/cover.png` replaces an album's cover for you, and `,lastfm artwork Artist - Album remove` goes back to Last.fm's. Leave the album off to use your current track. The link has to be a real PNG, JPEG, GIF, or WebP image, and Discord attachment links are refused because they expire.
+
+## Server rankings
+
+These are per server and need your server to have members who linked Last.fm. They use the stored library, so they're instant.
+
+| Command | What it does |
+| --- | --- |
+| `,lastfm whoknows [artist]` | Who in the server listens to an artist the most. No artist means whoever is playing now. |
+| `,lastfm wktrack [track]` | The same for one track. |
+| `,lastfm wkalbum [album]` | The same for one album. |
+| `,lastfm crowns` | The artists the server listens to most, and who holds each one. |
+| `,lastfm mostcrowns` | The members holding the most crowns. |
+| `,lastfm crown [artist]` | The current holder of an artist's crown and recent steals. |
+| `,lastfm scoreboard` | Members ranked by total scrobbles. |
+| `,lastfm playing` | Who in the server is listening right now. |
+| `,lastfm recommendation` | An artist to try, based on the server's listening. |
+
+Crowns are awarded from `whoknows` winners. If a server has no crowns yet, bored seeds them from members' top artists the first time you ask.
+
+`,lastfm globalwhoknows`, `globalwktrack`, and `globalwkalbum` do the same thing across every server bored is in, and `,lastfm globalboard` ranks every linked member.
+
+## Your stats
+
+| Command | What it does |
+| --- | --- |
+| `,lastfm count` | Your total scrobbles, and today's. |
+| `,lastfm plays [artist]` | How many times you've played an artist. |
+| `,lastfm playstrack`, `,lastfm playsalbum`, `,lastfm playsall` | Plays for a track, an album, or everything you've listened to. |
+| `,lastfm topartists`, `toptracks`, `topalbums` | Your top artists, tracks, and albums. |
+| `,lastfm toptentracks`, `toptenalbums` | Your top ten. |
+| `,lastfm recent` | Your recent tracks. |
+| `,lastfm favorites` | Your loved tracks. |
+| `,lastfm streak` | Your current listening streak. |
+| `,lastfm taste` | How your taste compares with someone else's. |
+| `,lastfm milestone` | Your next scrobble milestone. |
+| `,lastfm overview` | A summary of your library. |
+| `,lastfm collage` | A grid of your top albums. |
+
+`,lastfm recentfor` takes an artist. The top and plays commands accept a member and a period too: `,lastfm topartists @user 1m`, where the period is `overall`, `7d`, `1m`, `3m`, `6m`, or `12m`.
+
+## Looking things up
+
+`,lastfm artist`, `,lastfm album`, `,lastfm track`, and `,lastfm cover` take a name, or default to what you're playing now. `,lastfm cover` shows an album's artwork, and says when it's your own override. `,lastfm whois` shows a member's profile card, and `,lastfm lyrics` finds the lyrics for a track.
+
+## Writing to Last.fm
+
+| Command | What it does |
+| --- | --- |
+| `,lastfm love [track]` | Loves a track, or the one you're playing. |
+| `,lastfm unlove [track]` | Removes a love. |
+| `,lastfm scrobble [track]` | Adds a scrobble. |
+
+These use your linked account, so they change your real Last.fm profile.
+
+## Custom commands and reactions
+
+Members can set their own trigger for a now-playing card, so `,np` can be personal:
+
+```text
+,lastfm customcommand <trigger>
+,lastfm customcommand public <trigger>
+,lastfm customcommand list
+,lastfm customcommand remove <member>
+,lastfm customcommand reset
+,lastfm customcommand cleanup
+,lastfm customcommand blacklist <member>
+```
+
+Triggers are private by default. Marking one public lets every member use it, and a member's own trigger always wins over a public one. Running `,lastfm customcommand` with no trigger shows yours, and `off` clears it. `cleanup` removes triggers whose owner left the server, and `blacklist` stops a member from using public triggers.
+
+Reactions are added to now-playing cards:
+
+* `,lastfm react <upvote> <downvote>` sets the server's pair, and needs **Manage Server**.
+* `,lastfm customreactions <upvote> <downvote>` sets yours.
+
+Both show the current pair when called with no emojis, and `off` clears them.
+
+`,lastfm hide <member>` hides someone from `whoknows` results for everyone, and `,lastfm hide list` shows who's hidden.
+
+## Slash commands
+
+`/fm` has the everyday commands: `now`, `whois`, `recent`, `plays`, `artist`, `album`, `track`, `cover`, `love`, `unlove`, `scrobble`, `login`, `logout`, `update`, `topartists`, `toptracks`, and `topalbums`. Server and personal settings live under `/fm server` and `/fm settings`, which includes `artwork`.
