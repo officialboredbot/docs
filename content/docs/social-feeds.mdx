@@ -19,7 +19,7 @@ Feeds watch an account and post in a channel when it uploads a video, makes a po
 | YouTube | New videos and Shorts | 90 seconds | 45 |
 | SoundCloud | New tracks, plus albums, EPs and singles | 3 minutes | 35 |
 | Reddit | New posts in a subreddit | 5 minutes | 10 |
-| TikTok | New videos, plus live streams if you turn them on | 7 minutes (streams every 90 seconds) | 5 |
+| TikTok | New videos, plus live streams and stories if you turn them on | 7 minutes (streams every 90 seconds) | 5 |
 | X | New posts, plus retweets if you turn them on | 10 minutes | 8 |
 | Instagram | New posts | 15 minutes | 5 |
 
@@ -152,6 +152,12 @@ Bluesky posts labeled as adult content only go to age-restricted channels. Feeds
 
 ```text
 ,feeds options tiktok khaby.lame live on
+```
+
+* **Stories**: Post the account's stories while they're up, oldest first, with the story's first photo or video cover and when it ends. Each story is posted once, and the card links to the account's page because a story has no lasting link of its own. Off until you turn it on. Turning it on posts the stories that are still up, up to 5 at a time.
+
+```text
+,feeds options tiktok khaby.lame stories on
 ```
 
 ### Reddit
