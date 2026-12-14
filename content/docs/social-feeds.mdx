@@ -54,7 +54,7 @@ The account can be a username, a handle, a subreddit, or a profile link. Leave `
 
 | Command | What it does |
 | --- | --- |
-| `/feeds manage` | One menu to browse every feed, preview or remove one, and add a new one with a form. |
+| `/feeds manage` | One menu to browse every feed, preview or remove one, add a new one with a form, and change a feed's **Message** or **Options** in place. |
 | `/feeds list` | Every feed in the server. A feed bored can't reach, or can't post in, gets a warning line. |
 | `/feeds remove feed` | Stop a feed. Pick it from the list as you type. |
 | `/feeds test feed` | Preview a feed with the account's latest post, or a sample stream if the channel is offline. |
@@ -113,7 +113,7 @@ Twitch and Kick feeds post one card when the streamer goes live, with the title,
 /feeds options feed:<feed> [option:<option>] [state:<on or off>] [value:<color>]
 ```
 
-Leave `option` empty to see the current settings, or leave `state` empty to flip an option.
+Leave `option` empty to see the current settings, or leave `state` empty to flip an option. You can also pick the feed in `/feeds manage` and press **Options** to tick the ones you want on in one go.
 
 ### Every platform
 
@@ -187,7 +187,7 @@ Pinterest has its own commands. It posts each new pin from an account or from a 
 
 | Command | What it does |
 | --- | --- |
-| `,pinterest manage` | One menu to browse, add, and remove Pinterest feeds. Alias: `,pinterest menu`. |
+| `,pinterest manage` | One menu to browse, add, and remove Pinterest feeds, and change a feed's **Message** (and whether its mentions ping) or its channel's **Embeds**. Alias: `,pinterest menu`. |
 | `,pinterest add channel account` | Follow an account or a board. Old pins aren't posted. |
 | `,pinterest remove channel account` | Stop a feed. |
 | `,pinterest list` | Every Pinterest feed in the server. |
