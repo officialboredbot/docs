@@ -1,0 +1,146 @@
+---
+title: Command Access
+description: Turn commands off in channels, limit them to certain roles or channels, and make bored ignore members.
+section: Server Security
+icon: lock-closed
+---
+
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+
+Command access rules decide where and by whom bored's commands can run. They cover both `,command` and `/command` for nearly every command.
+
+<Callout title="Owners and admins are exempt">
+The server owner and members with **Administrator** skip disable and restrict rules, so you can't lock yourself out.
+</Callout>
+
+## Disable a command
+
+Turn a command off for one channel, a whole category, a role, or a single member. Pick exactly one target.
+
+<Tabs items={["Syntax", "Example", "Everywhere"]}>
+  <Tab>
+
+```text
+/disablecommand set command:<command> [channel:<channel>] [category:<category>] [role:<role>] [member:<member>]
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/disablecommand set command:fm channel:#general
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/disablecommand all command:fm
+```
+
+  </Tab>
+</Tabs>
+
+Turn it back on with the same target:
+
+```text
+/enablecommand set command:fm channel:#general
+/enablecommand all command:fm
+```
+
+### Review and copy rules
+
+<Tabs items={["List", "Copy"]}>
+  <Tab>
+
+```text
+/disablecommand list
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/disablecommand copy old_target:#general new_target:#general-2
+```
+
+Copies every disabled command from one channel or category to another, which is handy after cloning a channel.
+
+  </Tab>
+</Tabs>
+
+## Restrict a command
+
+A restriction is an allowlist. Once a command has one, only the roles and channels you add can use it.
+
+<Tabs items={["Role", "Channel", "Remove", "List"]}>
+  <Tab>
+
+```text
+/settings restrictcommand add command:ban role:@Moderators
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/settings restrictcommand add command:fm channel:#music
+```
+
+Pick a category to add every channel in it.
+
+  </Tab>
+  <Tab>
+
+```text
+/settings restrictcommand remove command:ban role:@Moderators
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/settings restrictcommand list [command:ban]
+```
+
+  </Tab>
+</Tabs>
+
+A role on a command's allowlist can still use it in channels where the command is disabled. Clear every restriction with `/settings restrictcommand reset`.
+
+## Ignore members
+
+Make bored stop replying to someone in this server:
+
+<Tabs items={["Ignore", "Unignore", "List"]}>
+  <Tab>
+
+```text
+/ignore add member:@member
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/ignore remove member:@member
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/ignore list
+```
+
+  </Tab>
+</Tabs>
+
+## Permissions
+
+| Commands | Who can use them |
+| --- | --- |
+| `/disablecommand`, `/enablecommand` | Manage Channels |
+| `/settings restrictcommand`, `/ignore` | Manage Server |
+
+To let staff manage bored without giving them the real Discord permission, see [Fake Permissions](/fake-permissions).
