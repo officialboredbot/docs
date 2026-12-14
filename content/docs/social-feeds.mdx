@@ -21,7 +21,7 @@ Feeds watch an account and post in a channel when it uploads a video, makes a po
 | Reddit | New posts in a subreddit | 5 minutes | 10 |
 | TikTok | New videos, plus live streams and stories if you turn them on | 7 minutes (streams every 90 seconds) | 5 |
 | X | New posts, plus retweets if you turn them on | 10 minutes | 8 |
-| Instagram | New posts | 15 minutes | 5 |
+| Instagram | New posts, plus stories if you turn them on | 15 minutes | 5 |
 
 bored checks each account on a timer, so a post can take up to that long to show up. Adding a feed never posts old content: bored notes what is already there and only announces what comes after.
 
@@ -158,6 +158,14 @@ Bluesky posts labeled as adult content only go to age-restricted channels. Feeds
 
 ```text
 ,feeds options tiktok khaby.lame stories on
+```
+
+### Instagram
+
+* **Stories**: Post the account's stories while they're up, oldest first, with the story's picture or video cover and when it ends. Each story is posted once, and the card links to the account's stories page. Off until you turn it on. Turning it on posts the stories that are still up, up to 5 at a time. Stories need bored's Instagram login, so a failed story check never holds back the account's posts.
+
+```text
+,feeds options instagram natgeo stories on
 ```
 
 ### Reddit
