@@ -17,7 +17,7 @@ Feeds watch an account and post in a channel when it uploads a video, makes a po
 | Kick | A streamer goes live | 1 minute | 45 |
 | Bluesky | New posts, plus reposts and thread replies | 1 minute | 45 |
 | YouTube | New videos and Shorts | 90 seconds | 45 |
-| SoundCloud | New tracks | 3 minutes | 35 |
+| SoundCloud | New tracks, plus albums, EPs and singles | 3 minutes | 35 |
 | Reddit | New posts in a subreddit | 5 minutes | 10 |
 | TikTok | New videos, plus live streams if you turn them on | 7 minutes (streams every 90 seconds) | 5 |
 | X | New posts, plus retweets if you turn them on | 10 minutes | 8 |
@@ -136,6 +136,14 @@ Bluesky posts labeled as adult content only go to age-restricted channels. Feeds
 
 ```text
 ,feeds options x nasa retweets on
+```
+
+### SoundCloud
+
+* **Albums**: Post the artist's new albums, EPs and singles as one card with the cover, the type and the track count. The tracks that came out with an album aren't posted on top of it. On for new feeds. Feeds you added before this option existed keep posting only tracks until you turn it on, and turning it on doesn't post old releases. The card uses the same SoundCloud variables as a track, with `{sc.url}` linking the album.
+
+```text
+,feeds options soundcloud flume albums on
 ```
 
 ### TikTok
