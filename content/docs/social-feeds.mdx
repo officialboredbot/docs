@@ -110,7 +110,7 @@ Twitch and Kick feeds post one card when the streamer goes live, with the title,
 ## Feed options
 
 ```text
-/feeds options feed:<feed> [option:<option>] [state:<on or off>]
+/feeds options feed:<feed> [option:<option>] [state:<on or off>] [value:<color>]
 ```
 
 Leave `option` empty to see the current settings, or leave `state` empty to flip an option.
@@ -152,6 +152,14 @@ Bluesky posts labeled as adult content only go to age-restricted channels. Feeds
 
 ```text
 ,feeds options tiktok khaby.lame live on
+```
+
+### Reddit
+
+* **Embed color**: Give the subreddit's card its own color, as a hex code like `#ff4500` or a name like `orange`. Use `reset` to go back to no color. It only colors bored's default card; an [embed script](/scripting/embeds) keeps its own color.
+
+```text
+,feeds options reddit r/Python color #ff4500
 ```
 
 ## Age-restricted content
