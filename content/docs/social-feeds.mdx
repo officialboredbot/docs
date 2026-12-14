@@ -84,6 +84,24 @@ Plain text is sent above the default card. An [embed script](/scripting/embeds) 
 
 Every [server variable](/scripting/variables) works too.
 
+### Messages from bleed
+
+A feed message you copied from bleed works as written. These variables are filled in the same way bleed fills them. A value that isn't available is left empty.
+
+| Platform | Variables |
+| --- | --- |
+| YouTube | `{youtube.video.url}`, `{youtube.video.title}`, `{youtube.video.thumbnail_url}`, `{youtube.video.created_at}`, `{youtube.channel.name}`, `{youtube.channel.url}`, `{youtube.channel.id}` |
+| Twitch | `{twitch.url}`, `{twitch.name}`, `{twitch.title}`, `{twitch.game}`, `{twitch.viewers}`, `{twitch.thumbnail}`, `{twitch.avatar}` |
+| Kick | `{kick.url}`, `{kick.name}`, `{kick.title}`, `{kick.thumbnail}`, `{kick.avatar}` |
+| X | `{x.url}`, `{x.text}`, `{x.author}`, `{x.author.avatar}`, `{x.image}`, `{x.created_at}`, `{x.quote.author}`, `{x.quote.text}` |
+| TikTok | `{tiktok.url}`, `{tiktok.caption}`, `{tiktok.image}`, `{tiktok.author}`, `{tiktok.author.name}`, `{tiktok.author.avatar}`, `{tiktok.views}`, `{tiktok.likes}`, `{tiktok.created_at}` |
+| Instagram | `{instagram.url}`, `{instagram.caption}`, `{instagram.image}`, `{instagram.author}`, `{instagram.author.name}`, `{instagram.author.avatar}`, `{instagram.created_at}` |
+| Reddit | `{reddit.url}`, `{reddit.title}`, `{reddit.text}`, `{reddit.subreddit}`, `{reddit.author}`, `{reddit.image}`, `{reddit.created_at}` |
+| SoundCloud | `{sc.title}`, `{sc.url}`, `{sc.id}`, `{sc.artwork.url}`, `{sc.author.name}`, `{sc.author.username}`, `{sc.author.full_name}`, `{sc.author.icon_url}`, `{sc.plays}`, `{sc.created_at}` |
+| Bluesky | `{bluesky.url}`, `{bluesky.text}`, `{bluesky.author}`, `{bluesky.author.name}`, `{bluesky.author.avatar}`, `{bluesky.image}`, `{bluesky.created_at}`, `{bluesky.quote.author}`, `{bluesky.quote.text}`, `{bluesky.reposter}` |
+
+Dates are in UTC, like `2026-11-20 18:30:00`. For a repost or retweet, the author variables are the account that wrote the original post.
+
 ## Live streams
 
 Twitch and Kick feeds post one card when the streamer goes live, with the title, category, viewers, and start time. Once the channel has been offline for 90 seconds, bored edits that card to say they **were live**, with how long they streamed and when it ended. A card you replaced with your own embed script is left as it is.
