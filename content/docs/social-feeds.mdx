@@ -191,9 +191,17 @@ Pinterest has its own commands. It posts each new pin from an account or from a 
 | `,pinterest add channel account` | Follow an account or a board. Old pins aren't posted. |
 | `,pinterest remove channel account` | Stop a feed. |
 | `,pinterest list` | Every Pinterest feed in the server. |
-| `,pinterest embeds channel on` | Turn the default pin card on or off for a channel. |
+| `,pinterest embeds channel on` | Turn the default pin card on or off for a channel. With it off, the pin is uploaded as a file with your message, or with its link if there's no message. |
 | `,pinterest message account message` | Set the message sent with new pins. Add `--pingable on` to let user and role mentions ping. |
+| `,pinterest message account --pingable on` | Turn pings on or off without retyping the message. |
+| `,pinterest message account reset` | Remove the message and go back to the default card. |
 | `,pinterest message view account` | Show the current message. |
+
+The message works like bleed's:
+
+- Plain text is sent above the card.
+- An [embed](/scripting/embeds) or [components](/scripting/components) script replaces the card and is the whole post. A script with a mistake is refused before it's saved.
+- If Discord won't take the message, the pin is still posted with the default card, so a feed never gets stuck.
 
 Messages can use bleed's Pinterest variables, and every [server variable](/scripting/variables) works too.
 
@@ -201,7 +209,7 @@ Messages can use bleed's Pinterest variables, and every [server variable](/scrip
 | --- | --- |
 | `{pinterest.url}` | The pin's link |
 | `{pinterest.title}` | The pin's title (possibly empty) |
-| `{pinterest.image}` | The pin's image |
+| `{pinterest.image}` | The pin's image, 736 pixels wide |
 | `{pinterest.board}` | The board's name for a board feed, empty for an account |
 | `{pinterest.author}` | The account's username, or the board's owner |
 | `{pinterest.video}` | Always empty, because Pinterest's feed doesn't include videos |
