@@ -19,7 +19,7 @@ Feeds watch an account and post in a channel when it uploads a video, makes a po
 | YouTube | New videos and Shorts | 90 seconds | 45 |
 | SoundCloud | New tracks | 3 minutes | 35 |
 | Reddit | New posts in a subreddit | 5 minutes | 10 |
-| TikTok | New videos | 7 minutes | 5 |
+| TikTok | New videos, plus live streams if you turn them on | 7 minutes (streams every 90 seconds) | 5 |
 | X | New posts, plus retweets if you turn them on | 10 minutes | 8 |
 | Instagram | New posts | 15 minutes | 5 |
 
@@ -127,6 +127,14 @@ Bluesky posts labeled as adult content only go to age-restricted channels. Feeds
 
 ```text
 ,feeds options x nasa retweets on
+```
+
+### TikTok
+
+* **Live streams**: Post a live card when the account goes live, and update it when the stream ends. bored checks for a stream every 90 seconds while this is on. Off until you turn it on.
+
+```text
+,feeds options tiktok khaby.lame live on
 ```
 
 ## Age-restricted content
