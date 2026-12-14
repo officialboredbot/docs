@@ -1,0 +1,77 @@
+---
+title: Lookups & Reminders
+description: Look up members, servers, roles, and invites, check local times, and set reminders.
+section: Miscellaneous
+icon: magnifying-glass
+---
+
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+
+Lookups are their own slash commands, so you can type `/avatar` or `/serverinfo` directly instead of digging through a group.
+
+## Use them anywhere
+
+These work in servers, in DMs with bored, and in any chat once you add bored to your account (**Add App** on bored's profile, then **Add to My Apps**):
+
+| Command | What it does |
+| --- | --- |
+| `/avatar [user] [server]` | Show someone's avatar. Add `server:on` for their server avatar. |
+| `/banner [user] [server]` | Show someone's banner. Add `server:on` for their server banner. |
+| `/userinfo [user]` | Profile card with badges, dates, and roles. |
+| `/hex [target] [attachment] [message]` | Pull a color from an image, an avatar, or an embed (`message:` takes a message link). |
+| `/timezone view [user]` | Someone's local time. Leave `user` empty for yours. |
+| `/timezone set location` | Save your timezone, like `New York` or `Europe/London`. |
+| `/remind add duration reminder [every]` | Set a reminder, like `duration:2h reminder:stretch`. Add `every:1d` to repeat it. |
+| `/remind list` and `/remind remove reminder` | See and cancel your reminders. |
+| `/inviteinfo code` | Look up a server invite. |
+| `/ping`, `/uptime`, `/about`, `/invite` | Check on bored, or get a link to add it. |
+| `/dictionary word` and `/urban word` | Dictionary and Urban Dictionary definitions. |
+
+## Server lookups
+
+These need a server, so they only show up inside one:
+
+| Command | What it does |
+| --- | --- |
+| `/serverinfo` | Server card with the icon, banner, and splash. Its **More about this server** dropdown opens the roles, emojis, boosters, lost boosters, and bots privately. |
+| `/roleinfo role` | Role card with its color, members, and permissions. |
+| `/channelinfo [channel]` | Channel card. Defaults to the channel you're in. |
+| `/membercount` | Members, humans, and bots. |
+| `/members role` | Everyone who has a role. |
+| `/roles [member]` | Every role in the server, or one member's roles. |
+| `/seen member` | When a member was last active. |
+| `/permissions [member]` | A member's server permissions. Defaults to you. |
+| `/joins [duration] [members]` | Members who joined recently, newest first. Defaults to the last 24 hours of humans. |
+| `/banlist` | Banned users. |
+| `/timezone list` | Saved timezones for members of the server. |
+
+## Reminders
+
+<Tabs items={["One time", "Repeating", "List & remove"]}>
+  <Tab>
+
+```text
+/remind add duration:30m reminder:take the pizza out
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/remind add duration:1d reminder:drink water every:1d
+```
+
+Repeating reminders must be at least 1 minute apart and keep going until you remove them.
+
+  </Tab>
+  <Tab>
+
+```text
+/remind list
+/remind remove reminder:1
+```
+
+`reminder` autocompletes from your saved reminders.
+
+  </Tab>
+</Tabs>

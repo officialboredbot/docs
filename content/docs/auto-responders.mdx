@@ -58,6 +58,18 @@ By default, triggers use **strict match** (the full message must match exactly).
   </Tab>
 </Tabs>
 
+## Manage from one menu
+
+Open a menu that lists every trigger in the server:
+
+```text
+/autoresponder manage
+```
+
+* Pick a trigger from the dropdown, then press **View** to see its full response or **Remove** to delete it. Removing asks you to press **Confirm**.
+* Press **Add** to open a form with a full-size response box, which is easier than fitting a long embed script into one slash option. Flags like `--reply` and `--not_strict` work at the end of the response.
+* Only you can use the menu, and only you see its replies. It uses the same permission checks as the commands.
+
 ## Remove or reset triggers
 
 <Tabs items={["Remove single", "Reset all"]}>

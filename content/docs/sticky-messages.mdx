@@ -1,0 +1,85 @@
+---
+title: Sticky Messages
+description: Keep a message pinned to the bottom of a channel so new members always see it.
+section: Server Configuration
+icon: bookmark
+---
+
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+
+A sticky message stays at the bottom of a channel. When someone posts, bored waits a moment for the conversation to settle, deletes its previous copy, and sends the sticky message again. Busy channels wait a little longer so the sticky message doesn't spam the chat.
+
+Each channel can have one sticky message. Setting a new one replaces the old one.
+
+## Add a sticky message
+
+<Tabs items={["Syntax", "Example"]}>
+  <Tab>
+
+```text
+/messages stickymessage add channel:<channel> message:<text or embed script> [pingable:<on or off>] [ignore_bots:<on or off>]
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/messages stickymessage add channel:#selfies message:Read the rules before posting!
+```
+
+  </Tab>
+</Tabs>
+
+The message can be plain text or an [embed script](/scripting/embeds), and it supports [variables](/scripting/variables).
+
+### Options
+
+* **Pings (`pingable`)**: Lets the sticky message ping the roles and members it mentions. It never pings `@everyone` or `@here`. Off by default.
+* **Ignore bots (`ignore_bots`)**: Skips reposting when a bot posts in the channel. On by default.
+
+Change either one later without retyping the message:
+
+```text
+/messages stickymessage pingable channel:#selfies state:on
+/messages stickymessage ignorebots channel:#selfies state:off
+```
+
+## Manage from one menu
+
+Open a menu that lists every sticky message in the server:
+
+```text
+/messages stickymessage manage
+```
+
+Pick a channel from the dropdown to **View** or **Remove** its sticky message, or press **Add** to set one with a channel picker and a full-size message box. Removing asks you to press **Confirm**. Only you can use the menu, and it uses the same permission checks as the commands.
+
+## View and remove
+
+<Tabs items={["View", "List", "Remove"]}>
+  <Tab>
+
+```text
+/messages stickymessage view channel:#selfies
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/messages stickymessage list
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/messages stickymessage remove channel:#selfies
+```
+
+  </Tab>
+</Tabs>
+
+## Permissions
+
+Sticky message commands need **Manage Server**. bored needs **View Channel**, **Send Messages**, and **Embed Links** in the channel to keep reposting.

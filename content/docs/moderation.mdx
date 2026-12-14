@@ -1,6 +1,6 @@
 ---
 title: Moderation
-description: Set up bored's jail, modlog, and mute-role systems before using moderation commands.
+description: Set up bored's jail, modlog, and mute-role systems, then punish, release, and lock down from slash commands.
 section: Server Security
 icon: gavel
 ---
@@ -10,6 +10,8 @@ import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
 bored provides a fast, full-featured moderation engine including instant timeouts, temporary jails, image/reaction mutes, hardbans, audit logs, and customizable punishment DMs.
 
+Actions you take every day are their own commands (`/ban`, `/kick`, `/warn`). Actions that come in pairs are grouped by verb, so starting and ending a punishment live side by side: `/timeout add` and `/timeout remove`, `/jail add` and `/jail remove`. Channel tools live under `/channel`.
+
 ## First-time setup
 
 <Steps>
@@ -17,10 +19,10 @@ bored provides a fast, full-featured moderation engine including instant timeout
     This creates the base jail system for the server.
 
 ```text
-/setup system:jail
+/setup system:moderation
 ```
 
-    bored creates or reuses `Jailed`, `#jail`, and `#jail-log`, and points the modlog channel at `#jail-log`.
+    bored creates or reuses `Jailed`, `#jail`, and `#jail-log`, and points the modlog channel at `#jail-log`. `moderation` is the default, so `/setup` on its own does the same thing.
   </Step>
   <Step title="Configure mute roles">
     This creates the saved roles used by bored's image mute and reaction mute commands.
@@ -41,78 +43,136 @@ bored provides a fast, full-featured moderation engine including instant timeout
   <Tab>
 
 ```text
-/ban member:@member [delete_history:1d] [reason:violating rules] [silent:true]
+/ban member:@member [delete_history:1d] [reason:violating rules] [silent:on]
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/ban member:@member hard:true [reason:persistent raider]
+/ban member:@member hard:on [reason:persistent raider]
 ```
 
-Hardbanning immediately re-bans the member if anyone attempts to unban them in the future.
+Hardbanning immediately re-bans the member if anyone attempts to unban them in the future. Use `/ban view_hardbans:on` to list every hardbanned user.
 
   </Tab>
   <Tab>
 
 ```text
-/unban member:@user [reason:appeal accepted]
+/unban user:@user [reason:appeal accepted]
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/unban unbanall:true
+/unban all:on
 ```
+
+Unbanning everyone runs in the background. Stop it early with `/unban cancel:on`.
 
   </Tab>
 </Tabs>
 
-### Kick
+### Kick, Softban & Tempban
+
+<Tabs items={["Kick", "Softban", "Tempban"]}>
+  <Tab>
 
 ```text
-/kick member:@member [reason:disruptive behavior] [silent:true]
+/kick member:@member [reason:disruptive behavior] [silent:on]
 ```
+
+  </Tab>
+  <Tab>
+
+```text
+/softban member:@member [delete_history:1d] [reason:spam]
+```
+
+A softban bans and immediately unbans the member, which clears their recent messages without keeping them out.
+
+  </Tab>
+  <Tab>
+
+```text
+/tempban member:@member duration:7d [reason:cooling off]
+```
+
+  </Tab>
+</Tabs>
 
 ### Timeout
 
 Apply Discord's native timeout to temporarily mute and restrict a member.
 
-<Tabs items={["Syntax", "Example"]}>
+<Tabs items={["Add", "Remove", "List", "Clear all"]}>
   <Tab>
 
 ```text
-/timeout member:<user> [duration:<duration>] [reason:<reason>] [silent:<true or false>]
+/timeout add member:@member [duration:1h] [reason:excessive toxicity] [silent:on]
+```
+
+Leave `duration` empty to time them out permanently. bored asks first, then renews Discord's 28-day timeout until you remove it.
+
+  </Tab>
+  <Tab>
+
+```text
+/timeout remove member:@member [reason:appeal accepted]
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/timeout member:@member duration:1h reason:excessive toxicity silent:true
+/timeout list
 ```
+
+  </Tab>
+  <Tab>
+
+```text
+/timeout clear [reason:false alarm]
+```
+
+Lifts every active timeout in the server.
 
   </Tab>
 </Tabs>
 
-### Jail & Unjail
+### Jail
 
 Jailing strips the member's assignable roles, confines them to `#jail` or a private jail thread, and restores their roles upon release.
 
-<Tabs items={["Jail", "Unjail"]}>
+<Tabs items={["Jail", "Release", "List", "Time left"]}>
   <Tab>
 
 ```text
-/jail member:@member [duration:2h] [reason:raiding chat] [silent:true]
+/jail add member:@member [duration:2h] [reason:raiding chat] [silent:on]
+```
+
+Leave `duration` empty to keep them jailed until someone releases them.
+
+  </Tab>
+  <Tab>
+
+```text
+/jail remove member:@member [reason:served their time]
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/jail member:@member unjail:true
+/jail list
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/jail timeleft member:@member
 ```
 
   </Tab>
@@ -123,43 +183,56 @@ Jailing strips the member's assignable roles, confines them to `#jail` or a priv
 Issue an official tracked warning with automatic case logging and punishment thresholds:
 
 ```text
-/warn member:@member reason:advertising in general [silent:true]
+/warn member:@member reason:advertising in general [silent:on]
 ```
 
-## Role management & transfers
+### Image & reaction mutes
 
-### Role transfer
+Block embeds and files, or reactions, for a member or a whole role. Run `/setup system:mute` first.
 
-Transfer every role from one member to another in a single bulk operation.
-
-<Tabs items={["Syntax", "Example"]}>
+<Tabs items={["Image mute", "Reaction mute"]}>
   <Tab>
 
 ```text
-/role transfer member:<source user> target:<destination user>
+/imute target:@member [reason:spamming images]
+/iunmute target:@member
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/role transfer member:@OldAccount target:@NewAccount
+/rmute target:@member [reason:reaction spam]
+/runmute target:@member
 ```
 
   </Tab>
 </Tabs>
 
-### Role confirmation prompt
+## Channel tools
 
-Toggle whether bored prompts for confirmation when fuzzy-matching role names:
+Everything that changes a single channel lives under `/channel`. Each command defaults to the channel you run it in.
 
-```text
-/role confirm setting:<on or off>
-```
+| Command | What it does |
+| --- | --- |
+| `/channel lock [channel] [role] [reason]` | Stop members from sending messages. Defaults to your lockdown roles. |
+| `/channel unlock [channel] [role] [reason]` | Let them talk again. |
+| `/channel hide [channel] [target]` | Hide a channel or category from a role or member. Defaults to everyone. |
+| `/channel unhide [channel] [target]` | Show it again. |
+| `/channel topic [text] [channel]` | Set the topic, or leave `text` empty to clear it. |
+| `/channel slowmode [duration] [channel]` | Set slowmode, like `10s` or `1m`. Leave `duration` empty to turn it off. |
+| `/channel talk [channel] [role]` | Toggle whether a role can send messages. |
+| `/channel pin [message]` / `/channel unpin [message]` | Pin or unpin by link or ID. Defaults to the latest message or newest pin. |
+| `/channel syncperms category` | Sync every channel in a category to the category's permissions. |
+| `/channel picperms member` | Let one member post files and embeds here. |
+| `/channel revokefiles [state] [channel] [role]` | Turn files and embeds off or back on. |
+| `/channel naughty [channel]` | Mark a channel NSFW for 30 seconds. |
 
-## Channel lockdown
+Threads have their own subgroup: `/channel thread lock`, `unlock`, `add`, `remove`, `rename`, `watch`, and `watchlist`.
 
-Quickly lock down the entire server during a security emergency:
+## Server lockdown
+
+Lock or unlock every channel at once during a security emergency:
 
 <Tabs items={["Lock All", "Unlock All"]}>
   <Tab>
@@ -177,6 +250,39 @@ Quickly lock down the entire server during a security emergency:
 
   </Tab>
 </Tabs>
+
+Keep a channel untouched by `unlockall` with `/lockdown ignore add channel:#rules`, and choose which roles a lockdown affects with `/lockdown role add role:@Member`.
+
+## Role management & transfers
+
+### Role transfer
+
+Transfer every role from one member to another in a single bulk operation.
+
+<Tabs items={["Syntax", "Example"]}>
+  <Tab>
+
+```text
+/role transfer source:<member> target:<member>
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/role transfer source:@OldAccount target:@NewAccount
+```
+
+  </Tab>
+</Tabs>
+
+### Role confirmation prompt
+
+Toggle whether bored prompts for confirmation when fuzzy-matching role names:
+
+```text
+/role confirm state:<on or off>
+```
 
 ## Server moderation settings
 
@@ -223,4 +329,4 @@ Link an external appeal server button into all punishment DMs:
 
 ### Silent moderation actions
 
-Every punishment command supports `silent:true` to execute the punishment, write audit cases, and log to modlog without sending a direct message to the punished user.
+Every punishment command supports `silent:on` to execute the punishment, write audit cases, and log to modlog without sending a direct message to the punished user.
