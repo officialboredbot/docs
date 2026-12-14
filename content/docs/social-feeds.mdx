@@ -66,7 +66,7 @@ The account can be a username, a handle, a subreddit, or a profile link. Leave `
 /feeds message feed:<feed> message:<text or embed script>
 ```
 
-Plain text is sent above the default card. An [embed script](/scripting/embeds) replaces the card. Mentions of users and roles ping, `@everyone` never does. Use `reset` to go back to the default card, or leave `message` empty to see the current one. If a message can't be built, bored sends the default card instead of dropping the post.
+Plain text is sent above the default card. An [embed script](/scripting/embeds) replaces the card. Mentions of users and roles ping. `@everyone` and `@here` only ping when the feed's [everyone option](#every-platform) is on. Use `reset` to go back to the default card, or leave `message` empty to see the current one. If a message can't be built, bored sends the default card instead of dropping the post.
 
 | Variable | Output |
 | --- | --- |
@@ -114,6 +114,14 @@ Twitch and Kick feeds post one card when the streamer goes live, with the title,
 ```
 
 Leave `option` empty to see the current settings, or leave `state` empty to flip an option.
+
+### Every platform
+
+* **@everyone pings**: Let `@everyone` and `@here` in the feed's custom message ping the server. Off until you turn it on. Turning it on needs **Mention Everyone** or Administrator. Anyone who can manage feeds can turn it off. The default card never pings.
+
+```text
+,feeds options youtube @MrBeast everyone on
+```
 
 ### Bluesky
 
