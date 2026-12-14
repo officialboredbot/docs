@@ -66,7 +66,7 @@ The account can be a username, a handle, a subreddit, or a profile link. Leave `
 /feeds message feed:<feed> message:<text or embed script>
 ```
 
-Plain text is sent above the default card. An [embed script](/scripting/embeds) replaces the card. Mentions of users and roles ping. `@everyone` and `@here` only ping when the feed's [everyone option](#every-platform) is on. Use `reset` to go back to the default card, or leave `message` empty to see the current one. If a message can't be built, bored sends the default card instead of dropping the post.
+Plain text is sent above the default card. An [embed script](/scripting/embeds) replaces the card. Mentions of users and roles ping. `@everyone` and `@here` only ping when the feed's [everyone option](#every-platform) is on. Use `reset` to go back to the default card, or leave `message` empty to see the current one. If a message can't be built, or Discord refuses it, bored sends the default card instead of dropping the post. It also DMs the server owner once with the reason and how to fix it. `/feeds list`, `/feeds manage` and `/feeds test` show the reason until you change the message or it works again.
 
 | Variable | Output |
 | --- | --- |
