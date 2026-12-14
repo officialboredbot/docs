@@ -1,0 +1,112 @@
+---
+title: Social Feeds
+description: Post in a channel when an account uploads, posts, or goes live.
+section: Miscellaneous
+icon: bell-alert
+---
+
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+
+Feeds watch an account and post in a channel when it uploads a video, makes a post, or goes live. You need **Manage Channels** to set them up, and bored needs **Send Messages** and **Embed Links** in the channel it posts in.
+
+## Supported platforms
+
+| Platform | What it posts | Checked every |
+| --- | --- | --- |
+| Twitch | A streamer goes live | 45 seconds |
+| Kick | A streamer goes live | 1 minute |
+| Bluesky | New posts, plus reposts and thread replies | 1 minute |
+| YouTube | New videos and Shorts | 90 seconds |
+| SoundCloud | New tracks | 3 minutes |
+| Reddit | New posts in a subreddit | 5 minutes |
+| TikTok | New videos | 7 minutes |
+| X | New posts, not retweets | 10 minutes |
+| Instagram | New posts | 15 minutes |
+
+bored checks each account on a timer, so a post can take up to that long to show up. Adding a feed never posts old content: bored notes what is already there and only announces what comes after.
+
+<Callout type="info" title="Limit">
+Each server can have up to **50** feeds.
+</Callout>
+
+## Add a feed
+
+<Tabs items={["Syntax", "Example"]}>
+  <Tab>
+
+```text
+/feeds add platform:<platform> account:<account> [channel:<channel>]
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/feeds add platform:YouTube account:@MrBeast channel:#uploads
+```
+
+  </Tab>
+</Tabs>
+
+The account can be a username, a handle, a subreddit, or a profile link. Leave `channel` empty to post in the channel you ran the command in. With the prefix command the order doesn't matter, and a profile link is enough: `,feeds add https://www.twitch.tv/kaicenat #live`.
+
+## Manage feeds
+
+| Command | What it does |
+| --- | --- |
+| `/feeds list` | Every feed in the server. A feed bored can't reach, or can't post in, gets a warning line. |
+| `/feeds remove feed` | Stop a feed. Pick it from the list as you type. |
+| `/feeds test feed` | Preview a feed with the account's latest post, or a sample stream if the channel is offline. |
+| `/feeds clear` | Remove every feed in the server. bored asks first. |
+
+## Custom messages
+
+```text
+/feeds message feed:<feed> message:<text or embed script>
+```
+
+Plain text is sent above the default card. An [embed script](/scripting/embeds) replaces the card. Mentions of users and roles ping, `@everyone` never does. Use `reset` to go back to the default card, or leave `message` empty to see the current one. If a message can't be built, bored sends the default card instead of dropping the post.
+
+| Variable | Output |
+| --- | --- |
+| `{feed.platform}` | The platform's name |
+| `{feed.account}` | The account's display name |
+| `{feed.handle}` | The account's handle, without the `@` |
+| `{feed.url}` | A link to the account |
+| `{feed.avatar}` | The account's profile picture |
+| `{post.url}` | A link to the post or stream |
+| `{post.title}` | The post's title |
+| `{post.text}` | The post's text, or the stream's title |
+| `{post.image}` | The post's image or the stream's preview |
+| `{post.timestamp}` | When it was posted, or when the stream started |
+| `{post.game}` | The stream's category (streams only) |
+| `{post.viewers}` | The stream's viewer count (streams only) |
+
+Every [server variable](/scripting/variables) works too.
+
+## Live streams
+
+Twitch and Kick feeds post one card when the streamer goes live, with the title, category, viewers, and start time. Once the channel has been offline for 90 seconds, bored edits that card to say they **were live**, with how long they streamed and when it ended. A card you replaced with your own embed script is left as it is.
+
+## Bluesky options
+
+```text
+/feeds options feed:<feed> [option:<option>] [state:<on or off>]
+```
+
+Leave `option` empty to see the current settings, or leave `state` empty to flip an option.
+
+* **Reposts**: Post the account's reposts, with the original author on top and who reposted it at the bottom. On for new feeds.
+* **Thread replies**: Post the account's replies inside its own threads. Replies to other people are never posted. Off for new feeds.
+
+Bluesky posts labeled as adult content only go to age-restricted channels. Feeds you added before options existed keep posting only the account's own posts until you change them.
+
+## Age-restricted content
+
+Images from NSFW posts are hidden outside age-restricted channels, and an NSFW subreddit can only be added to an age-restricted channel.
+
+## If a feed stops posting
+
+* **Missing permissions**: `/feeds list` shows what bored couldn't do. Fix the permission and new posts go out again. Posts from the gap aren't repeated.
+* **The platform is down**: bored retries with a growing delay of up to an hour and never removes the feed because of it.
+* **The channel was deleted**: Feeds in a deleted channel are removed.
