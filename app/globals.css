@@ -79,3 +79,17 @@ body {
   height: 2.125rem;
   object-fit: contain;
 }
+
+/* Fumadocs puts the previous and next page descriptions on one line. */
+#nd-page > .grid > a > p.truncate {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+@media (width < 40rem) {
+  #nd-page > .grid > a {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
