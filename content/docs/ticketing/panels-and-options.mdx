@@ -49,7 +49,7 @@ If you omit the channel option, bored sends the panel to its saved channel.
     Open **Ticket Options**, then **Add Option** for each ticket choice you want on that panel (e.g. `General Support`, `Billing`, `Staff Report`).
   </Step>
   <Step title="Configure options">
-    Configure specific button styles, categories, support roles, welcome embeds, claiming rules, and form modals.
+    Configure specific button styles, categories, support roles, welcome embeds, claiming rules, support hours, and form modals.
   </Step>
   <Step title="Resend the panel">
     Run `/ticket panel panel:Support channel:#tickets` to post the live controls.
@@ -69,12 +69,24 @@ If you omit the channel option, bored sends the panel to its saved channel.
 
 | Section | Purpose |
 | --- | --- |
-| **Ticket Settings** | Option name, support roles, ping support toggle, allow opener close, channel naming format |
+| **Ticket Settings** | Option name, support roles, ping support toggle, allow opener close, channel naming format, support hours, and outside-hours behavior |
 | **Button** | Button label, emoji, and button style (green, blurple, gray, red) |
 | **Category** | Destination category where channels are opened |
 | **Claiming** | Allow claiming, and toggle **Claim Lock** |
 | **Welcome Message** | Initial greeting embed and close/claim action buttons inside the ticket |
 | **Forms** | Modal questions asked before the ticket opens |
+
+### Support hours
+
+Set a weekly schedule on an option, or leave it empty to keep the option open all the time:
+
+```text
+mon-fri 09:00-17:00; sat 10:00-14:00
+```
+
+Days can be `mon`, `mon-fri`, `weekdays`, `weekends`, `daily`, or a comma-separated list. A range can cross midnight, such as `fri 22:00-02:00`. Set an IANA time zone such as `Europe/London` in **Support Time Zone**.
+
+Outside hours, **Add a note** still opens the ticket and posts the next opening time. **Refuse new tickets** stops before creating the channel. Empty support hours always allow tickets.
 
 ## Forms shortcut
 
