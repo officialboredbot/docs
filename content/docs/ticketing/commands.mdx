@@ -150,13 +150,15 @@ Use `/ticket closerequest` to ask the person who opened the ticket if they still
   <Tab>
 
 ```text
-/ticket closerequest reason:Has your issue been resolved? timeout:10m
+/ticket closerequest reason:Your refund went through. timeout:24h
 ```
 
   </Tab>
 </Tabs>
 
-The opener can press **Close**, press **Keep open**, or reply in the ticket. A reply or **Keep open** clears the request and its timer. Staff can also press **Keep open**.
+The card shows the ticket number, who requested closure and the reason. If you set a deadline, Discord shows the local date and time alongside the time remaining.
+
+The opener can reply or press **Keep open** to cancel the request and its timer. Staff can also press **Keep open**. Press **Close ticket** to close it immediately.
 
 Leave `timeout` empty to wait for an answer. Set it between `10m` and `30d` to close the ticket if the opener doesn't respond. Staff can send a new request to replace the reason or deadline.
 
