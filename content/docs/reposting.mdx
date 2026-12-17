@@ -1,29 +1,20 @@
 ---
 title: Reposting
-description: Post the video or photos from a TikTok, Instagram, X, YouTube Shorts or other link right in chat.
+description: Share photos and videos in Discord or have bored repost links automatically.
 section: Miscellaneous
 icon: arrow-path-rounded-square
 ---
 
-Paste a link and bored posts what's in it, right in the chat. Nobody has to open another app.
+Use `/repost` or `,repost` with a link to a public post. You can watch the video or browse the photos in Discord.
 
 ```text
 ,repost https://x.com/NASA/status/2132590057609392418
 /repost url:https://www.youtube.com/shorts/pFWvGjPg9Us
 ```
 
-## The repost card
+Click the **@handle** beside the platform icon to open the creator's profile. Click the **platform name** below the media to open the original post. The footer also shows who shared it and how long the download took.
 
-Every repost is one card in the platform's color:
-
-* **Who posted it**, with their picture, their @handle, and when they posted.
-* **What they wrote**, shown once and in full.
-* **The photo or video**, playing right in the card. Posts with several photos show them all and say how many.
-* **The numbers**: views, likes, comments, reposts, and how long the video is. Only the numbers the platform shares are shown.
-* **A footer** with the platform, who asked for it, and how long bored took, like **downloaded in `1.4s`**.
-* **A View on button** that opens the original post.
-
-If a video is bigger than Discord allows in your server, bored shrinks it to fit. When it still can't fit, you get a link to download it instead.
+If a video exceeds Discord's upload limit, bored tries to compress it. If it still won't fit, the repost includes a download link or a link to the original post.
 
 ## Supported links
 
@@ -31,27 +22,32 @@ If a video is bigger than Discord allows in your server, bored shrinks it to fit
 | --- | --- |
 | TikTok | Videos and photo slideshows. Slideshows with more than 10 photos get page buttons. |
 | Instagram | Posts, carousels, and Reels. |
-| X | Photos, videos, and GIFs. |
-| YouTube | Shorts only. Normal YouTube videos aren't reposted. |
+| X | Photos, videos, GIFs and text posts. |
+| YouTube | Shorts. Copy the `youtube.com/shorts/` link. |
 | Threads | Photos and videos. |
-| Bluesky | Videos. |
+| Bluesky | Photos, galleries, videos and text posts. |
+| Pinterest | Image and video pins, including `pin.it` links. Open an individual pin before copying the link. |
 | Twitch | Clips. |
 | Medal | Clips. |
 | Streamable | Videos. |
 
-Paste a link from somewhere else and bored shows the platforms it supports.
-
 ## Repost links automatically
 
-Turn on the reposter and bored reposts supported links on its own. You need **Manage Server**.
+You need **Manage Server** to change these settings. Run `,reposter on`, then send `bored` followed by the link.
+
+```text
+bored https://bsky.app/profile/bsky.app/post/3myx7vphq3s2j
+```
+
+To repost links without typing `bored`, run `,reposter prefix off`.
 
 | Command | What it does |
 | --- | --- |
-| `,reposter on` | Repost supported links in this server. Off by default. |
-| `,reposter prefix on` | Only repost links that start with `bored`, like `bored https://x.com/...`. On by default. Turn it off to repost every supported link. |
-| `,reposter embed off` | Post only the media, without the card. |
-| `,reposter suppress on` | Hide the original link's preview after reposting. On by default. |
-| `,reposter strict on` | Repost a link even when the message has other text in it. Off by default, so only messages that are just a link get reposted. |
-| `,reposter delete on` | Delete the original message after reposting. The repost is then sent on its own instead of as a reply. |
+| `,reposter on` | Turn on automatic reposting. Off by default. |
+| `,reposter prefix on` | Require `bored` before the link. On by default. |
+| `,reposter embed off` | Send the media with a link to the post. Hide the card. |
+| `,reposter suppress on` | Hide the original link preview after a successful repost. On by default. |
+| `,reposter strict on` | Match links in messages that also contain text. Off by default. |
+| `,reposter delete on` | Delete the original message after a successful repost. Off by default. |
 
-bored reposts the first supported link in a message. `,repost` still works while the reposter is on.
+bored sends one repost per message. You can still use `/repost` and `,repost` while automatic reposting is on.
