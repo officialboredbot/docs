@@ -1,15 +1,25 @@
 ---
 title: Activity Stats
-description: Check messages, voice time, member changes and leaderboards for your server.
+description: Compare messages, voice time and contributors, then explore charts and rankings in the same Discord message.
 section: Miscellaneous
 icon: chart-bar-square
 ---
 
-Run `/stats server` to see how many people took part, how much they chatted and how long they spent in voice. The card also shows joins, leaves and the net change in membership.
+Run `/stats server` for an overview of your server. Compare today, the last week and the full period. The report shows who led chat and voice, where people spent time and how membership changed.
 
-![Example activity chart with 1,751 messages and 18 hours 59 minutes in voice. Both peaked on December 12.](/activity-overview.png)
+![Sample server report with daily and weekly totals, leading members and channels, and a graph of messages and voice time.](/activity-overview.png)
 
-The bars count messages. The line shows voice time. Each chart has its own scale and shows the busiest day at the top right.
+The green line uses the message scale on the left. The pink line uses the voice scale on the right. A contributor is someone who sent a message or spent time in voice. Each person counts once per period.
+
+## Explore the report
+
+Use the menu below the image to switch views. The menu keeps your member, channel and date range. It only offers views that match your selection.
+
+- Press **1d**, **7d**, **14d** or **30d** to change the period.
+- Press **Refresh** to load the latest counts.
+- Choose **Activity chart** to expand the graph or **Show text** to read the figures. The text version of an expanded chart includes daily values.
+
+Only the person who ran the command can use the controls. They disappear after three minutes of inactivity. The last report stays in the channel.
 
 ## Pick a period
 
@@ -21,30 +31,39 @@ Every `/stats` command accepts `days` from `1` to `30`. The default is `14`. Day
 /stats channel channel:#general days:14
 ```
 
-- **Server:** An active member sent a message or spent time in voice. A member counts once across the whole period.
-- **User:** Leave `member` empty for your own card. Your ranks compare you with the rest of the server over the same period.
-- **Channel:** Leave `channel` empty for the current channel. Run the command inside a private channel to see its activity there.
+Leave `member` empty to see your own message and voice ranks. Leave `channel` empty for the current channel. To see a private channel's activity, run the command inside that channel.
 
 ## Check one metric
 
-Use a chart to see the total, daily average and number of active days. Days with no recorded activity count toward the average.
+Use `/stats messages` or `/stats voice` for the busiest members and channels in that metric. For a larger graph, choose **Message chart** or **Voice chart**. The line shows the daily total. The gray bars count distinct people who contributed to that metric each day.
 
 ```text
+/stats messages days:14
+/stats voice days:30
 /stats chart messages days:7 channel:#general
 /stats chart voice days:30 member:@Sam
 ```
 
-You can combine `member` and `channel` to see one person's activity in one channel. Voice time adds up across members. If three people spend an hour together in voice, the channel records three hours.
+You can combine `member` and `channel` to see one person's activity in one channel. The daily average includes quiet days. Voice time adds up across members. If three people spend an hour together in voice, the channel records three hours.
+
+![Sample message chart with daily message totals in green and distinct contributors in gray.](/activity-chart.png)
 
 ## Leaderboards
 
+Run `/stats top overview` for the top three members and channels in both messages and voice. Select a ranking in the menu to see ten entries at a time. Use **First**, **Previous**, **Next** and **Last** to move between pages.
+
 ```text
+/stats top overview
+/stats top channels metric:Voice time days:7
 /stats top messages days:7
 /stats top voice days:14
 /stats top emojis days:30 channel:#general
+/stats activity member:@Sam days:14
 ```
 
-Each list shows up to ten entries. The percentage uses all activity in the selected server or channel. Equal scores share a rank, so two members tied for first are followed by third place. The emoji list counts custom emojis used in messages.
+Percentages include entries on every page. Channel rankings count only channels visible in the report. Equal scores share a rank, so two members tied for first are followed by third place.
+
+**Top emojis** counts custom emojis in messages. **Apps in voice** shows the games and apps bored observed during tracked voice sessions. Time spent in an app outside voice doesn't count.
 
 ## Prefix commands
 
@@ -53,8 +72,10 @@ Use `,stats` for your own card. For charts, put the number of days first, follow
 ```text
 ,stats server 30
 ,stats user @Sam 7
+,stats top
+,stats top channels voice 7
 ,stats chart messages 7 @Sam #general
 ,stats top emojis 14 #general
 ```
 
-If bored can't attach an image, the card still shows the totals and daily peaks. For support queue times and weekly ticket openings, see [ticket stats](/ticketing/commands#ticket-stats-and-lists).
+If bored can't attach an image, the report opens in text mode. For support queue times and weekly ticket openings, see [ticket stats](/ticketing/commands#ticket-stats-and-lists).
