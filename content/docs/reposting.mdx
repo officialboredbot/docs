@@ -1,0 +1,57 @@
+---
+title: Reposting
+description: Post the video or photos from a TikTok, Instagram, X, YouTube Shorts or other link right in chat.
+section: Miscellaneous
+icon: arrow-path-rounded-square
+---
+
+Paste a link and bored posts what's in it, right in the chat. Nobody has to open another app.
+
+```text
+,repost https://x.com/NASA/status/2132590057609392418
+/repost url:https://www.youtube.com/shorts/pFWvGjPg9Us
+```
+
+## The repost card
+
+Every repost is one card in the platform's color:
+
+* **Who posted it**, with their picture, their @handle, and when they posted.
+* **What they wrote**, shown once and in full.
+* **The photo or video**, playing right in the card. Posts with several photos show them all and say how many.
+* **The numbers**: views, likes, comments, reposts, and how long the video is. Only the numbers the platform shares are shown.
+* **A footer** with the platform, who asked for it, and how long bored took, like **downloaded in `1.4s`**.
+* **A View on button** that opens the original post.
+
+If a video is bigger than Discord allows in your server, bored shrinks it to fit. When it still can't fit, you get a link to download it instead.
+
+## Supported links
+
+| Platform | What gets reposted |
+| --- | --- |
+| TikTok | Videos and photo slideshows. Slideshows with more than 10 photos get page buttons. |
+| Instagram | Posts, carousels, and Reels. |
+| X | Photos, videos, and GIFs. |
+| YouTube | Shorts only. Normal YouTube videos aren't reposted. |
+| Threads | Photos and videos. |
+| Bluesky | Videos. |
+| Twitch | Clips. |
+| Medal | Clips. |
+| Streamable | Videos. |
+
+Paste a link from somewhere else and bored shows the platforms it supports.
+
+## Repost links automatically
+
+Turn on the reposter and bored reposts supported links on its own. You need **Manage Server**.
+
+| Command | What it does |
+| --- | --- |
+| `,reposter on` | Repost supported links in this server. Off by default. |
+| `,reposter prefix on` | Only repost links that start with `bored`, like `bored https://x.com/...`. On by default. Turn it off to repost every supported link. |
+| `,reposter embed off` | Post only the media, without the card. |
+| `,reposter suppress on` | Hide the original link's preview after reposting. On by default. |
+| `,reposter strict on` | Repost a link even when the message has other text in it. Off by default, so only messages that are just a link get reposted. |
+| `,reposter delete on` | Delete the original message after reposting. The repost is then sent on its own instead of as a reply. |
+
+bored reposts the first supported link in a message. `,repost` still works while the reposter is on.
