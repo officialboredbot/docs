@@ -235,6 +235,17 @@ First reply time starts when the ticket opens and ends when a staff member write
 
 The card also lists the five busiest ticket options with opened, open and claimed counts, then staff workload with claims, closes, deletes and credited average ratings. These lists follow the optional `member` filter. Automatic closes and deletes are not credited to staff.
 
+### Live status board
+
+Post a live Components V2 queue board in a text channel:
+
+```text
+/ticket board channel:#support
+,ticket board #support
+```
+
+The board shows open, unclaimed and awaiting-first-reply tickets, plus tickets opened and closed today. It refreshes every minute and recreates its message after a reload if the old message is gone. **Manage Server** is required.
+
 ## Admin overrides
 
 ### Blacklist member or role
