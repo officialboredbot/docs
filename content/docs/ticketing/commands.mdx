@@ -7,7 +7,7 @@ icon: command-line
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-This page covers slash commands executed inside ticket channels or by server administrators.
+Use these commands to handle a ticket, leave a private handoff for staff or check the queue.
 
 ## Permission tiers
 
@@ -70,6 +70,23 @@ Example: `/ticket remove target:@Billing-Support`
 ```
 
 Displays ticket number, creator, current claimer, category, and active countdown timers.
+
+### Private staff notes
+
+Run `/ticket notes` in a ticket and press **Add note**. Write the handoff in the form. Notes never appear in the ticket channel or its transcript.
+
+```text
+/ticket notes ticket_id:42
+/ticket notes member:@Sam
+```
+
+A ticket number works even after staff close the ticket or delete its channel. A member search checks the 25 tickets with the newest notes and shows only the ones you can access.
+
+The current claimer, the ticket's support team, the ticket admin role and members with **Manage Server** can read and add notes. The opener can't see notes on their own ticket, even as an administrator.
+
+Each ticket holds up to 50 notes of 1,000 characters each. To remove a note, its author or a server administrator can press **Remove**, then **Remove note**.
+
+With `,ticket notes 42`, only you can use the **View notes** button. The button expires after two minutes. The private card closes after five minutes of inactivity.
 
 ## Closing & lifecycle
 
