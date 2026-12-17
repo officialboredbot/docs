@@ -71,6 +71,30 @@ Example: `/ticket remove target:@Billing-Support`
 
 Displays ticket number, creator, current claimer, category, and active countdown timers.
 
+### Saved replies
+
+In an open ticket, start typing the answer's name in `/ticket reply`. Choose a match and set `preview` to `True` to read it privately. Run the command again without `preview` to send it.
+
+```text
+/ticket reply name:order-number preview:True
+/ticket reply name:order-number
+```
+
+You need staff access to the ticket and permission to send messages there. Bored signs the answer with your name and sends it without pinging anyone. A delivered answer counts toward first reply time and cancels the inactivity timer. A preview does neither.
+
+With **Manage Server**, you can save up to 50 answers for your team:
+
+```text
+/ticket savedreply add name:order-number body:What order number appears on your receipt?
+/ticket savedreply list
+/ticket savedreply edit name:order-number body:Can you send the order number from your confirmation email?
+/ticket savedreply remove name:order-number
+```
+
+Use up to 32 letters or digits for a name. You can separate words with `-` or `_`. Names ignore case. Each answer can contain up to 1,900 characters.
+
+Prefer prefix commands? Use `,ticket reply order-number` to send an answer. `,ticket savedreply` has the same four management commands. Run them in a staff channel, since prefix commands are visible in chat.
+
 ### Private staff notes
 
 Run `/ticket notes` in a ticket and press **Add note**. Write the handoff in the form. Notes never appear in the ticket channel or its transcript.
@@ -157,7 +181,7 @@ Schedule automatic closing if the channel remains idle:
   </Tab>
 </Tabs>
 
-Any new message from a person cancels the inactivity timer. Only the opener's reply cancels a close request.
+New conversation in the ticket cancels the inactivity timer. Staff notes and saved reply previews leave it running. Only the opener's reply cancels a close request.
 
 ### Reopen or delete
 
