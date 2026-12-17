@@ -1,20 +1,7 @@
 import { RootProvider } from "fumadocs-ui/provider/next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
-
-const bodyFont = Geist({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-body"
-});
-
-const displayFont = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-display"
-});
 
 export const metadata = {
   title: {
@@ -32,7 +19,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${bodyFont.variable} ${displayFont.variable} flex min-h-screen flex-col`}>
+      <body className={`${GeistSans.variable} ${GeistMono.variable} flex min-h-screen flex-col font-sans`}>
         <RootProvider>{children}</RootProvider>
       </body>
     </html>
