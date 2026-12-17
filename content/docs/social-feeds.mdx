@@ -25,6 +25,8 @@ Feeds watch an account and post in a channel when it uploads a video, makes a po
 
 bored checks each account on a timer, so a post can take up to that long to show up. Adding a feed never posts old content: bored notes what is already there and only announces what comes after.
 
+A post card shows who published it, the caption and a preview when available. Click the creator's name to open their profile or the platform name below the preview to open the post. For reposts, the card credits the original author and shows which account reposted it.
+
 <Callout type="info" title="Limits">
 Each server can have up to **100** feeds in total, and up to the number in the last column for each platform. X, Instagram, and TikTok are lower because they're slower and costlier to check.
 </Callout>
@@ -66,7 +68,9 @@ The account can be a username, a handle, a subreddit, or a profile link. Leave `
 /feeds message feed:<feed> message:<text or embed script>
 ```
 
-Plain text is sent above the default card. An [embed script](/scripting/embeds) replaces the card. Mentions of users and roles ping. `@everyone` and `@here` only ping when the feed's [everyone option](#every-platform) is on. Use `reset` to go back to the default card, or leave `message` empty to see the current one. If a message can't be built, or Discord refuses it, bored sends the default card instead of dropping the post. It also DMs the server owner once with the reason and how to fix it. `/feeds list`, `/feeds manage` and `/feeds test` show the reason until you change the message or it works again.
+Plain text appears above a post embed so Discord can send your mentions. An [embed script](/scripting/embeds) replaces the whole message. Users and roles can be pinged. `@everyone` and `@here` only ping when the feed's [everyone option](#every-platform) is on. Use `reset` to switch back to the default card, or leave `message` empty to see the saved text.
+
+If bored can't send the custom message, it tries the default card. bored DMs the server owner with the reason once. `/feeds list`, `/feeds manage` and `/feeds test` show the issue until the message changes or works again.
 
 | Variable | Output |
 | --- | --- |
