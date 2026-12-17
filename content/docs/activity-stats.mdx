@@ -5,21 +5,29 @@ section: Miscellaneous
 icon: chart-bar-square
 ---
 
-Run `/stats server` for an overview of your server. Compare today, the last week and the full period. The report shows who led chat and voice, where people spent time and how membership changed.
+Run `/stats server` to see messages, time in voice and the number of people who took part. The bottom line shows how many members joined or left during the period.
 
-![Sample server report with daily and weekly totals, leading members and channels, and a graph of messages and voice time.](/activity-overview.png)
+![Sample bored overview for Northwind Studio: 8,035 messages, 109 hours 57 minutes in voice and 115 contributors over 14 days.](/activity-overview.png)
 
-The green line uses the message scale on the left. The pink line uses the voice scale on the right. A contributor is someone who sent a message or spent time in voice. Each person counts once per period.
+Read the lavender message bars against the left scale and the blue voice line against the right. The symbol beside each total matches its shape on the graph. A contributor is someone who sent a message or spent time in voice. Each person counts once per period.
 
 ## Explore the report
 
 Use the menu below the image to switch views. The menu keeps your member, channel and date range. It only offers views that match your selection.
 
-- Press **1d**, **7d**, **14d** or **30d** to change the period.
+- Press **1d**, **7d**, **14d** or **30d** to change the period. The one-day overview shows today's totals and leaders.
 - Press **Refresh** to load the latest counts.
 - Choose **Activity chart** to expand the graph or **Show text** to read the figures. The text version of an expanded chart includes daily values.
 
 Only the person who ran the command can use the controls. They disappear after three minutes of inactivity. The last report stays in the channel.
+
+## Compare periods
+
+Choose **Breakdown** to compare today with the selected period. For periods longer than a week, you'll also see the last seven days.
+
+![The Breakdown view compares activity across periods and shows the leading members and channels for chat and voice.](/activity-breakdown.png)
+
+The server breakdown lists the busiest members and channels for messages and voice separately. On your own breakdown, you'll find your server ranks, top channels, most used emojis and the app you spent the most time in during voice sessions.
 
 ## Pick a period
 
@@ -46,7 +54,7 @@ Use `/stats messages` or `/stats voice` for the busiest members and channels in 
 
 You can combine `member` and `channel` to see one person's activity in one channel. The daily average includes quiet days. Voice time adds up across members. If three people spend an hour together in voice, the channel records three hours.
 
-![Sample message chart with daily message totals in green and distinct contributors in gray.](/activity-chart.png)
+![Expanded message chart. The lavender line shows daily message counts and gray bars show how many people wrote them.](/activity-chart.png)
 
 ## Leaderboards
 
@@ -61,7 +69,7 @@ Run `/stats top overview` for the top three members and channels in both message
 /stats activity member:@Sam days:14
 ```
 
-Percentages include entries on every page. Channel rankings count only channels visible in the report. Equal scores share a rank, so two members tied for first are followed by third place.
+The bar beside each entry shows its share of the total across all pages. Channel rankings count only channels visible in the report. Equal scores share a rank, so two members tied for first are followed by third place.
 
 **Top emojis** counts custom emojis in messages. **Apps in voice** shows the games and apps bored observed during tracked voice sessions. Time spent in an app outside voice doesn't count.
 
