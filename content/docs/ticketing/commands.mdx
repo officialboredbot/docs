@@ -96,7 +96,7 @@ Locks the ticket channel, generates a secure online HTML transcript, and renders
 
 ### Close requests
 
-Request confirmation from the opener before closing:
+Use `/ticket closerequest` to ask the person who opened the ticket if they still need help.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -115,7 +115,9 @@ Request confirmation from the opener before closing:
   </Tab>
 </Tabs>
 
-If the user does not respond within the timeout, bored closes the ticket automatically.
+The opener can press **Close**, press **Keep open**, or reply in the ticket. A reply or **Keep open** clears the request and its timer. Staff can also press **Keep open**.
+
+Leave `timeout` empty to wait for an answer. Set it between `10m` and `30d` to close the ticket if the opener doesn't respond. Staff can send a new request to replace the reason or deadline.
 
 ### Automated inactivity closure
 
@@ -138,7 +140,7 @@ Schedule automatic closing if the channel remains idle:
   </Tab>
 </Tabs>
 
-Any new message from the user cancels pending auto-close.
+Any new message from a person cancels the inactivity timer. Only the opener's reply cancels a close request.
 
 ### Reopen or delete
 
