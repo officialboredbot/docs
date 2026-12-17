@@ -169,24 +169,20 @@ Deletes the channel after a 3-second safety window. Transcripts remain permanent
 /ticket move category:<category>
 ```
 
-### Ticket statistics & lists
+### Ticket stats and lists
 
-<Tabs items={["List tickets", "Server/User stats"]}>
-  <Tab>
-
-```text
-/ticket list [status:open|closed|all] [member:@user]
-```
-
-  </Tab>
-  <Tab>
+You need **Manage Server** to run either command.
 
 ```text
-/ticket stats [member:@user]
+/ticket list status:open
+/ticket stats member:@member
 ```
 
-  </Tab>
-</Tabs>
+`/ticket list` shows your server's tickets. Filter by `open`, `closed`, `deleted` or `all`. Add `member` to list tickets that person opened.
+
+`/ticket stats` shows open and unclaimed tickets, totals, and average reply and close times. Omit `member` to see the whole server. The slash reply is private.
+
+First reply time starts when the ticket opens and ends when a staff member writes in it. Replies from the opener and bots don't count. The card shows how many tickets went into the average. Tickets opened before reply tracking was added are left out of that average and the waiting count.
 
 ## Admin overrides
 
