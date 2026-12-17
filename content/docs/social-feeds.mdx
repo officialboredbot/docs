@@ -56,11 +56,33 @@ The account can be a username, a handle, a subreddit, or a profile link. Leave `
 
 | Command | What it does |
 | --- | --- |
-| `/feeds manage` | One menu to browse every feed, preview or remove one, add a new one with a form, and change a feed's **Message** or **Options** in place. |
+| `/feeds manage` | Pick a feed to preview, edit, move or remove. Press **Add** to follow another account. |
 | `/feeds list` | Every feed in the server. A feed bored can't reach, or can't post in, gets a warning line. |
+| `/feeds move feed channel` | Send future updates to another channel. |
+| `/feeds ping feed [role]` | Notify a role when the feed posts. Leave the role empty to turn it off. |
 | `/feeds remove feed` | Stop a feed. Pick it from the list as you type. |
-| `/feeds test feed` | Preview a feed with the account's latest post, or a sample stream if the channel is offline. |
+| `/feeds test feed` | Preview the latest post or stream without pinging anyone. Offline channels show a sample stream. |
 | `/feeds clear` | Remove every feed in the server. bored asks first. |
+
+### Move a feed
+
+Select the feed in `/feeds manage`, press **Move** and choose a text channel. Bored keeps the message, options and post history. It won't replay old posts. If a stream is already live, bored updates its original card when it ends. The next stream goes to the new channel.
+
+An age-restricted feed channel can only move to another age-restricted channel. If the destination already follows that account, the two feeds stay where they are.
+
+### Notify a role
+
+Press **Ping role** in `/feeds manage` and choose a role. Submit the form with no role to turn it off. For a role that isn't mentionable, both you and bored need **Mention Everyone** in the destination channel.
+
+```text
+/feeds move feed:<feed> channel:#uploads
+/feeds ping feed:<feed> role:@Uploads
+,feeds ping 2 off
+```
+
+With prefix commands, `2` means the second entry in `,feeds list`. If an account posts in more than one channel, use its list number or pick the exact feed in the menu.
+
+Role notifications work with default cards and plain messages. A custom script controls its own mentions. Use `/feeds test` to see the message without sending a notification.
 
 ## Custom messages
 
@@ -123,9 +145,12 @@ Leave `option` empty to see the current settings, or leave `state` empty to flip
 
 ### Every platform
 
-* **@everyone pings**: Let `@everyone` and `@here` in the feed's custom message ping the server. Off until you turn it on. Turning it on needs **Mention Everyone** or Administrator. Anyone who can manage feeds can turn it off. The default card never pings.
+* **Embed color**: Give a feed its own accent with a hex code like `#5e89db` or a name like `orange`. Clear the field in **Options** or type `reset` to restore the default. Custom scripts keep their own color.
+* **@everyone pings**: Let `@everyone` and `@here` in a custom message notify the server. This is off by default. Turning it on requires **Mention Everyone** or **Administrator**. Anyone who can manage feeds can turn it off.
 
 ```text
+,feeds options twitch kaicenat color #5e89db
+,feeds options reddit r/Python color #ff4500
 ,feeds options youtube @MrBeast everyone on
 ```
 
@@ -172,14 +197,6 @@ Bluesky posts labeled as adult content only go to age-restricted channels. Feeds
 
 ```text
 ,feeds options instagram natgeo stories on
-```
-
-### Reddit
-
-* **Embed color**: Give the subreddit's card its own color, as a hex code like `#ff4500` or a name like `orange`. Use `reset` to go back to no color. It only colors bored's default card; an [embed script](/scripting/embeds) keeps its own color.
-
-```text
-,feeds options reddit r/Python color #ff4500
 ```
 
 ## Pinterest
