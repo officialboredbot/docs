@@ -5,11 +5,11 @@ section: Miscellaneous
 icon: light-bulb
 ---
 
-bored's suggestion engine allows community members to pitch ideas, vote via custom reaction emojis, engage in attached discussion threads, and route submissions through optional staff moderation queues.
+Members can submit ideas, vote with reactions and discuss each suggestion in a thread. Staff can review ideas before they go public and reply once they're published.
 
 ## Setup and routing
 
-Configure destination channels for suggestions and staff review.
+You need **Manage Server** to choose where suggestions and staff reviews go.
 
 <Tabs items={["Setup", "Channel", "Review queue", "Config"]}>
   <Tab>
@@ -82,11 +82,26 @@ If a review channel is configured, submissions will wait for staff approval befo
   </Tab>
 </Tabs>
 
-Enabling discussion threads automatically spawns a dedicated Discord thread under every published suggestion.
+Turn on **Threads** to start a discussion under each new public suggestion.
+
+## Reply as staff
+
+Use the number in the suggestion's footer, its public message ID or a link to the public post.
+
+```text
+/suggest reply target:12 message:We'll try this at Friday's event.
+/suggest reply target:12 message:Voting closes tomorrow. silent:On
+```
+
+Bored posts a public reply under the original suggestion. It shows your name and avatar by default. Set `silent` to **On** to sign as **Staff** instead. Neither option pings the author, changes the status or affects votes.
+
+You need a staff role or **Manage Server**, plus permission to see the channel, read its history and send messages there. A review message can't receive a public reply, even after approval. Use the public post instead.
+
+With prefix commands, type `,suggest reply 12 We'll try this on Friday.` or reply directly to the suggestion with `,suggest reply We'll try this on Friday.`
 
 ## Staff moderation
 
-Review and update the status of submitted suggestions. The `target` accepts the suggestion ID or message link.
+Use a suggestion number or message link to change its status. To reopen a suggestion, use `/suggest pending` or `,suggest reset 12`.
 
 <Tabs items={["Approve", "Deny", "Consider", "In Progress", "Pending", "Custom status"]}>
   <Tab>
@@ -135,7 +150,7 @@ Review and update the status of submitted suggestions. The `target` accepts the 
 
 ## Member and role ignore list
 
-Prevent trolls or specific roles from submitting suggestions.
+Block a member or role from submitting suggestions.
 
 <Tabs items={["Add", "Remove", "List", "Reset"]}>
   <Tab>
