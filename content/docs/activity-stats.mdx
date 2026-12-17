@@ -1,0 +1,60 @@
+---
+title: Activity Stats
+description: Check messages, voice time, member changes and leaderboards for your server.
+section: Miscellaneous
+icon: chart-bar-square
+---
+
+Run `/stats server` to see how many people took part, how much they chatted and how long they spent in voice. The card also shows joins, leaves and the net change in membership.
+
+![Example activity chart with 1,751 messages and 18 hours 59 minutes in voice. Both peaked on December 12.](/activity-overview.png)
+
+The bars count messages. The line shows voice time. Each chart has its own scale and shows the busiest day at the top right.
+
+## Pick a period
+
+Every `/stats` command accepts `days` from `1` to `30`. The default is `14`. Days start at midnight UTC and include today, so the last day is still in progress.
+
+```text
+/stats server days:30
+/stats user member:@Sam days:7
+/stats channel channel:#general days:14
+```
+
+- **Server:** An active member sent a message or spent time in voice. A member counts once across the whole period.
+- **User:** Leave `member` empty for your own card. Your ranks compare you with the rest of the server over the same period.
+- **Channel:** Leave `channel` empty for the current channel. Run the command inside a private channel to see its activity there.
+
+## Check one metric
+
+Use a chart to see the total, daily average and number of active days. Days with no recorded activity count toward the average.
+
+```text
+/stats chart messages days:7 channel:#general
+/stats chart voice days:30 member:@Sam
+```
+
+You can combine `member` and `channel` to see one person's activity in one channel. Voice time adds up across members. If three people spend an hour together in voice, the channel records three hours.
+
+## Leaderboards
+
+```text
+/stats top messages days:7
+/stats top voice days:14
+/stats top emojis days:30 channel:#general
+```
+
+Each list shows up to ten entries. The percentage uses all activity in the selected server or channel. Equal scores share a rank, so two members tied for first are followed by third place. The emoji list counts custom emojis used in messages.
+
+## Prefix commands
+
+Use `,stats` for your own card. For charts, put the number of days first, followed by the member and channel you want to check.
+
+```text
+,stats server 30
+,stats user @Sam 7
+,stats chart messages 7 @Sam #general
+,stats top emojis 14 #general
+```
+
+If bored can't attach an image, the card still shows the totals and daily peaks. For support queue times and weekly ticket openings, see [ticket stats](/ticketing/commands#ticket-stats-and-lists).
