@@ -1,0 +1,22 @@
+---
+title: Announcement publishing
+description: Automatically publish messages sent in Discord announcement channels.
+section: Server Configuration
+icon: megaphone
+---
+
+Announcement publishers automatically crosspost new messages from Discord News channels.
+
+## Configure a channel
+
+You need **Manage Channels**.
+
+```text
+,publisher add #announcements
+,publisher list
+,publisher remove #announcements
+```
+
+The channel must be a Discord **News** channel. A server can configure up to five publisher channels.
+
+New messages are published once. Bots, ordinary text channels and messages already marked as crossposted are ignored. If Discord refuses a publish because of permissions or channel state, bored records the failure and does not retry the same message.
