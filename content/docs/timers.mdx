@@ -7,9 +7,18 @@ icon: clock
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Timers automatically broadcast recurring messages to text channels on a scheduled interval. Messages support plain text, embed scripting, and dynamic server variables.
+Use a timer to repeat a message in a text channel. You need **Manage Server** and permission to post in that channel. Each channel can have one timer, with a minimum interval of 60 seconds.
 
-The minimum interval is `60` seconds.
+## Manage timers
+
+Open `/timer manage` or `,timer manage` to see channels and intervals. Only you can use the menu. It closes after five minutes of inactivity.
+
+- Press **Add** to pick a channel, enter an interval and write a message. Adding a timer to the same channel replaces the old one.
+- Pick a timer and press **View** for a private preview without pings.
+- Press **Edit** to change the saved message or interval. If someone edited the timer while you had the form open, select it again to load their changes.
+- Press **Remove**, then **Confirm**, to stop that timer.
+
+Messages can use plain text, [embed scripts](/scripting/embeds) and [variables](/scripting/variables).
 
 ## Add a timer
 
@@ -59,7 +68,7 @@ Intervals accept duration formats like `30m`, `1h`, or `1d`.
 
 ## Activity requirement
 
-Prevent timer messages from spamming inactive or dead channels:
+Use `/timer activity` to control whether timers wait for conversation. This setting applies to every timer in the server.
 
 <Tabs items={["Enable activity gate", "Disable activity gate"]}>
   <Tab>
@@ -78,4 +87,6 @@ Prevent timer messages from spamming inactive or dead channels:
   </Tab>
 </Tabs>
 
-When enabled, bored only dispatches a timer message if the channel had chat activity within the last `30` minutes.
+With activity checks on, someone must have posted in the last 30 minutes and after the timer was created, changed or last sent. Bots, webhooks and system notices don't count. Give bored **Read Message History** so it can check the channel.
+
+For example, a timer set to `10m` posts at noon. If nobody speaks, it skips 12:10. When someone writes at 12:14, the next check sends one message. Missed repeats don't pile up.
