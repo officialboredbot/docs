@@ -5,11 +5,19 @@ section: Server Configuration
 icon: megaphone
 ---
 
-Announcement publishers automatically crosspost new messages from Discord News channels.
+When someone posts in a configured announcement channel, bored publishes the message to servers that follow it. You can enable up to five channels per server.
 
 ## Configure a channel
 
-You need **Manage Channels**.
+You need **Manage Channels**. To enable publishing, you and bored both need **View Channel**, **Send Messages** and **Manage Messages** in the announcement channel.
+
+```text
+/publisher add channel:#announcements
+/publisher list
+/publisher remove channel:#announcements
+```
+
+The prefix commands work too.
 
 ```text
 ,publisher add #announcements
@@ -17,6 +25,6 @@ You need **Manage Channels**.
 ,publisher remove #announcements
 ```
 
-The channel must be a Discord **News** channel. A server can configure up to five publisher channels.
+Deleting an announcement channel or converting it to a regular text channel frees its slot.
 
-New messages are published once. Bots, ordinary text channels and messages already marked as crossposted are ignored. If Discord refuses a publish because of permissions or channel state, bored records the failure and does not retry the same message.
+bored skips bot posts, webhooks, system notices, published messages and posts from followed channels. If Discord refuses a post, you can publish it manually in Discord.

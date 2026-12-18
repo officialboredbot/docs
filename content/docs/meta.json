@@ -24,6 +24,8 @@
     "confessions",
     "auto-responders",
     "sticky-messages",
+    "announcement-publishing",
+    "pin-archival",
     "voicemaster",
     "reaction-triggers",
     "command-aliases",

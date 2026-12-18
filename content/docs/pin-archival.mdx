@@ -1,15 +1,25 @@
 ---
 title: Pin archival
-description: Copy pinned messages to an archive channel before the pin limit is reached.
+description: Save pinned messages to a separate text channel and optionally unpin the originals.
 section: Server Configuration
 icon: archive-box
 ---
 
-Pin archival keeps a copy of pinned messages in a separate text channel. It reacts to new pins and skips messages it has already archived.
+When the pins change in a text channel or public thread, bored checks every page and copies any pins it missed. Each copy shows the author, message text and a **Jump to message** link. The first image without a spoiler tag appears below the text. Copies never send pings.
 
 ## Configure an archive
 
-You need **Manage Channels**.
+Choose a separate text channel with the same or stricter access than the source. For a public thread, bored checks the parent channel. Private threads stay private. If the source is age-restricted, the archive must be too.
+
+You need **Manage Channels** in both channels. You and bored need **Read Message History** in the source and **Send Messages** in the archive. Give bored **Embed Links** in the archive too.
+
+```text
+/pinarchive add source:#announcements archive:#pin-archive
+/pinarchive list
+/pinarchive remove source:#announcements
+```
+
+You can also use the prefix commands.
 
 ```text
 ,pinarchive add #announcements #pin-archive
@@ -18,14 +28,15 @@ You need **Manage Channels**.
 ,pinarchive remove #announcements
 ```
 
-The optional `on` unpins each message after bored sends its archive copy. Leave it off to keep the original pinned.
+To unpin each original after Discord accepts its copy, choose `unpin:True` or add `on` to the prefix command. You and bored both need **Pin Messages** in the source. This also applies to older pins the next time bored checks the channel.
 
 ## Archive now
 
-Run an immediate archive pass for a configured source channel:
+To copy existing pins or retry a failed copy, use either command.
 
 ```text
+/pinarchive now source:#announcements
 ,pinarchive run #announcements
 ```
 
-Archived entries include the original author, text, image attachment when available, and a link back to the pinned message. Bored sends each pin once and does not mention users or roles.
+If copying fails, the original stays pinned. If only unpinning fails, you can unpin it manually. Changing the destination leaves previous copies where they are.
