@@ -96,19 +96,23 @@ The first rating wins and the buttons stop working after seven days. The rating 
 
 ### Thread Mode
 
-Turn on **Thread Mode** and choose a **Thread Channel** to open this option as a private thread instead of a ticket channel. The opener and up to 100 support members are added when it opens. Categories do not apply in Thread Mode.
+In the option editor, press **Set Thread Channel** and choose a regular text channel. Then press **Turn On Thread Mode**. The change applies to new tickets. Turning it off keeps your choice for next time.
 
-Closing locks and archives the thread. Reopening unlocks and unarchives it. Notes, close requests, reminders, ratings, transcripts and logs use the same ticket record.
+Give bored **View Channel**, **Read Message History**, **Create Private Threads**, **Send Messages in Threads** and **Manage Threads** in the parent channel. The opener and participating staff need **View Channel** and **Send Messages in Threads**.
+
+bored invites the opener and up to 100 distinct support members. If the option has no support roles, bored uses the ticket admin role. Anyone with **Manage Threads** and access to the parent can see every private thread there. Claiming leaves access alone.
+
+When Discord archives an idle, unlocked thread, bored reopens it if the ticket is still open. Closing removes the opener and guests, posts the staff controls, then locks and archives the thread. Reopening restores guests who can still see the parent. Notes, transcripts, ratings and logs follow the same rules as channel tickets.
 
 ### Staff reply alerts
 
-Set **Staff Reply Alert** to a delay between `2m` and `30d`. When the opener sends a message and no eligible staff member replies before that delay, bored alerts the claimer or the option's support/admin roles in the ticket.
+Press **Set Reply Alert** and enter a delay from `2m` to `30d`, or `off` to disable it. If the opener is still waiting after that delay, bored alerts the claimer. For unclaimed tickets, it alerts the option's support roles or the ticket admin role.
 
-The default is one alert for each opener message. **Repeat Staff Alert** keeps checking until staff replies. A staff reply cancels the current wait; reloads keep the saved wait timestamps.
+Each new message from the opener restarts the wait. Choose **Repeat Alerts** to keep alerting staff at that interval, or **Alert Once** for a single alert. A staff reply ends the wait, including a saved reply that Discord delivered. Reopening a closed ticket starts with no pending alerts.
 
 ### Inactivity reminders
 
-Set **Inactivity Reminder** to a delay between `2m` and `30d` to remind a ticket creator who has gone quiet. The reminder posts in the ticket without pinging anyone. A new creator message resets the timer, and one reminder is sent for each quiet period.
+Press **Set Inactivity Reminder** and enter a delay from `2m` to `30d`, or `off` to disable it. bored posts one reminder in the ticket without pinging anyone. Each new message from the opener starts a fresh timer.
 
 ## Forms shortcut
 
