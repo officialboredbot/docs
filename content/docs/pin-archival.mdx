@@ -1,0 +1,31 @@
+---
+title: Pin archival
+description: Copy pinned messages to an archive channel before the pin limit is reached.
+section: Server Configuration
+icon: archive-box
+---
+
+Pin archival keeps a copy of pinned messages in a separate text channel. It reacts to new pins and skips messages it has already archived.
+
+## Configure an archive
+
+You need **Manage Channels**.
+
+```text
+,pinarchive add #announcements #pin-archive
+,pinarchive add #announcements #pin-archive on
+,pinarchive list
+,pinarchive remove #announcements
+```
+
+The optional `on` unpins each message after bored sends its archive copy. Leave it off to keep the original pinned.
+
+## Archive now
+
+Run an immediate archive pass for a configured source channel:
+
+```text
+,pinarchive run #announcements
+```
+
+Archived entries include the original author, text, image attachment when available, and a link back to the pinned message. Bored sends each pin once and does not mention users or roles.
