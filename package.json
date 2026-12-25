@@ -13,6 +13,7 @@
     "fumadocs-core": "latest",
     "fumadocs-mdx": "latest",
     "fumadocs-ui": "latest",
+    "geist": "1.10.0",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",

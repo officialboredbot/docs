@@ -1,76 +1,76 @@
 ---
-title: Customization
-description: Panel embeds, per-option welcome messages, forms, and variables.
+title: Messages and forms
+description: Edit the support panel, welcome message and questions members answer when they open a ticket.
 section: Server Configuration
 icon: adjustments-horizontal
 ---
 
-Most ticket messaging is configured per **ticket option**. The **panel message** is the one shared message used by every option on that panel.
+Open `/ticket config`. Choose **Manage Ticket Panels**, then **Manage Panels** and the panel you want to edit.
 
 ## Panel message
 
-Edit a panel's public message under **Panel Message** in the panel editor. It accepts either a classic bored embed script or a [Components V2 container script](/scripting/components).
+Choose **Edit** beside **Panel message**, then **Edit message**. Everyone who can read the channel sees this message. Keep questions about individual issues inside the ticket.
 
-You can set:
+For a classic embed, paste this into the form.
 
-- title
-- description
-- color
-- image
-- thumbnail
+```text
+{embed}$v{title: Need help with {guild.name}?}$v{description: Open a private ticket for help with roles, channels or commands.}
+```
 
-The title is optional. Remove the title block from the script to publish a titleless panel.
+Saving the message updates the public panel immediately. **Preview** shows you the saved message privately with its controls disabled. Use **Send Panel** to [replace the panel or move it to another channel](/ticketing/panels-and-options#resend-a-panel).
 
-Under **Option Display**, choose whether enabled options appear as separate **Buttons** or inside one **Dropdown**. Label and emoji are set per option under **Ticket Options → Button**. Button style applies when the panel uses buttons.
-
-When you use a Components V2 script, bored adds the option buttons or dropdown in a separate container below your layout.
+Choose **Edit** beside **Ticket options**. Select an option and open **Appearance** to change its label, emoji or color. Edit **Option display** to [switch to a dropdown](/ticketing/panels-and-options#build-a-multi-option-panel).
 
 ## Welcome messages
 
-Welcome messages are **per option**. Open an option in the configurator and go to **Welcome Message**. These messages also accept either a classic embed script or a Components V2 container script.
+The welcome appears **inside the ticket**. Choose **Edit** beside **Ticket options**, select an option and open **Welcome Message**. Press **Edit message**. For a role request, try this [Components V2](/scripting/components) script.
 
-You can customize:
+```text
+{component}$v{container}$v{text: ### {panel.name} | Ticket #{ticket.number.padded}}$v{text: {user}, which role are you missing? Tell us where you tried to get it.}
+```
 
-- title
-- description
-- color
-- image
-- thumbnail
-- close and claim button labels, emojis, and styles
+Use **Edit Components** to customize **Close** and **Claim**. With a Components V2 script, bored adds the buttons to the last container. You can also save plain text or a classic embed. Saving the welcome updates open tickets for this option.
 
-The title is optional. bored posts the saved message in the new ticket channel and adds the working Close and Claim controls below a Components V2 layout.
+<Callout title="Private preview">
+The private welcome preview uses your profile and a sample ticket number. A real ticket uses the opener and the assigned number. Preview controls are disabled.
+</Callout>
 
 ## Forms
 
-Forms are also **per option**. Enable them under **Forms** in the option editor, or use `/ticket forms` as a shortcut.
+Run `/ticket forms panel:Support` and choose **General support**. Press **New Question** for each question you want members to answer.
 
-When forms are enabled for an option:
+| Label | Answer style | Placeholder |
+| --- | --- | --- |
+| Which command did you try? | Single Line | `/welcome test` |
+| What happened? | Multi Line | `What did you see in Discord?` |
 
-1. The member fills out a modal before the ticket channel is created.
-2. bored posts that option's welcome message in the new ticket.
-3. bored includes the submitted questions and answers. For Components V2 welcomes, the answers are sent as a separate embed.
+Save both questions. If **Ask questions** is off, press **Off** to turn it on. Members see the form after choosing this option.
 
-Use forms when you need context up front — for example, account details, report categories, or application fields.
+![The General support form asks vanity which command they tried and what happened.](/discord-ticket-form.png)
+
+Answers appear in a separate card below the welcome, in the same message. If they’re too long, bored attaches `ticket-answers.txt` to that message.
+
+![Ticket claimed by zorex with vanity’s answers below the welcome.](/discord-ticket-answers.png)
+
+Each option supports **five questions** with up to **1,000 characters** per text answer.
+
+For multiple choice, set the answer type to **Select** and press **Add Option**. Pick **Single Select** for one answer or **Multi Select** for several. If the form has just one select question, members answer it in a private menu.
 
 ## Variables
 
-Ticket welcome messages support bored's shared variables plus ticket-specific placeholders.
+These [variables](/scripting/variables) refer to the new ticket when used in its welcome.
 
-See the [Variables](/scripting/variables) page and open the **Ticketing** tab for the full list. Commonly used placeholders:
+| Variable | Example |
+| --- | --- |
+| `{user}` | `@vanity` |
+| `{ticket.number}` | `42` |
+| `{ticket.number.padded}` | `0042` |
+| `{ticket.channel}` | A link to the ticket channel or private thread |
+| `{panel.name}` | `General support`, the selected option |
+| `{panel.button_label}` | `Get help` |
 
-- `{user}` — ticket opener
-- `{ticket.number}` / `{ticket.number.padded}` — ticket number
-- `{ticket.channel}` — ticket channel mention
-- `{panel.name}` — panel name
-- `{panel.button_label}` — label of the option button the member clicked
-
-Shared **Guild**, **User**, **Channel**, and **Date & Time** variables also work. In welcome messages, user variables refer to the opener and channel variables refer to the ticket channel.
+Use the **ticket number** for commands such as `/ticket notes ticket_id:42`. The variable `{ticket.id}` holds the internal record ID.
 
 ## Channel names
 
-Channel naming is separate from welcome-message variables. Configure it per option under **Ticket Settings → Channel Name Generation**.
-
-Available formats:
-
-- `{option.name}-{ticket.number}`
-- `{option.name}-{ticket.creator.username}`
+Under the option's **Ticket Settings**, choose **Edit** beside **Channel name**. Pick a number or the opener's username. For an option named Support, `{option.name}-{ticket.number}` gives `support-0042` and `{option.name}-{ticket.creator.username}` gives `support-vanity`.

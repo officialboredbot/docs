@@ -5,9 +5,9 @@ section: Miscellaneous
 icon: chat-bubble-bottom-center-text
 ---
 
-Message Tracking records member message totals once enabled. It powers individual stats, server activity leaderboards, and automated milestone award roles.
+Use `/messages view` to check your own count or `/messages leaderboard` to see who sent the most messages. Counts start when the server enables tracking.
 
-Bot and webhook messages are automatically ignored. Channels, categories, and roles can also be explicitly excluded from tracking.
+bored skips bot and webhook messages. You can also [exclude channels, categories and roles](#ignored-targets).
 
 ## Enable tracking
 
@@ -28,7 +28,7 @@ Bot and webhook messages are automatically ignored. Channels, categories, and ro
   </Tab>
 </Tabs>
 
-New message counts start recording immediately once enabled. Disabling tracking pauses new increments without clearing recorded totals.
+Turning tracking off keeps the totals you already have.
 
 ## View statistics
 
@@ -49,32 +49,25 @@ New message counts start recording immediately once enabled. Disabling tracking 
   </Tab>
 </Tabs>
 
-Displays lifetime message count, daily volume, and a rolling 7-day activity breakdown.
+The 42 messages zorex sent today are included in the 316 from the last seven days.
+
+![vanity checks zorex's message count. bored shows 2,486 total, 42 today and 316 over the last seven days.](/discord-message-counts.png)
 
 ## Leaderboard
 
-View the most active members ranked by message count.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+To see who sent the most messages this week, choose **Last 7 days** in the `period` menu. Page 2 starts at position 11 when there are enough entries.
 
 ```text
-/messages leaderboard [page:<integer>]
+/messages leaderboard period:Last 7 days page:2
 ```
 
-  </Tab>
-  <Tab>
+Choose **Today**, **Last 7 days**, **Last 30 days**, **Last 365 days** or **All time**.
 
-```text
-/messages leaderboard page:2
-```
-
-  </Tab>
-</Tabs>
+Leave the period blank for all time. This board counts messages. The [level leaderboard](/leveling#check-your-rank) counts XP, which has a cooldown.
 
 ## Ignored targets
 
-Exclude spam channels, staff channels, or privileged roles from inflating message statistics.
+For example, use `/messages ignore channel:#staff` to skip messages in `#staff`.
 
 <Tabs items={["Ignore", "List"]}>
   <Tab>
@@ -93,11 +86,11 @@ Exclude spam channels, staff channels, or privileged roles from inflating messag
   </Tab>
 </Tabs>
 
-Running `/messages ignore` on an already ignored channel or role un-ignores it.
+Run the same command again to count messages from that channel or role.
 
 ## Milestone award roles
 
-Automatically reward members with specific roles when reaching message thresholds.
+Choose a message count and the role members earn when they reach it.
 
 <Tabs items={["Add", "Remove", "View"]}>
   <Tab>
@@ -123,7 +116,7 @@ Automatically reward members with specific roles when reaching message threshold
   </Tab>
 </Tabs>
 
-Run `/messages sync` after adding or editing award roles to reconcile roles across existing members.
+After changing rewards, run `/messages sync` to update roles for existing members.
 
 <Tabs items={["Sync"]}>
   <Tab>
@@ -137,7 +130,7 @@ Run `/messages sync` after adding or editing award roles to reconcile roles acro
 
 ## Manual adjustments
 
-Staff with `Manage Server` can manually credit or debit message counts.
+With **Manage Server**, you can add to or subtract from a member's message count.
 
 <Tabs items={["Add", "Remove"]}>
   <Tab>
@@ -156,17 +149,17 @@ Staff with `Manage Server` can manually credit or debit message counts.
   </Tab>
 </Tabs>
 
-Modifying balances triggers an automatic check for matching award roles.
+bored checks which reward roles the member qualifies for after each change.
 
 ## Sticky messages
 
-Pin dynamic repeating messages at the bottom of busy channels.
+Keep a [sticky message](/sticky-messages) at the bottom of a busy channel.
 
 <Tabs items={["Add", "View", "List", "Remove"]}>
   <Tab>
 
 ```text
-/messages stickymessage add channel:<channel> message:<string> [pingable:<string>] [ignore_bots:<string>]
+/messages stickymessage add channel:<channel> [pingable:<string>] [ignore_bots:<string>]
 ```
 
   </Tab>
@@ -195,7 +188,7 @@ Pin dynamic repeating messages at the bottom of busy channels.
 
 ## Reset tracking
 
-Wipe all tracked message data and revoke awarded roles server-wide.
+This clears message counts and removes reward roles across the server.
 
 ```text
 /messages reset

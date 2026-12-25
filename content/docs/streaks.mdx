@@ -1,159 +1,50 @@
 ---
 title: Streaks
-description: Run daily streaks with configurable resets, restores, reward roles, and leaderboards.
+description: Set a daily message goal and give members roles for keeping a streak.
 section: Miscellaneous
 icon: fire
 ---
 
-Streaks incentivize active participation by challenging members to meet a daily message threshold and claim their streak daily.
+## Member commands
+
+Run `/streak profile` to see how many messages you have left. Once you hit the goal, run `/streak claim` before the daily reset.
+
+![vanity has sent 7 of 10 messages and has one restore left.](/discord-streak-profile.png)
+
+- `/streak profile member:@vanity` shows vanity’s streak.
+- `/streak leaderboard` shows the longest streaks in the server.
+- `/streak restore` saves a missed day if you have a credit left and the restore window is still open.
 
 ## Server configuration
 
-Configure timezone, daily message volume requirement, and reset schedules.
+Open `/streak config` with **Manage Server**. Turn on **Track messages**, then set the daily goal, time zone and reset time.
 
-<Tabs items={["Enable", "Disable", "Timezone", "Reset time", "Requirement"]}>
-  <Tab>
+![Streaks reset at 1:30 PM in New York. Members need 10 messages a day.](/discord-streak-config.png)
 
-```text
-/streak enable
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak disable
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak timezone timezone:<string>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak reset reset:<string>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak requirement messages:<integer>
-```
-
-  </Tab>
-</Tabs>
-
-Reset time supports 12-hour and 24-hour formats (such as `12 AM`, `8:30 PM`, `00:00`, and `20:30`). The requirement specifies the message quota needed before a streak can be claimed (1–1,000 messages).
-
-## Member commands
-
-<Tabs items={["Profile", "Claim", "Restore", "Leaderboard"]}>
-  <Tab>
-
-```text
-/streak profile [member:<user>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak claim
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak restore
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak leaderboard
-```
-
-  </Tab>
-</Tabs>
-
-`/streak claim` unlocks as soon as the daily message target is fulfilled. Missed streaks can be repaired with `/streak restore` if the user holds restore credits within the configured grace window.
+| Command | Setting |
+| --- | --- |
+| `/streak enable` or `/streak disable` | Turn tracking on or off. |
+| `/streak requirement messages:10` | Require 10 messages a day. You can set a goal from 1 to 1,000. |
+| `/streak timezone timezone:America/New_York` | Use New York time for the daily reset. |
+| `/streak reset reset:1:30 PM` | Reset at 1:30 PM. You can also enter `13:30`. |
 
 ## Restores and grace period
 
-<Tabs items={["Starting restores", "Grace window", "Grant credits"]}>
-  <Tab>
+One credit restores the most recent missed day. Set **Starting restores** and **Restore window** in `/streak config` or use these commands.
 
-```text
-/streak restores amount:<integer>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak restorewindow days:<integer>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak grantrestore member:<user> [amount:<integer>]
-```
-
-  </Tab>
-</Tabs>
-
-Default starting credits range from `0` to `100`. The restore window can be set between `1` and `30` days.
+| Command | What it does |
+| --- | --- |
+| `/streak restores amount:2` | Start members with two credits. You can set this from 0 to 100. |
+| `/streak restorewindow days:3` | Give members three days to restore a streak. The window can be 1 to 30 days. |
+| `/streak grantrestore member:@vanity amount:1` | Give vanity one extra credit. |
 
 ## Reward roles
 
-Staff with `Manage Roles` can assign milestone roles to reward continuous streaks.
+With **Manage Roles**, run `/streak add role:@Regular streak:7` to give members **Regular** after seven days. Members keep earlier roles as they reach new milestones.
 
-<Tabs items={["Add", "Update", "Remove", "List", "Sync"]}>
-  <Tab>
-
-```text
-/streak add role:<role> streak:<integer>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak update role:<role> streak:<integer>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak remove streak:<integer>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak roles
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/streak sync
-```
-
-  </Tab>
-</Tabs>
-
-Milestone roles stack. Running `/streak sync` re-evaluates all members and reclaims roles from members whose streaks lapsed.
+| Command | What it does |
+| --- | --- |
+| `/streak roles` | List all rewards. |
+| `/streak update role:@Regular streak:14` | Move the **Regular** reward from 7 days to 14. |
+| `/streak remove streak:14` | Remove the 14-day reward. |
+| `/streak sync` | Check everyone’s roles and remove rewards for expired streaks. |

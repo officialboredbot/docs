@@ -7,9 +7,13 @@ icon: bug-ant
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Honeypot creates a visible channel that should not be used for normal chat. When a non-bot member sends a message there, bored deletes the message, increments the caught counter, refreshes the notice, and applies the configured punishment without warning the member.
+Honeypot catches accounts that post in every channel. bored puts a warning in `#honeypot`. When a member posts there, bored deletes the message, updates the counter and applies the punishment you chose.
 
-The default punishment is `softban`. All honeypot commands require **Manage Server**.
+You need **Manage Server** to set up Honeypot.
+
+<Callout type="warning" title="Before you turn it on">
+The default **softban** deletes the member’s messages from the last 24 hours across the server. bored bans the member and immediately unbans them so they can rejoin.
+</Callout>
 
 ## Start here
 
@@ -17,11 +21,15 @@ The default punishment is `softban`. All honeypot commands require **Manage Serv
 /honeypot setup
 ```
 
-This creates `#honeypot`, posts a warning notice with an interactive `Caught: N` indicator, and enables detection. Bot and webhook messages are ignored.
+Administrators can also run `/setup system:honeypot`. Both commands create `#honeypot`, post a warning with a live counter and turn on detection immediately. bored ignores the server owner, administrators, bots and webhooks.
+
+![The warning in #honeypot says that posting triggers a softban. The counter starts at zero.](/discord-honeypot-notice.png)
+
+If a member’s highest role is at or above bored’s, bored can send a [staff alert](#alerts) but can’t punish them.
 
 ## Alerts
 
-Configure where honeypot triggers and breach notifications are dispatched.
+Choose a private staff channel for alerts.
 
 <Tabs items={["Syntax", "Example", "Clear"]}>
   <Tab>
@@ -51,26 +59,15 @@ Alerts include the member, trigger channel, applied punishment, message content,
 
 ## Punishment
 
-Configure the automated punishment applied when an account trips the trap.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+Choose **Kick**, **Ban**, **Softban** or **Timeout** from the `action` menu. Check the result with `/honeypot settings`.
 
 ```text
-/honeypot punishment punishments:<actions>
+/honeypot punishment action:Timeout
 ```
 
-  </Tab>
-  <Tab>
+**Timeout** lasts 24 hours. If you set `/honeypot alerts channel:#mod-logs`, staff can see the message that triggered it.
 
-```text
-/honeypot punishment punishments:timeout softban
-```
-
-  </Tab>
-</Tabs>
-
-Supported punishments are `kick`, `ban`, `softban`, and `timeout`. You can combine `timeout` with one removal punishment.
+![The alert in #mod-logs shows vanity’s message in #honeypot and the timeout bored applied.](/discord-honeypot-alert.png)
 
 ## Custom notice message
 
@@ -78,14 +75,15 @@ Supported punishments are `kick`, `ban`, `softban`, and `timeout`. You can combi
   <Tab>
 
 ```text
-/honeypot message set message:<script>
+/honeypot message set
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/honeypot message set message:{embed}$v{title: Trap Channel}$v{description: This channel is a trap for compromised accounts. Sending any message here results in {honeypot.punishment}!}$v{footer: Accounts Caught: {honeypot.caught}}
+/honeypot message set
+Message or Script: {embed}$v{title: Trap Channel}$v{description: Sending a message here results in {honeypot.punishment}.}$v{footer: Accounts caught: {honeypot.caught}}
 ```
 
   </Tab>
@@ -131,7 +129,3 @@ This shows whether Honeypot is enabled, the trap channel, the alert channel, the
 ```
 
 This requests confirmation, deletes the configured honeypot channel when bored can manage it, and clears the saved honeypot config.
-
-<Callout type="warn" title="Punishment limits">
-Honeypot does not punish the server owner or members above bored's highest role. Those triggers can still be reported to the alert channel.
-</Callout>

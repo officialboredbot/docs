@@ -7,11 +7,20 @@ icon: heart
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Booster Roles let server boosters create, color, and manage their own personalized custom roles. Staff can set position anchors, filters, share allowances, and manual booster overrides.
+Members who boost your server can make a custom role and choose its color. Staff control where these roles appear, which names are allowed and who can share a role.
+
+Looking for the perks you get by boosting bored’s support server? Open [Booster perks](/booster).
 
 ## Create a booster role
 
-<Tabs items={["Syntax", "Example"]}>
+<Tabs items={["Example", "Syntax"]}>
+  <Tab>
+
+```text
+/boosterrole create name:Aurora color:#94f4d8 second_color:#ab99ff
+```
+
+  </Tab>
   <Tab>
 
 ```text
@@ -19,16 +28,17 @@ Booster Roles let server boosters create, color, and manage their own personaliz
 ```
 
   </Tab>
-  <Tab>
-
-```text
-/boosterrole create name:VIP color:#ffcc00
-```
-
-  </Tab>
 </Tabs>
 
-If you specify two colors on supported servers, bored renders a smooth role color gradient.
+With **Enhanced Role Colors**, Aurora gets a mint-to-lavender gradient. On other servers, bored blends the two colors into a single shade of blue.
+
+<PreviewSteps labels={["Gradient", "Solid"]}>
+
+![bored confirms that zorex created Aurora with the two colors #94f4d8 and #ab99ff.](/discord-booster-role.png)
+
+![The same command creates Aurora with the blended color #9fc6eb.](/discord-booster-role-solid.png)
+
+</PreviewSteps>
 
 ## Customization
 
@@ -81,6 +91,10 @@ Extracts and applies the dominant color from your Discord avatar.
 
 ## Staff configuration
 
+With **Manage Server**, run `/boosterrole list` to check who owns each custom role.
+
+![The list shows Aurora belongs to zorex, Afterglow to vanity and Cloud nine to arz.](/discord-booster-roles.png)
+
 ### Hierarchy anchor & award role
 
 <Tabs items={["Base role position", "Booster limit", "Award role"]}>
@@ -117,14 +131,14 @@ Allow specific members to keep and manage a booster role even if they are not ac
   <Tab>
 
 ```text
-/boosterrole override add member:@VIP-User
+/boosterrole override add member:@vanity
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/boosterrole override remove member:@VIP-User
+/boosterrole override remove member:@vanity
 ```
 
   </Tab>
@@ -150,7 +164,7 @@ Allow specific members to keep and manage a booster role even if they are not ac
   <Tab>
 
 ```text
-/boosterrole share add member:@friend
+/boosterrole share add member:@vanity
 ```
 
 Shares your booster role with another member. Staff can configure caps with `/boosterrole share max limit:3`.

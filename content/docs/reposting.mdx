@@ -1,0 +1,62 @@
+---
+title: Reposting
+description: Share photos and videos in Discord or have bored repost links automatically.
+section: Miscellaneous
+icon: arrow-path-rounded-square
+---
+
+Run `/repost` in a server, DM or group chat. Paste one public link into `url`. You can leave the caption in.
+
+```text
+/repost url:https://x.com/NASAGoddard/status/899979090509385728
+```
+
+![zorex uses /repost to share NASA Goddard’s video of the Moon’s shadow moving across Earth.](/discord-repost.png)
+
+In Discord, videos play inline and photos appear together in a gallery. The creator’s handle links to their profile.
+
+If a video is too large for Discord, bored compresses it. If it still won’t fit, bored shares a download link or the original post.
+
+## Supported links
+
+Paste Instagram's `/share/` link directly. If it doesn't work, open the public post or Reel in a browser and copy its address. Replacing `/share/` with `/reel/` can lead to a different post.
+
+<div className="platform-table">
+
+| Platform | What gets reposted |
+| --- | --- |
+| <Platform>TikTok</Platform> | Videos and photo slideshows. Slideshows with more than 10 photos get page buttons. |
+| <Platform>Instagram</Platform> | Public posts, carousels and Reels. |
+| <Platform>X</Platform> | Photos, videos, GIFs and text posts. |
+| <Platform>YouTube</Platform> | Shorts. Copy the `youtube.com/shorts/` link. |
+| <Platform>Threads</Platform> | Photos and videos. |
+| <Platform>Bluesky</Platform> | Photos, galleries, videos and text posts. |
+| <Platform>Pinterest</Platform> | Image and video pins, including `pin.it` links. Open an individual pin before copying the link. |
+| <Platform>Twitch</Platform> | Clips and recorded videos. Copy a clip link to share part of a live stream. |
+| <Platform>Medal</Platform> | Clips. |
+| <Platform>Streamable</Platform> | Videos. |
+
+</div>
+
+If a provider limits requests or won't open a post, bored tells you why it couldn't repost the link.
+
+## Repost links automatically
+
+You need **Manage Server** to change these settings. Run `/reposter set setting:on`, then send `bored` followed by the link.
+
+```text
+bored https://bsky.app/profile/bsky.app/post/3myx7vphq3s2j
+```
+
+To repost links without typing `bored`, run `/reposter prefix setting:off`.
+
+| Command | What it does |
+| --- | --- |
+| `/reposter set setting:on` | Turn on automatic reposting. Off by default. |
+| `/reposter prefix setting:on` | Require `bored` before the link. On by default. |
+| `/reposter embed setting:on` | Show the card on automatic reposts. Use `off` to send just the media and a link. |
+| `/reposter suppress setting:on` | Hide the original link preview after a successful repost. On by default. |
+| `/reposter strict setting:on` | Match links in messages that also contain text. Off by default. |
+| `/reposter delete setting:on` | Delete the original message after a successful repost. Off by default. |
+
+bored reposts one link per message. If you send several links together, bored keeps your message and its previews. You can still use `/repost`.

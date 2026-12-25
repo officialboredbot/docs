@@ -1,49 +1,55 @@
 ---
 title: Greet
-description: Send a customizable greet message when a member sends their first message in a channel.
+description: Reply the first time a new member speaks in your chosen channel.
 section: Server Configuration
 icon: hand-raised
 ---
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Greet sends a saved reply when a member sends their first message in a configured channel.
+bored replies the first time a member speaks in the channel you choose. If vanity writes in `#verify` first, they still get a reply when they say hello in `#chat`.
 
-Unlike welcome messages which send immediately when someone joins the guild, Greet waits until the member actually participates in chat.
+<PreviewSteps labels={["First reply", "Test post"]}>
+
+![vanity asks about event pings in #chat. bored replies to that message and mentions vanity in the welcome.](/discord-greet-reply.png)
+
+![A test uses vanity’s name and posts the greeting by itself, without replying or sending a notification.](/discord-greet-test.png)
+
+</PreviewSteps>
 
 ## Set up a greet message
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+Run this command to greet members in `#chat` and delete each reply after a minute.
 
 ```text
-/welcome greet add channel:<channel> message:<text or embed> [pingable:<on or off>] [self_destruct:<seconds>]
+/welcome greet add channel:#chat self_destruct:60 pingable:Off
 ```
 
-  </Tab>
-  <Tab>
+In **Message or Script**, paste the greeting below. bored fills in both variables when someone speaks.
 
 ```text
-/welcome greet add channel:#general message:Welcome to {guild.name}, {user.mention}! Grab roles in #roles. self_destruct:60
+Welcome to {guild.name}, {user.mention}! Grab roles in #roles.
 ```
 
-  </Tab>
-</Tabs>
+![The First Message Greeting form shows the variables and the text for #chat before zorex submits it.](/discord-greet-form.png)
 
 ## Update message content
 
+Run `/welcome greet message` and edit the reply in the form. Your channel, reply notifications and deletion timer stay the same.
+
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
 
 ```text
-/welcome greet message message:<text or embed>
+/welcome greet message
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/welcome greet message message:Hey {user.mention}, check out #roles for roles!
+/welcome greet message
+Message or Script: Hey {user.mention}, pick your event pings in #roles!
 ```
 
   </Tab>
@@ -54,6 +60,8 @@ Unlike welcome messages which send immediately when someone joins the guild, Gre
 ```text
 /welcome greet config [channel:<channel>]
 ```
+
+![The first reply in #chat expires after 60 seconds. Twelve members have been greeted.](/discord-greet.png)
 
 ## Mentions & auto-delete
 
@@ -76,6 +84,8 @@ Unlike welcome messages which send immediately when someone joins the guild, Gre
 
 ## Test a greeting
 
+Tests post in the configured channel without notifying anyone or adding a member to greeting history.
+
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
 
@@ -87,7 +97,7 @@ Unlike welcome messages which send immediately when someone joins the guild, Gre
   <Tab>
 
 ```text
-/welcome greet test channel:#general member:@member
+/welcome greet test channel:#chat member:@vanity
 ```
 
   </Tab>
@@ -99,7 +109,7 @@ Unlike welcome messages which send immediately when someone joins the guild, Gre
   <Tab>
 
 ```text
-/welcome greet resetuser member:@member
+/welcome greet resetuser member:@vanity
 ```
 
 Clears a member from greet tracking so they receive another greeting on their next message.

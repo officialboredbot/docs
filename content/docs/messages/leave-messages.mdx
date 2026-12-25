@@ -1,78 +1,53 @@
 ---
 title: Leave Messages
-description: Send configurable leave messages to one or more channels when members leave.
+description: Preview a goodbye and choose where it appears when someone leaves or gets kicked.
 section: Server Configuration
 icon: user-minus
 ---
 
-import { Tabs, Tab } from "fumadocs-ui/components/tabs";
-
-Leave Messages dispatch custom departure notices when members leave or are kicked from your server.
-
-<Callout type="warning" title="Raid state">
-When AntiRaid **raid state** is active, leave messages are temporarily paused.
-</Callout>
+bored can post a goodbye when someone leaves the server or gets kicked. The same message covers both, so choose wording that works either way.
 
 ## Add a leave message
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+You need **Manage Server**. Choose a text channel or an open public thread where you and bored can both read and send messages.
 
 ```text
-/welcome leave add channel:<channel> message:<text or embed script>
+/welcome leave add channel:#goodbye
 ```
 
-  </Tab>
-  <Tab>
+In **Message or Script**, paste the following text and press **Submit**.
 
 ```text
-/welcome leave add channel:#goodbye message:Goodbye {user.name}, we'll miss you!
+{user.display_name} left {guild.name}. We're at {guild.count_formatted} members.
 ```
 
-  </Tab>
-</Tabs>
+![bored posts "vanity left bored. We're at 3,402 members." in #goodbye.](/discord-leave-result.png)
+
+`{user.display_name}` shows the name people saw in chat. `{guild.count_formatted}` adds commas to the member count. Use `{guild.count}` for plain digits. You can also use [other variables](/scripting/variables), an [embed](/scripting/embeds) or a [Components V2 script](/scripting/components). Give bored **Embed Links** for embeds.
+
+- Choose `self_destruct:30` to remove each goodbye after 30 seconds. The timer accepts `1` through `60` seconds. Leave it blank or choose `0` to keep the message.
+- Choose `pingable:On` to notify roles you and bored can both mention. New goodbyes start with role pings off.
+- Choose `silent:On` to skip push and desktop notifications.
 
 ## View & test leave messages
 
-<Tabs items={["View saved message", "Test live in channel", "List channels"]}>
-  <Tab>
+Run `/welcome leave manage` and select `#goodbye`. Choose **Preview** to see a private example with your profile. **Edit** lets you change the wording, timer and notifications. Use **Add** to post in another channel.
+
+![zorex opens the goodbye menu for #goodbye. The message stays in chat and role pings are off.](/discord-leave.png)
+
+To check the saved text or script privately, use `/welcome leave view channel:#goodbye`. Use `/welcome leave list` to see the channels you can access.
+
+**Test posts a real goodbye.** Choose a current member for the example and specify one channel. Leaving `channel` blank sends the test to every saved goodbye channel.
 
 ```text
-/welcome leave view channel:#goodbye
+/welcome leave test member:@vanity channel:#goodbye
 ```
 
-  </Tab>
-  <Tab>
+The test uses the saved timer and sends no pings or notifications. Leave `member` blank to use your own profile.
 
-```text
-/welcome leave test [member:<user>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/welcome leave list
-```
-
-  </Tab>
-</Tabs>
+If goodbyes and tests stop, check `/antiraid config`. bored pauses both during a raid. [End raid mode](/antiraid#end-raid-mode) when the server is ready to reopen.
 
 ## Remove or reset
 
-<Tabs items={["Remove single", "Reset all"]}>
-  <Tab>
-
-```text
-/welcome leave remove channel:#goodbye
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/welcome leave reset
-```
-
-  </Tab>
-</Tabs>
+- `/welcome leave remove channel:#goodbye` stops future goodbyes in one channel.
+- `/welcome leave reset` asks before clearing all goodbyes. Your [welcome messages](/messages/welcome-messages) stay in place.

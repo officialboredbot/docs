@@ -1,193 +1,100 @@
 ---
 title: AntiRaid
-description: Protect your server from join floods, default-avatar accounts, and very new accounts.
+description: Alert staff when too many accounts join at once and lock channels during a raid.
 section: Server Security
 icon: shield-exclamation
 ---
 
-import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+During a raid, check `/antiraid config` for active locks, join rules and when automatic removals stop. [End raid mode](#end-raid-mode) to reopen the server.
 
-AntiRaid focuses on join-based threats and automated bot raids. It detects join spikes, disposable throwaway accounts, and default-avatar spammers before they settle into your community.
+## First-time setup
+
+You need **Manage Server**. Pick a staff channel with `/settings modlog channel:#mod-logs` and make sure bored can post there. If you already ran [`/setup`](/moderation#first-time-setup), check your existing log channel first.
+
+Run `/antiraid setup` to turn on **Mass joins**. The default limit is **5 accounts in 10 seconds**.
+
+![bored confirms that AntiRaid is on.](/discord-antiraid-setup.png)
+
+At the limit, bored alerts staff and pauses welcome and leave messages. Kicks, bans and channel locks are off by default. Running setup again shows your current settings.
+
+![After five accounts join in ten seconds, bored alerts staff that welcomes and goodbyes are paused and shows how to end raid mode.](/discord-antiraid-alert.png)
 
 ## Mass join protection
 
-Monitors rapid join floods. When too many accounts join in a short timeframe, AntiRaid trips, enters temporary raid state, locks channels, and bans upcoming join attempts.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+This example locks text channels after eight joins in ten seconds. Everyone stays in the server.
 
 ```text
-/antiraid massjoin setting:<on or off> [threshold:<number>] [action:<kick or ban>] [lock_channels:<true or false>] [punish:<true or false>]
+/antiraid massjoin setting:on threshold:8 lock_channels:On punish:Off
 ```
 
-  </Tab>
-  <Tab>
+- `threshold` counts distinct accounts over 10 seconds. Choose 1 to 100.
+- `lock_channels:On` denies **Send Messages** for `@everyone` in text channels. Give bored **Manage Roles**. Other role overrides can still allow someone to speak.
+- `punish:On` starts a 10-minute kick or ban window, beginning with the account that reaches the limit. Earlier arrivals stay. Choose `action:kick` or `action:ban` explicitly.
 
-```text
-/antiraid massjoin setting:on threshold:5 action:ban lock_channels:true punish:true
-```
+A removal window can run without a channel lock. In that case welcome and leave messages stay on. When you change a rule, options you leave out keep their saved values.
 
-  </Tab>
-</Tabs>
+### Read the raid status
 
-When massjoin triggers, bored turns **raid state** on automatically. While raid state is active, system welcome and goodbye messages are paused. Raid state clears automatically once the trigger batch has been resolved.
+Open `/antiraid config`. The private **Overview** shows whether raid mode is active and when kicks or bans stop. Choose **Edit** beside **Mass joins** to change the threshold or response.
 
-## Default avatar filtering
+<PreviewSteps labels={["Watching", "Raid mode", "Timer only"]}>
 
-Automatically penalize accounts that join with no custom profile picture (default Discord avatar).
+![Raid mode is off. The alert threshold is five joins in ten seconds and alerts go to the mod log.](/discord-antiraid-ready.png)
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+![AntiRaid has locked five channels and paused welcomes. Kicks stop at 11:38 AM.](/discord-antiraid-config.png)
 
-```text
-/antiraid avatar setting:<on or off> [action:<kick or ban>]
-```
+![Only the kick timer is running. New joins are removed for another five minutes, while channels stay open and greetings continue.](/discord-antiraid-timer.png)
 
-  </Tab>
-  <Tab>
+</PreviewSteps>
 
-```text
-/antiraid avatar setting:on action:kick
-```
+Channels can stay locked after the kick timer expires. Use `/antiraid state setting:off` to restore channels or stop removals early.
 
-  </Tab>
-</Tabs>
+## Check individual joins
 
-## New account age restrictions
+Open **Join checks** in `/antiraid config`. Choose **Edit** beside **Account age**, **Default avatars** or **Unverified bots**. Pick **Kick**, **Ban** or **Off** for each check.
 
-Block accounts that were created too recently to prevent throwaway alt raids.
+![Eight joins in ten seconds trigger a lockdown. The panel also shows an account age limit of seven days and a check for unverified bots.](/discord-antiraid-checks.png)
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+The individual checks also run outside a raid. Put bored’s role above the members it needs to remove and give it **Kick Members** or **Ban Members** for the action you choose.
 
-```text
-/antiraid newaccounts setting:<on or off> [threshold:<minimum days>] [action:<kick or ban>]
-```
+### Account age
 
-  </Tab>
-  <Tab>
+`/antiraid newaccounts setting:on threshold:7 action:kick` removes members whose Discord accounts are less than seven days old. The threshold is in days, from 1 to 3,650.
 
-```text
-/antiraid newaccounts setting:on threshold:7 action:ban
-```
+### Default avatars
 
-  </Tab>
-</Tabs>
+`/antiraid avatar setting:on action:kick` removes people who join with a default Discord avatar. This includes legitimate members who haven’t set a picture.
 
-In this example, accounts younger than `7` days are immediately banned upon joining.
+### Unverified bots
 
-## External apps lockdown
+`/antiraid bots setting:on action:kick` removes bots without Discord’s verified bot badge. This check is off until you enable it. If you also use [AntiNuke](/antinuke#bot-addition-protection), check its bot rules before inviting a new app.
 
-Strips the **Use External Apps** permission across all managed server channels for `@everyone` to prevent unauthorized user-app spam and webhooks during raids.
+## Give someone a one-time pass
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+Use `/antiraid whitelist toggle member:@vanity` to let vanity skip the checks once. The next join uses the pass. Run the same command again before they join to revoke it. `/antiraid whitelist view` lists unused passes.
 
-```text
-/antiraid apps [excluded:<roles>]
-```
+## End raid mode
 
-  </Tab>
-  <Tab>
+Run `/antiraid state setting:off`. bored stops automatic raid removals, resumes welcome and leave messages and restores the previous **Send Messages** setting in channels it locked. Channels that were already locked stay locked.
 
-```text
-/antiraid apps excluded:@Staff @Trusted
-```
+If a channel can’t be restored, check bored’s **Manage Roles** permission there and run the command again. You can start raid mode manually with `/antiraid state setting:on` to pause welcome and leave messages.
 
-  </Tab>
-</Tabs>
+![Raid mode is off but one channel still needs to be restored. Give bored Manage Roles, then retry with /antiraid state.](/discord-antiraid-pending.png)
 
-## Whitelist
+## Other settings
 
-AntiRaid whitelist entries are single-use tokens consumed when that specific user joins, allowing trusted friends or alternate accounts to bypass filters once.
+- `/antiraid toggle setting:on` turns on mass joins, account age and default avatar checks after confirmation. The unverified bot check stays separate.
+- `/antiraid toggle setting:off` pauses all four checks. End an active raid separately to release channel locks.
+- `/antiraid reset` asks before clearing the join rules and ending raid mode. Unused passes and external app permissions stay in place.
 
-### Whitelist a member
+### External apps
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/antiraid whitelist toggle member:<user>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antiraid whitelist toggle member:@trusted-member
-```
-
-  </Tab>
-</Tabs>
-
-### View whitelist entries
-
-```text
-/antiraid whitelist view
-```
-
-## Management & Controls
-
-### View settings
-
-```text
-/antiraid config
-```
-
-### Manual raid state
-
-Enable or disable raid state manually. Turning it off clears the punish window and unlocks channels locked by AntiRaid.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/antiraid state setting:<on or off>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antiraid state setting:off
-```
-
-  </Tab>
-</Tabs>
-
-### Global toggle
-
-Quickly toggle all AntiRaid modules on or off without altering saved parameters:
-
-```text
-/antiraid toggle setting:on
-```
-
-### Reset configuration
-
-Disables all AntiRaid modules, clears the punish window, turns raid state off, and unlocks locked channels.
-
-```text
-/antiraid reset
-```
+`/antiraid apps` changes **Use External Apps** across channels. List roles to exempt in `excluded`. This is a lasting permission change. Ending a raid or resetting AntiRaid won’t undo it.
 
 ## Post-raid cleanup
 
-If a raid occurred before filters were configured, purge accounts that joined within a specific recent time window:
+Review `/joins duration:1h` first. With **Ban Members**, use `/antiraid raid time:10m action:kick reason:raid cleanup` to review a removal count. Check the time range before you approve.
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/antiraid raid time:<duration> action:<kick or ban> reason:<reason>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antiraid raid time:2h action:ban reason:raid cleanup
-```
-
-  </Tab>
-</Tabs>
+<Callout type="warn" title="The time range includes regular members">
+Cleanup targets everyone bored can remove who joined in that period, including people who passed the checks. Choose **Deny** if you only want to remove specific accounts.
+</Callout>

@@ -1,60 +1,54 @@
 ---
 title: Boost Messages
-description: Send configurable thank-you messages when members boost the server.
+description: Thank boosters by name, show the server’s boost count and preview the message privately.
 section: Server Configuration
 icon: gift
 ---
 
-import { Tabs, Tab } from "fumadocs-ui/components/tabs";
-
-Boost Messages automatically dispatch celebratory thank-you announcements when members boost your Discord server.
+Choose where bored thanks people for boosting your server. You can save one message per channel and use different wording in each.
 
 ## Add a boost message
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+You need **Manage Server**. Pick a text channel or an open public thread where you and bored can both read and send messages.
+
+To thank boosters without a push or desktop notification, run the following command.
 
 ```text
-/settings boosts add channel:<channel> message:<text or embed script>
+/settings boosts add channel:#boosts silent:On
 ```
 
-  </Tab>
-  <Tab>
+In **Message or Script**, paste the text below and press **Submit**.
 
 ```text
-/settings boosts add channel:#boosts message:Thank you for boosting {guild.name}, {user.mention}! ✨
+Thanks for boosting {guild.name}, {user.mention}! We’re at {guild.boost_count} boosts.
 ```
 
-  </Tab>
-</Tabs>
+![bored thanks zorex in #boosts and shows the new total of 14 boosts.](/discord-boost-result.png)
+
+If zorex boosts the server, `{user.mention}` mentions zorex and `{guild.boost_count}` shows the new total. For a name without a mention, use `{user.name}`. Browse [all variables](/scripting/variables) for more options.
+
+- `silent:On` keeps mentions visible in chat. Choose **Off** to restore normal notifications. Boost messages have no `pingable` option for roles.
+- `self_destruct:30` deletes the thank-you after 30 seconds. Choose `1` through `60` seconds. Leave it blank or set `0` to keep the message.
+
+You can also paste an [embed script](/scripting/embeds) or a [Components V2 script](/scripting/components). Give bored **Embed Links** if you use an embed.
 
 ## View & test boost messages
 
-<Tabs items={["View message", "Test live in channel", "List channels"]}>
-  <Tab>
+Run `/settings boosts manage` and select `#boosts`. Choose **Preview** for a private example using your profile. **Edit** lets you change the message, timer and delivery. Use **Add** for another channel.
 
-```text
-/settings boosts view channel:#boosts
-```
+![vanity checks the boost message in #boosts. It stays in chat and uses silent delivery.](/discord-boost.png)
 
-  </Tab>
-  <Tab>
+To read the saved text or script privately, use `/settings boosts view channel:#boosts`. Use `/settings boosts list` to see the channels you can access.
+
+**Test posts in the channel.** It uses your profile and the current boost count. It sends no pings or notifications and keeps the saved deletion timer.
 
 ```text
 /settings boosts test channel:#boosts
 ```
 
-  </Tab>
-  <Tab>
-
-```text
-/settings boosts list
-```
-
-  </Tab>
-</Tabs>
-
 ## Remove a boost message
+
+Stop future thank-you messages in `#boosts` with the following command. Messages in other channels keep working.
 
 ```text
 /settings boosts remove channel:#boosts

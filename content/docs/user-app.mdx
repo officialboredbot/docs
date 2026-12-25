@@ -1,0 +1,125 @@
+---
+title: User Apps
+description: Use bored for free in DMs, group chats and servers, even if the server hasn't added bored.
+section: Overview
+icon: chat-bubble-bottom-center-text
+---
+
+import { FaDiscord } from "react-icons/fa6";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+
+<div className="user-app-actions">
+  <a href="https://bored.rest/invite?to=account"><FaDiscord aria-hidden="true" /> Add to account</a>
+  <a href="https://bored.rest/commands?type=apps">Commands</a>
+</div>
+
+Select **Authorize**, then type `/` in any chat and pick **bored**.
+
+## Try it in a DM
+
+<div className="user-app-examples">
+<PreviewSteps labels={["Repost", "Translate", "Remind me"]}>
+  <div>
+
+Paste a [public post link](/reposting#supported-links) into `/repost` to share a photo or video in the chat.
+
+![zorex uses /repost to share NASA Goddard’s video of the Moon’s shadow moving across Earth.](/discord-repost.png)
+
+  </div>
+  <div>
+
+Right-click a message or press and hold it on mobile. Under **Apps**, choose **Translate Message** to read the translation privately.
+
+![vanity asks a question in French. zorex chooses Translate Message and sees "Meet up in 45 minutes?" with a link to the source.](/discord-translate-message.png)
+
+To write back in French, run `/translate to_language:French` and paste your reply into the form.
+
+  </div>
+  <div>
+
+In the message menu, open **Apps** and choose **Remind Me**. Enter `30m` and submit. In half an hour, bored will DM you a link to the message.
+
+![The Remind me form asks how long to wait before sending a link by DM.](/discord-remind-message.png)
+
+[View or cancel your reminders](#come-back-to-a-message).
+
+  </div>
+</PreviewSteps>
+</div>
+
+## More in the Apps menu
+
+<Accordions>
+<Accordion title="On a message">
+
+- **Transcribe Message** turns a voice note or video into text. Forwarded attachments work too.
+- **Convert to GIF** works on an image or video. Use [`/media gif`](/media#gif-and-video-conversions) to change the speed or size.
+- **Quote Message** turns the message into a [quote image](/media#quote-a-message). If a forward hides the author, quote the original instead.
+
+</Accordion>
+<Accordion title="On a profile">
+
+Right-click a name and choose **Apps**. Open **User Avatar** or **User Banner** to see the full image. **User Info** shows details like when the account was created.
+
+You can also use `/avatar`, `/banner` and `/userinfo`. [More profile commands](/lookups#use-them-anywhere).
+
+</Accordion>
+</Accordions>
+
+## Come back to a message
+
+**Remind Me** saves a link without copying the message text. It always sends the link by DM, even if your other reminders go to a channel. You'll need access to the original message to open it.
+
+Use `/remind list` to see upcoming reminders. To cancel one, run `/remind remove` and pick it from the suggestions. You can also [set a repeating reminder](/lookups#reminders).
+
+## Set your timezone
+
+Save your city with `/timezone set location:London`. Use `/timezone view user:@vanity` to check the time for a friend who’s set theirs.
+
+## Choose who sees replies
+
+Run `/private enabled:On` to keep replies to global commands like `/help` and `/repost` to yourself. This includes message and profile actions available through User Apps. It doesn't change server-only commands or prefix commands.
+
+Choose `Off` to share replies in chat. Your reminder list stays private.
+
+Run `/private` to check your setting. If the server turns off **Use External Apps**, only you can see replies from your account install there.
+
+![zorex checks /private. The account setting is off, but Discord keeps replies private in this channel.](/discord-private-replies.png)
+
+## Find a command
+
+`/help` links to the [help page](https://bored.rest/help) and [support server](https://discord.gg/boredbot). Try `/help query:repost` for an example, or browse [**User Apps**](https://bored.rest/commands?type=apps).
+
+<PreviewSteps labels={["/help", "/help query:repost"]}>
+
+![bored replies with the help and support links in a DM.](/discord-account-help.png)
+
+![The /repost example shows where to paste the link.](/discord-account-repost-help.png)
+
+</PreviewSteps>
+
+<Accordions>
+<Accordion title="Can't find bored in a DM?">
+
+Open bored's Discord profile and choose **Add App**, then **Add to My Apps**. Select **Authorize** on the account you use for that chat. Back in the DM, type `/help` and look for bored's icon.
+
+</Accordion>
+</Accordions>
+
+## Pick an option
+
+Give `/misc choose` two to five options. Use a separate field for each one.
+
+```text
+/misc choose option_one:sushi option_two:pizza
+```
+
+bored replies with just the pick. Spoilers stay hidden and mentions won’t ping anyone.
+
+## Play games with a friend
+
+In a DM or group chat, try [tic-tac-toe](/games#example-tictactoe) with `/tictactoe` or [rock paper scissors](/games#example-rps) with `/rps`.
+
+## Server access
+
+For serious server management, [add the server bot](/#add-bored-to-your-server). After the free trial, you pay once per server, starting at [**$5.99**](/purchase#pricing). User Apps stay free for everyone.

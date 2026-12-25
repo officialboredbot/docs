@@ -1,56 +1,125 @@
 ---
 title: Introduction
-description: Start here to understand bored and find the right setup guide.
+description: bored is an all-in-one Discord bot built around moderation and AntiNuke. Use it for tickets, music, games and more.
 section: Overview
 icon: home
 ---
 
 import {
+  FaBug,
+  FaBullhorn,
+  FaClipboardList,
   FaFileLines,
+  FaGavel,
   FaGear,
+  FaImage,
+  FaMicrophone,
   FaPalette,
+  FaServer,
   FaShieldHalved,
+  FaTicket,
+  FaUserShield,
   FaWandMagicSparkles
 } from "react-icons/fa6";
 
-bored is a multi-purpose Discord bot for moderation, security, automation, configuration, and everyday server management.
+Use bored for free in DMs and group chats when you [**add it to your account**](/user-app).
+
+To set up and manage a server, [add the server bot](#add-bored-to-your-server). After the [free trial](/purchase#free-server-trial), you pay once, starting at [**$5.99 per server**](/purchase#pricing).
+
+<Callout type="warning" title="Prefix commands are being phased out">
+Instead of `,ban`, use `/ban` or `@bored ban`. You’ll still be able to mention bored to run commands and [aliases](/command-aliases) after we remove custom prefixes.
+</Callout>
+
+## Add bored to your server
+
+1. [Invite bored](https://bored.rest/invite?to=server) and choose a server where you have **Manage Server**.
+2. Open **Roles** in **Server Settings** and move bored above the roles it needs to manage.
+3. Give bored **Manage Roles** and **Manage Channels**. Make sure no channel blocks bored's **Manage Roles** permission.
+
+bored posts a welcome message in your system channel or another channel it can use. Check it for your trial end date and links to [commands](https://bored.rest/commands), [status](https://bored.rest/status) and [support](https://discord.gg/boredbot).
+
+![zorex adds bored. The welcome card shows where to move bored's role, how to run /setup and when the trial ends. The buttons open Docs, Commands, Status and Support server.](/discord-install.png)
+
+## Run setup
+
+With **Administrator**, type `/setup` in a staff channel and select bored's command. Leave `system` blank for the default, `moderation`.
+
+<Callout type="warning" title="Already using jail?">
+Running moderation setup again sends moderation logs back to `#jail-log`. If your jail still uses a forum, setup replaces that forum with a text channel and deletes the old forum. Save any posts you need before continuing.
+</Callout>
+
+On a new server, bored creates the `Jailed` role, `#jail` and `#jail-log`. It reuses matching roles and text channels and updates channel permissions for [jail](/moderation#jail).
+
+![zorex runs /setup. bored confirms the jail channels, Jailed role and modlog are ready.](/discord-setup.png)
+
+Check that staff can see `#jail-log`. To send [moderation logs](/moderation#modlog-channel) to an existing staff channel, run `/settings modlog channel:#mod-logs` after setup.
+
+## Choose a system
+
+Pick a **system** in `/setup` or use its own setup command. For example, `/setup system:antinuke` and `/antinuke setup` both apply the defaults immediately.
+
+<div className="setup-systems platform-table">
+
+### Protect your server
+
+| System | What happens |
+| --- | --- |
+| <FaGavel aria-hidden="true" /> `moderation` | Sets up [jail and moderation logs](/moderation#first-time-setup). This is the default. |
+| <FaGavel aria-hidden="true" /> `mute` | Sets up the roles for [image and reaction mutes](/moderation#image--reaction-mutes). |
+| <FaUserShield aria-hidden="true" /> `antiraid` | Turns on [mass join detection](/antiraid). Five joins in ten seconds trigger an alert and pause greetings. |
+| <FaShieldHalved aria-hidden="true" /> `antinuke` | Adds missing [AntiNuke rules](/antinuke). Some rules ban on the first action. Only the owner or an AntiNuke admin can run it. |
+| <FaServer aria-hidden="true" /> `filter` | Turns on [five filters](/filter#quickstart) across the server for invites, spam, caps, mass mentions and emoji. |
+| <FaBug aria-hidden="true" /> `honeypot` | Enables [`#honeypot`](/honeypot). The default **softban** also clears the member's last 24 hours of messages. |
+
+### Set up channels
+
+| System | What happens |
+| --- | --- |
+| <FaClipboardList aria-hidden="true" /> `logs` | Sets up nine private [log channels](/logging) and changes the destination for every event. |
+| <FaTicket aria-hidden="true" /> `ticket` | Opens the private [ticket setup](/ticketing/setup) to choose a support role, panel and log channel. |
+| <FaMicrophone aria-hidden="true" /> `voicemaster` | Creates [Join to Create](/voicemaster) and offers a separate private lobby. |
+| <FaServer aria-hidden="true" /> `suggest` | Opens a form to choose where [suggestions](/suggestions) appear and whether staff review them first. |
+| <FaImage aria-hidden="true" /> `autopfp` | Asks for a [collection and channel](/autopfp). The first batch posts as soon as you submit. |
+
+</div>
+
+## Find a command
+
+`/help` links to the [help page](https://bored.rest/help) and [support server](https://discord.gg/boredbot). Use `/help query:welcome add` to see the options, permissions and an example.
+
+<PreviewSteps labels={["/help", "/help query:welcome add"]}>
+
+![bored replies with the help and support links.](/discord-server-help.png)
+
+![Command details for /welcome add.](/discord-help.png)
+
+</PreviewSteps>
+
+In a server, `/help` replies in the channel unless you’ve enabled [private replies](/user-app#choose-who-sees-replies) or Discord requires them.
+
+On [**bored.rest/commands**](https://bored.rest/commands), choose **Server** and pick **Prefix** or **Slash**. Switch to **User Apps** to see which commands work with [your account](/user-app).
+
+You can also mention bored to run a command like `@bored help` or an [alias](/command-aliases) like `@bored m10 @vanity`.
 
 ## Guides
 
 <Cards>
-  <Card
-    title="Customization"
-    icon={<FaPalette />}
-    href="/customization"
-  >
-    Change bored's server profile with a custom avatar, banner, bio, nickname, or a full reset back to default.
+  <Card title="Changelog" icon={<FaBullhorn />} href="/changelog">
+    See what's new, which commands moved and what we fixed.
   </Card>
-  <Card
-    title="Server Security"
-    icon={<FaShieldHalved />}
-    href="/moderation"
-  >
-    Start with moderation setup, then move into antinuke and the rest of bored's server protection tools.
+  <Card title="Customization" icon={<FaPalette />} href="/customization">
+    Change bored's avatar, banner, bio and nickname in your server.
   </Card>
-  <Card
-    title="Server Configuration"
-    icon={<FaGear />}
-    href="/messages/welcome-messages"
-  >
-    Set up roles, system messages, invite tracking, automation, and other server features.
+  <Card title="Server Security" icon={<FaShieldHalved />} href="/moderation">
+    Set up moderation logs, jail and protection against raids.
   </Card>
-  <Card
-    title="Miscellaneous"
-    icon={<FaWandMagicSparkles />}
-    href="/message-tracking"
-  >
-    Manage message tracking, autosnipe, counter channels, giveaways, and related utility features.
+  <Card title="Server Configuration" icon={<FaGear />} href="/messages/welcome-messages">
+    Welcome new members, announce boosts and send a goodbye when someone leaves.
   </Card>
-  <Card
-    title="Resources"
-    icon={<FaFileLines />}
-    href="/scripting/embeds"
-  >
-    Find shared embed scripting and variable reference material used across the bot.
+  <Card title="Lookups & Reminders" icon={<FaWandMagicSparkles />} href="/lookups">
+    Check a member's profile, find a server's owner or set a repeating reminder.
+  </Card>
+  <Card title="Resources" icon={<FaFileLines />} href="/scripting/embeds">
+    Write an embed and fill it with names, dates and other variables.
   </Card>
 </Cards>

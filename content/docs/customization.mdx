@@ -1,11 +1,11 @@
 ---
 title: Customization
-description: Customize bored's server profile with a custom avatar, banner, bio, nickname, or reset.
+description: Change bored's avatar, banner, bio, nickname and name style in your server.
 section: Overview
 icon: paint-brush
 ---
 
-Use customization to change how bored appears inside your server with a server-specific avatar, banner, bio, and nickname.
+Changes you make with `/customize` apply only to your server.
 
 <Callout type="warning" title="Access and cooldowns">
 Customization is available to the **server owner** and **antinuke admins**. Avatar, banner, bio, and reset each have a **6 hour** cooldown. `/customize name` has a **5 minute** cooldown.
@@ -13,7 +13,7 @@ Customization is available to the **server owner** and **antinuke admins**. Avat
 
 ## Update avatar
 
-Set bored's server avatar for the current server using an image URL or direct file upload.
+Paste an image link or upload a file.
 
 <Tabs items={["Syntax", "Example", "Upload"]}>
   <Tab>
@@ -110,6 +110,17 @@ Set bored's nickname in the current server.
 </Tabs>
 
 This only changes the server nickname. It uses the shorter **5 minute** cooldown.
+
+## Name style
+
+Use `/customize namestyle` to pick a font, effect and color for bored's name. **Gradient**, **Glow**, **Prism** and **Gummy** take a second color. You can use color names or hex codes.
+
+```text
+/customize namestyle font:Sakura effect:Glow color:pink color_two:cyan
+/customize namestyle reset:on
+```
+
+The last command resets only the name style. It keeps your nickname and profile images.
 
 ## Reset
 

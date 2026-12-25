@@ -4,6 +4,9 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import { notFound } from "next/navigation";
 import { getMDXComponents } from "../../../mdx-components.jsx";
 
+// Keep shared caches from serving an old guide after a release.
+export const revalidate = 120;
+
 export default async function Page(props) {
   const params = await props.params;
   const slug = params.slug ?? [];
@@ -11,9 +14,13 @@ export default async function Page(props) {
   if (!page) notFound();
 
   const MDX = page.data.body;
+  // Keep the active release and archived months within reach on the long changelog.
+  const toc = slug[0] === "changelog"
+    ? page.data.toc.filter((item) => item.depth === 2)
+    : page.data.toc;
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full} tableOfContent={{ style: "clerk" }}>
+    <DocsPage toc={toc} full={page.data.full} tableOfContent={{ style: "clerk", single: true }}>
       {!page.data.full ? <DocsTitle>{page.data.title}</DocsTitle> : null}
       {!page.data.full ? <DocsDescription>{page.data.description}</DocsDescription> : null}
       <DocsBody>

@@ -1,83 +1,69 @@
 ---
 title: Quick setup
-description: Create the default Support panel and open the ticket configurator.
+description: Choose your support team and post a ticket panel.
 section: Server Configuration
 icon: cog-6-tooth
 ---
 
-import { Tabs, Tab } from "fumadocs-ui/components/tabs";
-
-Use quick setup when you want a complete, working ticket panel without manual category and channel setup.
+Run `/ticket setup` with **Manage Server**. Give bored **Manage Channels** so it can create private tickets.
 
 ## Run quick setup
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+![bored replies privately with a Setup button.](/discord-ticket-setup.png)
 
-```text
-/ticket setup
-```
+Press **Setup**.
 
-  </Tab>
-  <Tab>
+1. **Select Support Roles**. Choose `@Support` and any other roles that should handle tickets.
+2. **Setup Logging**. Pick a private channel like `#ticket-logs`. Give bored **View Channel**, **Send Messages** and **Read Message History** there.
+3. **Send Ticket Panel**. Pick `#support`. bored posts the panel as soon as you select the channel. It needs **View Channel**, **Send Messages** and **Embed Links**.
 
-```text
-/ticket setup
-```
+Administrators can also start with `/setup system:ticket`. Once the panel is live, use [`/ticket config`](#open-the-configurator) to change it.
 
-  </Tab>
-</Tabs>
+![The public panel has a single Create a ticket button.](/discord-ticket-panel.png)
 
-Quick setup prompts for:
+## Test your first ticket
 
-- Support roles for the default `Support` option
-- Channel where close logs and transcripts should be sent
-- Channel where the public panel embed should be posted
+Press **Create a ticket** in `#support`. Check that staff can see the ticket and other members can’t. Ask a staff member to claim it, reply and close it. Look for the [close log and transcript](/ticketing/logs) in `#ticket-logs`.
 
-Then bored automatically:
-
-- Creates a `Tickets` category
-- Saves server-wide ticket settings
-- Creates a `Support` panel with one default option
-- Posts the public panel message in the channel you chose
+If you need another button, [add an option](/ticketing/panels-and-options#build-a-multi-option-panel) to this panel. Quick setup runs once.
 
 ## Open the configurator
-
-After quick setup — or anytime you need to customize settings — run:
 
 ```text
 /ticket config
 ```
 
-The interactive configurator opens with two sections:
+Choose **Ticket Settings** for server defaults. To edit the Support panel, choose **Manage Ticket Panels**, then **Manage Panels** and **Support**.
 
-| Section | What it covers |
-| --- | --- |
-| **Ticket Settings** | Server-wide defaults, transcripts, and post-close actions |
-| **Manage Ticket Panels** | Panels, public embeds, option buttons, forms, and categories |
+Choose **Edit** beside **Panel message**, **Ticket options**, **Support roles** or **Ticket logs**. **Preview** shows the saved panel privately. [Saving a message](/ticketing/customization#panel-message) updates the posted panel immediately.
+
+![The Support panel uses buttons in #support, assigns @Support and sends close logs to #ticket-logs. Each setting has its own Edit button.](/discord-ticket-config.png)
+
+You’ll need to confirm before deleting a panel. Close its open tickets first.
 
 ## Ticket settings
 
-Open **Ticket Settings** to manage defaults that apply across all tickets:
-
-- **Log channel** — where close logs and ticket actions are recorded
-- **Ticket category** — fallback category when an option does not set its own
-- **Ticket cooldown** — wait time before someone can open another ticket
-- **Default auto-close** — fallback hours for `/ticket autoclose` when no value is given
-- **Close on user leave** — automatically close a member's open tickets when they leave the server
-- **Send close log to user** — DM the ticket opener a close log with the transcript link (enabled by default)
-- **Auto Delete on Close** — delete a closed ticket after a delay from **1 minute** to **30 days**, or keep archived
-- **Closed Ticket Category** — move closed ticket channels into a separate category
-- **Closed Channel Name** — rename closed channels with a template like `closed-{ticket.number}`
-
-<Callout type="warning" title="Image transcripts">
-Keeping **Auto Delete on Close** set to **Off** and keeping the channels archived allows Discord image attachments to render permanently in transcripts.
-</Callout>
+| Setting | What it changes |
+| --- | --- |
+| **Ticket logs** | The staff channel for [close logs](/ticketing/logs#choose-a-log-channel). A panel can have its own destination. |
+| **Ticket category** | Where new channels go when the option has no category of its own. |
+| **Category Overflow** | Create another category when the current one has 50 channels. |
+| **Cooldown** | How long a member waits before opening another ticket. |
+| **Auto-close** | The delay for `/ticket autoclose` when you leave out `hours`. Quick setup sets 48 hours. This doesn't start a timer on every ticket. |
+| **Close when the opener leaves** | Close a member's open tickets when they leave. |
+| **DM transcripts to the opener** | DM the opener a transcript link. Check the option's own setting if you want to change who gets a DM. |
 
 ## Closed ticket behavior
 
-Closing a ticket locks the channel instead of deleting it immediately. The closed message includes **Reopen** and **Delete** buttons.
+**Closed ticket category** moves closed channels out of the active queue. **Closed channel name** accepts a pattern such as `closed-{ticket.number}`, which gives ticket 42 the name `closed-0042`.
 
-When configured, bored can move the channel into a closed category, rename it, and schedule automatic deletion.
+Turn on **Delete channels 10 minutes after closing** to remove closed channels automatically. Leave it off to keep them. **Reopen** cancels pending deletion and restores access. **Delete** removes the channel immediately.
 
-Reopening cancels scheduled deletion, restores original permissions and controls, and removes the closed notice.
+Private threads stay under their original parent. [Thread Mode](/ticketing/panels-and-options#thread-mode) locks and archives them on close.
+
+## If setup stops
+
+- **The log channel is rejected.** Check who can view it and whether bored can read its history. Remove access for `@everyone` and the default member role. Use a separate channel for the panel.
+- **The panel was saved but didn't post.** Fix bored's permissions in `#support` and run `/ticket panel panel:Support`. To switch channels, [choose a new destination](/ticketing/panels-and-options#resend-a-panel).
+- **Tickets are already set up.** Someone else may have finished setup. Open `/ticket config` to check the panel and support roles.
+- **The panel looks different from your preview.** Check the saved panel channel, then use **Send Panel** to replace the old message.

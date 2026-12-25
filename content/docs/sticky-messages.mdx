@@ -1,0 +1,92 @@
+---
+title: Sticky Messages
+description: Keep a message pinned to the bottom of a channel so new members always see it.
+section: Server Configuration
+icon: bookmark
+---
+
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+
+A sticky message stays at the bottom of a channel. When someone posts, bored waits for a pause in the conversation, sends the sticky message again, then removes its previous copy. If Discord refuses the new message, the last one stays visible.
+
+Each channel can have one sticky message. Setting a new one replaces the old one.
+
+## Add a sticky message
+
+<Tabs items={["Syntax", "Example"]}>
+  <Tab>
+
+```text
+/messages stickymessage add [channel:<channel>] [pingable:<on or off>] [ignore_bots:<on or off>]
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/messages stickymessage add channel:#rules
+Message or Script: Questions about the rules? Open a ticket in #support.
+```
+
+  </Tab>
+</Tabs>
+
+Leave `channel` blank to use the current text channel. Write your message in **Message or Script**. You can use [variables](/scripting/variables), [embed scripts](/scripting/embeds) or [Components V2 scripts](/scripting/components).
+
+After zorex posts an update in `#rules`, bored moves the reminder below it.
+
+![zorex updates the invite rule. The sticky reminder about opening a support ticket appears below the update.](/discord-sticky-result.png)
+
+### Options
+
+* **Pings (`pingable`)**: Lets the sticky message ping the roles and members it mentions. It never pings `@everyone` or `@here`. Off by default.
+* **Ignore bots (`ignore_bots`)**: Skips reposting when a bot posts in the channel. On by default.
+
+Change either one later without retyping the message:
+
+```text
+/messages stickymessage pingable channel:#rules state:on
+/messages stickymessage ignorebots channel:#rules state:off
+```
+
+## Manage from one menu
+
+See the sticky messages in channels you can access:
+
+```text
+/messages stickymessage manage
+```
+
+Pick a channel to **Preview** its sticky privately. **Edit** opens the saved message with the ping and bot settings already selected. **Add** lets you set one in another channel. To remove a sticky, press **Remove**, then **Confirm**. Only the person who opened the menu can use it.
+
+![zorex selects the sticky message in #rules to preview or edit it.](/discord-sticky.png)
+
+## View and remove
+
+<Tabs items={["View", "List", "Remove"]}>
+  <Tab>
+
+```text
+/messages stickymessage view channel:#rules
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/messages stickymessage list
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/messages stickymessage remove channel:#rules
+```
+
+  </Tab>
+</Tabs>
+
+## Permissions
+
+Sticky message commands need **Manage Server**. bored needs **View Channel**, **Send Messages**, and **Embed Links** in the channel to keep reposting.

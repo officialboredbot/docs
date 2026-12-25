@@ -1,67 +1,39 @@
 ---
-title: Commands
-description: Staff ticket commands, admin tools, closing, reopening, and deletion.
+title: Ticket commands
+description: Claim, reply to, close or reopen a ticket.
 section: Server Configuration
 icon: command-line
 ---
 
-import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+## Who can use ticket commands?
 
-This page covers slash commands executed inside ticket channels or by server administrators.
-
-## Permission tiers
-
-- **Support roles** assigned to a ticket option can claim, unclaim, close, add/remove members, and view ticket metadata.
-- **Manage Server** (`manage_guild`) administrators have full access to admin overrides and staff tools.
-- The **ticket opener** can run `/ticket closerequest` or `/ticket close` if permitted.
+- **Support staff** can take tickets for their option, invite other people and manage the conversation.
+- **Manage Server** gives access to [setup](/ticketing/setup), all tickets, saved reply management, statistics and admin commands.
+- **The opener** can close a ticket or request closure if **Let openers close tickets** is on.
 
 ## Staff in-channel commands
 
 ### Claim & Unclaim
 
-<Tabs items={["Claim", "Unclaim"]}>
-  <Tab>
+Press **Claim** on the welcome message to take a ticket. Press **Unclaim** to hand it back to the team. Both actions also work as commands.
 
 ```text
 /ticket claim
-```
-
-Assigns the ticket to you. If **Claim Lock** is enabled, only you and the opener can send messages until unclaimed.
-
-  </Tab>
-  <Tab>
-
-```text
 /ticket unclaim
 ```
 
-Releases the claim, restoring normal send permissions to all support staff.
-
-  </Tab>
-</Tabs>
+Only the person who claimed it or someone with **Manage Server** can release a claim. [Claim Lock](/ticketing/panels-and-options#auto-claim-on-reply) limits replies in channel tickets. Private thread permissions stay the same.
 
 ### Manage participant access
 
-<Tabs items={["Add access", "Remove access"]}>
-  <Tab>
+Bring arz into a conversation, then remove their access when they're done.
 
 ```text
-/ticket add target:<member or role>
+/ticket add target:@arz
+/ticket remove target:@arz
 ```
 
-Example: `/ticket add target:@Billing-Support`
-
-  </Tab>
-  <Tab>
-
-```text
-/ticket remove target:<member or role>
-```
-
-Example: `/ticket remove target:@Billing-Support`
-
-  </Tab>
-</Tabs>
+In a channel you can target a role, too. You can't remove the opener or a configured support role.
 
 ### View ticket info
 
@@ -69,147 +41,172 @@ Example: `/ticket remove target:@Billing-Support`
 /ticket info
 ```
 
-Displays ticket number, creator, current claimer, category, and active countdown timers.
+Run this inside the ticket. Only you see the reply. It shows the ticket number, option, opener, claim status and first reply time. If there’s a close request or an inactivity timer, you’ll see it here too.
 
-## Closing & lifecycle
+![zorex checks who opened ticket 0042 and sees the first staff reply took four minutes.](/discord-ticket-info.png)
+
+### Saved replies
+
+In an open ticket, start typing the answer's name in `/ticket reply`. Choose a match and set `preview` to **On** to read it privately. Run the command again without `preview` to send it.
+
+```text
+/ticket reply name:order-number preview:On
+/ticket reply name:order-number
+```
+
+You need staff access to the ticket and permission to send messages there. bored signs the answer with your name and sends it without pinging anyone. A delivered answer counts toward first reply time and cancels the inactivity timer. A preview does neither.
+
+With **Manage Server**, you can save up to 50 answers for your team.
+
+```text
+/ticket savedreply add name:order-number
+/ticket savedreply list
+/ticket savedreply edit name:order-number
+/ticket savedreply remove name:order-number
+```
+
+After **add** or **edit**, write up to 1,900 characters in the form. One example is `Can you send the order number from your confirmation email?` Names allow up to 32 letters or digits, ignore case and can include `-` or `_`.
+
+### Private staff notes
+
+Run `/ticket notes` in a ticket and press **Add note**. Write the handoff in the form. Notes never appear in the ticket channel or its transcript.
+
+```text
+/ticket notes ticket_id:42
+/ticket notes member:@vanity
+```
+
+You can still look up notes by ticket number after staff close the ticket or delete its channel. A member search checks the 25 tickets with the newest notes and shows only the ones you can access.
+
+The current claimer, the ticket's support team, the ticket admin role and members with **Manage Server** can read and add notes. The opener can't see notes on their own ticket, even as an administrator.
+
+Each ticket holds up to 50 notes of 1,000 characters each. To remove a note, its author or a server administrator can press **Remove**, then **Remove note**.
+
+The private notes card closes after five minutes of inactivity.
+
+![zorex reviews the staff-only notes for ticket 42. The opener cannot read them.](/discord-notes.png)
+
+## Closing a ticket
+
+- **Issue resolved?** [Close the ticket](#close-immediately) and leave a reason for staff.
+- **Waiting for confirmation?** [Ask the opener](#close-requests) if they still need help.
+- **No recent replies?** [Set an inactivity timer](#automated-inactivity-closure) that cancels when someone writes back.
 
 ### Close immediately
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
 ```text
-/ticket close [reason:<reason>]
+/ticket close reason:Restored Send Messages in #welcome.
+/ticket close ticket_id:42 reason:Restored Send Messages in #welcome.
 ```
 
-  </Tab>
-  <Tab>
+Inside the ticket, leave out `ticket_id`. From another channel, use the number from [`/ticket info`](#view-ticket-info) or [`/ticket list`](#ticket-stats-and-lists). For `#0042`, enter `42`.
 
-```text
-/ticket close reason:Issue resolved by support
-```
+The opener loses access. Staff see **Reopen** and **Delete** in the ticket and a [close log with the transcript](/ticketing/logs) in their log channel.
 
-  </Tab>
-</Tabs>
-
-Locks the ticket channel, generates a secure online HTML transcript, and renders **Reopen** and **Delete** buttons.
+![Ticket 0042's staff log includes both timestamps, the reason, first reply time and a transcript link.](/discord-ticket-close-plain.png)
 
 ### Close requests
 
-Request confirmation from the opener before closing:
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
 ```text
-/ticket closerequest [reason:<reason>] [timeout:<duration>]
+/ticket closerequest reason:Did the new welcome reach the last member who joined? timeout:24h
 ```
 
-  </Tab>
-  <Tab>
+![zorex asks vanity whether the welcome worked. The request offers Keep open and Close ticket and shows a deadline.](/discord-ticket-request.png)
 
-```text
-/ticket closerequest reason:Has your issue been resolved? timeout:10m
-```
+A reply from the opener cancels the request. The opener and staff can also press **Keep open**. **Close ticket** closes it immediately.
 
-  </Tab>
-</Tabs>
-
-If the user does not respond within the timeout, bored closes the ticket automatically.
+Leave out `timeout` to wait without a deadline. Use `10m` through `30d` for a timed request. Staff can replace the active request with a new one.
 
 ### Automated inactivity closure
-
-Schedule automatic closing if the channel remains idle:
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/ticket autoclose [hours:<integer>]
-```
-
-  </Tab>
-  <Tab>
 
 ```text
 /ticket autoclose hours:24
 ```
 
-  </Tab>
-</Tabs>
-
-Any new message from the user cancels pending auto-close.
+Choose **1 to 720 hours** or leave out `hours` to use the server default. A new message cancels the timer. A delivered saved reply counts. A private note or a saved reply preview doesn't.
 
 ### Reopen or delete
 
-<Tabs items={["Reopen", "Delete"]}>
-  <Tab>
-
 ```text
-/ticket reopen [ticket_id:<id>] [reason:<reason>]
+/ticket reopen ticket_id:42 reason:Welcome messages stopped again
+/ticket delete ticket_id:42 reason:Finished testing
 ```
 
-Restores original channel permissions, name, and controls.
+**Reopen** restores permissions and controls and cancels scheduled deletion. For an archived private thread, use its ticket number from another channel.
 
-  </Tab>
-  <Tab>
+**Delete** removes the channel or thread. The [transcript](/ticketing/logs#reopening-and-deleting) stays available. You can omit `ticket_id` inside the ticket.
+
+### Rename an open ticket
 
 ```text
-/ticket delete [ticket_id:<id>] [reason:<reason>]
+/ticket rename name:welcome-issue ticket_id:42
 ```
 
-Deletes the channel after a 3-second safety window. Transcripts remain permanently accessible via their private links.
-
-  </Tab>
-</Tabs>
+Omit `ticket_id` when you're inside the ticket. The ticket number stays the same.
 
 ### Move ticket category
 
 ```text
-/ticket move category:<category>
+/ticket move category:#Billing
 ```
 
-### Ticket statistics & lists
+Only channel tickets can move. A private thread stays under its original parent.
 
-<Tabs items={["List tickets", "Server/User stats"]}>
-  <Tab>
+### Ticket stats and lists
+
+You need **Manage Server** to run either command.
 
 ```text
-/ticket list [status:open|closed|all] [member:@user]
+/ticket list status:open
+/ticket stats member:@vanity
 ```
 
-  </Tab>
-  <Tab>
+`/ticket list` shows up to 250 of the most recent tickets. Filter by `open`, `closed`, `deleted` or `all`. Add `member` to list tickets that person opened.
+
+Run `/ticket stats` for the whole server or add `member` to see tickets that person opened. The slash reply is private.
+
+![zorex views the private ticket queue, seven days of openings, average reply times and staff workload.](/discord-ticketstats.png)
+
+Claiming a ticket doesn’t stop the wait timer. A staff reply does. Use **Open oldest** in the private reply to jump to the longest wait if you have access to that ticket.
+
+**Openings** cover the last seven days including today, split at midnight UTC. If bored can’t attach the chart, you’ll see the weekly total. The averages and totals below it cover all time.
+
+**First reply time** runs from opening to the first staff message. Bots and the opener don’t count. The average shows how many tickets it covers. Tickets from before reply tracking don’t count toward the average or the queue.
+
+**Workload** shows claims, closes, deletes and ratings by staff member. Automatic closes and deletes don’t count. Use `member` to filter workload and the five busiest ticket options.
+
+### Live status board
+
+Post a queue board in a text channel.
 
 ```text
-/ticket stats [member:@user]
+/ticket board channel:#support
 ```
 
-  </Tab>
-</Tabs>
+The board shows how many tickets are open, unclaimed or waiting for a first reply. It also counts tickets opened and closed today. bored refreshes the board every minute and replaces the message if it’s been deleted. **Manage Server** is required.
 
-## Admin overrides
+## Server management
 
 ### Blacklist member or role
 
-Toggle ticket opening bans:
+Run this once to block vanity from opening new tickets. Run it again to lift the block.
 
 ```text
-/ticket blacklist target:@abusive-user
+/ticket blacklist target:@vanity
 ```
 
 ### Force open a ticket
 
-Open a ticket on behalf of a user:
+Open a ticket for vanity. Choose the panel first to see its options. Omit `panel` to use the default panel.
 
 ```text
-/ticket force user:@member [panel:Support]
+/ticket force user:@vanity panel:Support ticket_option:General support
 ```
 
 ### Update close reason
 
-Modify the recorded reason for an archived ticket:
+Use the number from the staff log. You need **Manage Server**. The change appears on the [original log](/ticketing/logs), including after you delete the ticket channel.
 
 ```text
-/ticket reason ticket_id:7 new_reason:User stopped responding
+/ticket reason ticket_id:42 new_reason:Restored Send Messages in #welcome.
 ```

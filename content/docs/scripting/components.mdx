@@ -5,28 +5,31 @@ section: Resources
 icon: cube-transparent
 ---
 
-Components V2 replace a message's normal content and embeds with layout components such as containers, text displays, media galleries, separators, sections, and buttons.
+Use Components V2 when you want to put a button beside text, group photos or split a message into sections.
 
-<Callout type="warning" title="Components are a separate message format">
-Start component scripts with the singular `{component}` marker. Do not combine `{component}` with `{embed}`, normal message content, or embed parameters. bored rejects mixed component and embed scripts.
+<Callout type="warning" title="Choose one format">
+Start with `{component}`. Put your text inside `{text: ...}` blocks. Adding plain text or `{embed}` to the same script will stop it from sending.
 </Callout>
 
-If you prefer a visual editor, the [Embed Builder](https://bored.rest/embeds) can generate the script for you.
+## Build an announcement
+
+Open the [embed builder](https://bored.rest/embeds) and choose **Announcement** under **Templates**. Choose **No color**. In the first block, ask for yearbook submissions. Put the rules in the second. The preview replaces `{guild.name}` with a server name. The script keeps the variable.
+
+![A yearbook announcement asks for screenshots in #yearbook and reminds members to get permission before posting.](/components-example.png)
+
+To put a block outside its container, choose **Remove container and keep blocks**. The builder switches to JSON for layouts that a short script can't preserve. Copy the JSON in place of the script. To keep a reusable copy, see [Save or share your work](/scripting/embeds#save-or-share-your-work).
 
 ## Structure
 
-Component scripts use the same `$v` separator as embed scripts.
-
-- `{component}` marks the message as Components V2.
-- `$v` separates each component parameter.
-- `{container}` begins a new visual container.
-- The parameters after a container become its children.
+For movie night, post a link to the voice channel in chat. Run `/customize createembed` in the text channel and paste this into **Message or Script**. Replace `cinema` with the name or ID of your voice channel.
 
 ```text
-{component}$v{container: #5865f2}$v{text: ## Welcome}$v{text: Hello {user.mention}, read the rules below.}$v{separator: large}$v{button: https://bored.rest && Open bored}
+{component}$v{container}$v{text: ### Movie night}$v{text: {user.mention} is streaming **Shrek 2**. We're still on the DVD menu.}$v{button: link && Open voice channel && cinema}
 ```
 
-Variables are rendered inside component text, labels, descriptions, and URLs where supported. Component scripts disable mentions, so a rendered mention such as `{user.mention}` appears without notifying the user.
+![zorex posts a movie night announcement with a button that opens the cinema voice channel.](/discord-component.png)
+
+`{container}` groups the heading, text and button. `$v` separates each part. Here, `{user.mention}` shows who ran the command. Component messages display mentions without sending a ping.
 
 ## Containers
 
@@ -47,8 +50,8 @@ Use `none` when you want a spoiler container without an accent color. Starting a
 | --- | --- | --- |
 | `container` | Starts a new container with an optional color and spoiler state. | `{container: #5865f2 && spoiler}` |
 | `text` | Adds a markdown text display. | `{text: ## Server rules}` |
-| `section` | Adds text beside a thumbnail or button. | `{section: Read this first && https://cdn.example.com/rules.png}` |
-| `media` | Adds media to a gallery. Consecutive entries share a gallery. | `{media: https://cdn.example.com/banner.png && Server banner}` |
+| `section` | Adds text beside a thumbnail or button. | `{section: Welcome, {user.mention} && {user.display_avatar}}` |
+| `media` | Adds media to a gallery. Consecutive entries share a gallery. | `{media: {guild.banner} && Server banner}` |
 | `separator` | Adds spacing with an optional divider. | `{separator: large}` |
 | `button` | Adds a link button or stored-embed button. | `{button: green && Rules && embed:rules}` |
 
@@ -63,6 +66,16 @@ Text displays support Discord markdown and bored variables.
 ```
 
 bored rejects the script when the rendered component layout exceeds a combined content length of **4,000 characters**.
+
+## Show when a message was sent
+
+For a label like *Sent 5 minutes ago*, put `{date.utc_timestamp}` inside a Discord timestamp. Discord updates the label for each reader.
+
+```text
+{component}$v{container}$v{text: -# Sent <t:{date.utc_timestamp}:R>}
+```
+
+Replace `:R` with `:f` for a local date and time.
 
 ## Sections
 
@@ -79,7 +92,7 @@ A section places one text display beside either a thumbnail or a button.
   <Tab>
 
 ```text
-{section: Read the rules before chatting. && https://cdn.example.com/rules.png && Rules icon && false}
+{section: Welcome to {guild.name}, {user.mention}! && {user.display_avatar} && Profile picture && false}
 ```
 
   </Tab>
@@ -111,7 +124,7 @@ Consecutive `{media}` entries are grouped into one gallery. A gallery can contai
   <Tab>
 
 ```text
-{component}$v{container}$v{media: https://cdn.example.com/one.png && First image}$v{media: https://cdn.example.com/two.png && Second image && true}
+{component}$v{container}$v{media: {guild.icon} && Server icon}$v{media: {guild.banner} && Server banner}
 ```
 
   </Tab>
@@ -159,10 +172,10 @@ The URL-first form is the shortest way to create a link button.
 
 The emoji and state are optional. Button labels can contain up to **80 characters**, and link URLs can contain up to **512 characters**.
 
-You can also use the style form with `link` and target a URL, channel mention, channel ID, or channel name.
+For a channel link, use a channel ID, a Discord mention or the exact channel name. For `#rules`, type `rules` without the `#`. Use the ID if two channels have the same name.
 
 ```text
-{button: link && Read the rules && #rules && enabled}
+{button: link && Read the rules && rules && enabled}
 ```
 
 ### Stored-embed buttons
@@ -201,7 +214,7 @@ Buttons on the same message must have unique interaction targets. bored rejects 
 Repeat `{container}` to create another visual group in the same message.
 
 ```text
-{component}$v{container: #5865f2}$v{text: ## Information}$v{text: Welcome to {guild.name}.}$v{container: #57f287}$v{text: ## Links}$v{button: https://bored.rest && Website}$v{button: https://discord.com/invite/UePr2KBcFY && Support}
+{component}$v{container}$v{text: ## Welcome to {guild.name}}$v{text: Pick your roles in #roles.}$v{container}$v{text: ## Links}$v{button: https://bored.rest && Website}$v{button: https://discord.com/invite/UePr2KBcFY && Support}
 ```
 
 Discord allows up to **40 total components** in a Components V2 message. Containers can hold text displays, sections, media galleries, separators, and button action rows.
@@ -216,11 +229,10 @@ bored also accepts Discord-style Components V2 JSON. Include message flag `32768
   "components": [
     {
       "type": 17,
-      "accent_color": 5793266,
       "components": [
         {
           "type": 10,
-          "content": "## Welcome\nThis message uses Components V2."
+          "content": "## Movie night\nJoin the cinema voice channel at 8 PM UTC."
         },
         {
           "type": 14,
@@ -235,16 +247,20 @@ bored also accepts Discord-style Components V2 JSON. Include message flag `32768
 
 When bored detects Components V2 JSON, it discards legacy `content` and `embeds`. The flag cannot be removed from a Discord message after that message is sent.
 
-Raw JSON can represent more Discord component types than bored's shorthand. When a message cannot be represented safely as shorthand, `embedcode` returns lossless Components V2 JSON instead.
+`embedcode` returns JSON when a short script would leave out part of the layout.
 
-All Components V2 sends disable user, role, `@everyone`, `@here`, and reply mention parsing. Mention-enabling `allowed_mentions` values in imported V2 JSON are ignored.
+Components V2 messages won’t ping users, roles, `@everyone`, `@here` or the person you reply to. This also applies to imported JSON with `allowed_mentions`.
 
-The visual builder round-trips containers, text displays, sections with thumbnail or button accessories, media galleries with up to 10 items each, separators, and action-row buttons. It rejects unsupported layouts instead of silently dropping pieces. File components require matching uploaded attachments, so standalone component scripts and builder imports reject them.
+The builder supports containers, text, sections with a thumbnail or button, galleries of up to 10 items, separators and button rows.
+
+If the builder can’t preserve a layout, it won’t import it. File components need the original uploads, so you can’t use them in standalone scripts or builder imports.
 
 ## Full example
 
+For a support card, replace `support` and `changelogs` with your channel names. Paste the script into `/customize createembed`.
+
 ```text
-{component}$v{container: #5865f2}$v{text: ## Welcome to {guild.name}}$v{text: Hello {user.mention}. Use the links below to get started.}$v{section: Read the server rules before chatting. && https://cdn.example.com/rules.png && Rules}$v{separator: large}$v{media: https://cdn.example.com/banner.png && Server banner}$v{button: link && Rules channel && #rules && enabled}$v{button: green && Open help && ephemeral:help && enabled}
+{component}$v{container}$v{text: ### {guild.name} support}$v{text: If a command fails, include the command name and a screenshot in your ticket.}$v{button: link && Support && support}$v{button: link && Changelogs && changelogs}
 ```
 
-For self-assignable dropdown roles, use [Dropdown Role Menus](/roles/dropdown-role-menus). Role menus are persistent controls managed by the `rolemenu` command group, not component-script select parameters.
+To let members pick roles from a dropdown, use [role menus](/roles/dropdown-role-menus).

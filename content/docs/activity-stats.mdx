@@ -1,0 +1,162 @@
+---
+title: Activity Stats
+description: Find your busiest hours, see who chats most and check your own activity calendar.
+section: Miscellaneous
+icon: chart-bar-square
+---
+
+Run `/stats server days:30` to compare a month of chat and voice activity. The bars count messages and the line tracks time in voice. Both graphs share dates, but each has its own scale.
+
+![In ruby, zorex sent 4,810 messages and arz spent 34 hours and 18 minutes in voice. The busiest channels were #general and Studio.](/activity-server.png)
+
+The overview shows the top member and channel for messages and voice time. Choose **Top members and channels** for the top three in each category.
+
+Anyone who sent a message or spent time in voice counts as active. **Show text** makes names clickable without pinging anyone.
+
+## Check a member
+
+Run `/stats user` for your calendar or `/stats user member:@vanity days:30` for vanity’s last 30 days. Darker dates mean fewer messages. The streak counts consecutive days in chat. Ranks compare messages, time in voice and days active in either.
+
+![vanity sent 1,088 messages on 24 of 30 days and ranked 17th for messages.](/activity-user.png)
+
+### Member progress
+
+Choose **Message chart** from a member's report or run `/stats chart messages member:@vanity days:30`. Each bar counts one day's messages. The line tracks the running total. **Voice chart** works the same way for time in voice.
+
+![vanity chatted on 24 of 30 days. The bars peak at 143 messages, and the running total reaches 1,088.](/activity-member-chart.png)
+
+## New members
+
+Run `/stats retention days:30` or choose **New members** on a server report. The card counts each account once, starting at its first recorded join in the selected period. If someone leaves and rejoins, only that first stay counts.
+
+![Of 306 arrivals, 201 chatted and 119 of those writers chatted on multiple days. Of 214 eligible arrivals, 158 stayed a full week.](/activity-retention.png)
+
+Of the **201** people who chatted, **119** came back to chat on another day. The median wait for a first message was **18 minutes**.
+
+The last two rows count only members who joined long enough ago to qualify.
+
+- **First 24 hours** includes 293 arrivals. Of those, **168** sent a message in their first day.
+- **First week** includes 214 arrivals. Of those, **158** stayed the full week.
+
+**Pending** means nobody has reached that cutoff yet.
+
+## Check a channel
+
+Run `/stats channel` in the channel you want to check, or select one with `/stats channel channel:#chat days:30`. Each square represents one hour of the week in UTC. Brighter squares mean more messages. The right side shows who chatted, how many came back on another day and how much chat happened on weekends.
+
+![The busiest time in general was Saturday at 7 PM UTC. Of 715 chatters, 183 wrote on multiple days.](/activity-channel.png)
+
+## Explore the report
+
+In Discord, the menu below each report shows the views available for your member, channel and date range. Switching views keeps those choices.
+
+- **1d**, **7d**, **14d** and **30d** change the date range.
+- **Refresh** updates the counts.
+- **Activity chart** expands the graph. **Show text** lists the figures, including daily values on expanded charts.
+
+Only the person who ran the command can use the controls. After three minutes of inactivity, the controls disappear and the report stays in chat.
+
+### Compare chat and voice
+
+Choose **Activity chart** from the report menu to see both graphs at full width. The numbers on the left are totals for the whole period. Each peak is the highest value for a single day.
+
+![Over 14 days chat peaked at 911 messages on December 20. Voice peaked at 13 hours and 30 minutes on December 11.](/activity-comparison.png)
+
+### Today's activity
+
+Choose **1d** for today’s most active members and channels in chat and voice.
+
+![One-day report with 472 messages, 5 hours and 22 minutes in voice, 47 contributors and the top members and channels.](/activity-today.png)
+
+## Compare periods
+
+Choose **Breakdown** to compare today with the selected period. For periods longer than a week, you'll also see the last seven days.
+
+The server view ranks members and channels by messages and voice time. Your view shows your ranks, top channels, favorite emojis and the app you used most in voice.
+
+<PreviewSteps labels={["Server", "Member"]}>
+
+![The Breakdown view compares activity across periods and shows the leading members and channels for chat and voice.](/activity-breakdown.png)
+
+![Member breakdown showing server ranks, messages, voice time, favorite channels, apps and custom emojis.](/activity-member-breakdown.png)
+
+</PreviewSteps>
+
+## Pick a period
+
+Set `days` to a number from `1` to `30`. The default is `14`. Each day starts at midnight UTC. Today's figures run up to the last refresh.
+
+```text
+/stats server days:30
+/stats user member:@vanity days:7
+/stats channel channel:#chat days:14
+```
+
+Leave `member` empty to see your own message and voice ranks. Leave `channel` empty for the current channel. For a private channel or thread, run `/stats channel` inside it. The report stays there, even if the parent channel is public.
+
+## Check one metric
+
+Use `/stats messages` or `/stats voice` to see the busiest members and channels. Open **Message chart** or **Voice chart** for a larger graph.
+
+The bars show daily totals. The line counts people active each day, or shows a member’s [running total](#member-progress) if you selected someone.
+
+```text
+/stats messages days:14
+/stats voice days:30
+/stats chart messages days:7 channel:#chat
+/stats chart voice days:30 member:@vanity
+```
+
+You can combine `member` and `channel` to see one person's activity in one channel. The daily average includes quiet days. Voice time adds up across members. If three people spend an hour together in voice, the channel records three hours.
+
+<PreviewSteps labels={["Messages", "Voice"]}>
+
+  <div>
+
+![Daily message totals and the number of distinct writers each day.](/activity-chart.png)
+
+On December 20, **54 people** sent **911 messages**. The **115 distinct** writers in the full report include each person once, even if they wrote on several days.
+
+  </div>
+  <div>
+
+![Daily voice time and the number of members in voice, with 36 distinct members over 14 days.](/activity-voice-chart.png)
+
+For voice, the bars show combined time and the line counts people in voice each day.
+
+  </div>
+
+</PreviewSteps>
+
+## Leaderboards
+
+Run `/stats top overview` for the top three members and channels in both messages and voice. Select a ranking in the menu to see ten entries at a time. Use **First**, **Previous**, **Next** and **Last** to move between pages.
+
+```text
+/stats top overview
+/stats top channels metric:Voice time days:7
+/stats top messages days:7
+/stats top voice days:14
+/stats top emojis days:30 channel:#chat
+/stats activity member:@vanity days:14
+```
+
+The bar beside each entry shows its share of the total across all pages. Channel rankings count only channels visible in the report. Equal scores share a rank, so two members tied for first are followed by third place.
+
+**Top emojis** shows the custom emojis people used in chat and how often they used each one. If an emoji is gone, you can still see its ID.
+
+![Custom emojis ranked by the number of uses and their share of all custom emoji uses.](/activity-emojis.png)
+
+**Apps in voice** shows the games and apps bored observed during tracked voice sessions. Time spent in an app outside voice doesn't count.
+
+### Chat streaks
+
+Run `/stats top streaks days:30` to see who chatted the most days in a row. Add `channel:#chat` to count messages in just that channel.
+
+![zorex has 30 chat days. arz and mime share second place with 26 days, and vanity is fourth with 4.](/activity-streaks.png)
+
+One message per day counts. Days reset at midnight UTC and only dates in the report count. You don’t need to [claim a streak](/streaks) to appear here.
+
+## Text reports
+
+If bored can't attach an image, the report opens in text mode. For support queue times and weekly ticket openings, see [ticket stats](/ticketing/commands#ticket-stats-and-lists).

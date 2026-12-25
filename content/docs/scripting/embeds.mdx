@@ -1,33 +1,53 @@
 ---
 title: Embeds
-description: Learn bored's embed scripting format and the most common supported embed parts.
+description: Make a welcome card, add buttons and fields, and reuse a saved embed.
 section: Resources
 icon: code-bracket-square
 ---
 
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
-bored accepts both its own embed script format and raw JSON payloads. The custom script format is still the easiest one to write by hand, so that is the format this page focuses on first.
+## Build a message
 
-<Callout type="info" title="Too long to read?">
-If you're not interested in reading this entire page, you can use our [**embed builder**](https://bored.rest/embeds) to create embeds without needing to understand the code structure.
-</Callout>
+Open the [embed builder](https://bored.rest/embeds) and choose **Event** under **Templates**. For karaoke night, select **No color**, give the event a title and tell people where to request songs. Keep **When** and **Where** inline so they appear side by side when they fit.
 
-Components V2 messages use a separate script format. See [Components](/scripting/components) for containers, text displays, media galleries, separators, and component buttons.
+![A karaoke invitation shows Friday at 19:00 UTC and the Music voice channel side by side.](/embed-example.png)
+
+Select the phone icon to check how the message wraps. Switch between **Dark** and **Light** to check your colors. On narrow screens, use **Edit** and **Preview** to switch panels.
+
+Choose **bored script** or **JSON** below the preview, then press **Copy**. Paste the result into a command that accepts an embed. If the builder finds an error, correct the highlighted part before exporting.
+
+### Save or share your work
+
+- **Drafts** saves a named copy of both layouts in this browser. Opening a draft replaces both layouts. **Undo** brings the previous pair back.
+- **Download** saves the current layout as a text or JSON file. Use **Import** to reopen it, paste a script, or drop a file into the text box.
+- **Share link** gives anyone with the link a copy of the current message. Remove private information first. The recipient can open it or dismiss it without changing their draft.
+
+For a message made of containers, buttons or media galleries, follow the [Components V2 example](/scripting/components).
 
 ## Structure
 
-Each part of the embed is written as a small parameter block.
-
-- `{embed}` marks the input as embed code in commands that also accept normal text.
-- `$v` separates each part of the script.
-- `{key: value}` defines the actual data for that part.
+Start with `{embed}`, then separate each part with `$v`. The title below uses the name of the server where bored sends it.
 
 ```text
-{embed}$v{title: Welcome}$v{description: Hello {user.mention}, welcome to {guild.name}}
+{embed}$v{title: {guild.name} rules}$v{description: Read the rules in #rules before posting.}
 ```
 
-If the command only accepts embed code, `{embed}` is often unnecessary. If the command can also accept normal text, starting with `{embed}$v` is the safe option.
+### Welcome with a profile picture
+
+This is the welcome message from the bored support server.
+
+![bored welcomes zorex with their avatar, links to purchase, changelogs and support, and the server’s policy links.](/discord-embed.png)
+
+Run `/welcome add channel:#welcome` and paste this into **Message or Script**. Replace the channel IDs and links with your own.
+
+```text
+{embed}$v{message: {user.mention}}$v{author: {user.display_name} (@{user.name}) && {user.display_avatar} && {user.display_avatar}}$v{description: Welcome to [**{guild.name}**](<https://bored.rest>)!
+<#1491325091353591899> <#1484195495063584918> <#1468648090784366592>
+[Terms of Service](https://bored.rest/tos) [Privacy Policy](https://bored.rest/privacy) [Documentation](https://docs.bored.rest)}$v{thumbnail: {user.display_avatar}}
+```
+
+Choose **Preview** in `/welcome manage` to see it with your [profile picture](/scripting/variables).
 
 ## Core parameters
 
@@ -38,7 +58,7 @@ If the command only accepts embed code, `{embed}` is often unnecessary. If the c
 | `color` | Embed color. Omit it, or use `{color: none}`, for a colorless embed. | `{color: #2a2d31}` |
 | `title` | Embed title text. | `{title: Welcome}` |
 | `description` | Embed description text. | `{description: Hello {user.mention}}` |
-| `image` | Main image URL. | `{image: https://cdn.example.com/banner.png}` |
+| `image` | Main image URL. | `{image: {guild.banner}}` |
 | `thumbnail` | Thumbnail image URL. | `{thumbnail: {guild.icon}}` |
 | `timestamp` | Current timestamp with no argument. | `{timestamp}` |
 
@@ -49,8 +69,8 @@ If the command only accepts embed code, `{embed}` is often unnecessary. If the c
 You can chain more than one embed in the same message by repeating `{embed}$v...` blocks. bored sends up to Discord's limit of **10** embeds per message.
 
 ```text
-{embed}$v{title: First}$v{description: One}
-{embed}$v{title: Second}$v{description: Two}
+{embed}$v{title: Movie night}$v{description: Friday at 8 PM UTC in the cinema voice channel.}
+{embed}$v{title: Pick the film}$v{description: Reply with one suggestion. The most reactions wins.}
 ```
 
 The visual builder exposes this limit as one primary embed plus up to nine additional image embeds. This lets one classic message display up to 10 large images while keeping the title, description, fields, and other rich content on the first embed.
@@ -147,7 +167,7 @@ If Discord rejects a script as invalid, bored warns with `Invalid code` and a sh
       <Tab>
 
 ```text
-{button: channel link && Rules && #rules}
+{button: channel link && Rules && rules}
 ```
 
       </Tab>
@@ -164,25 +184,17 @@ If Discord rejects a script as invalid, bored warns with `Invalid code` and a sh
 Embed scripts can use the same dynamic variables documented on the [Variables](/scripting/variables) page.
 
 ```text
-{embed}$v{description: Welcome {user.mention} to {guild.name}}$v{footer: Member count: {guild.count}}
+{embed}$v{description: {user.mention} boosted **{guild.name}**!}$v{footer: {guild.count_formatted} members}
 ```
 
 ## JSON support
 
-**JSON and JSON-like payloads are mostly accepted too.** If you already have a Discord-style payload, bored can usually read it as long as the structure is valid.
-
-The JSON route is most useful when you want to send:
-
-- `content`
-- `embed`
-- `embeds`
-- `components`
-- `allowed_mentions`
-
-The custom script format is still the better fit when you are writing embeds manually inside bored commands.
+Paste Discord JSON into the builder's **Import** dialog. You can include `content`, `embed`, `embeds`, `components` and `allowed_mentions`.
 
 ## Full example
 
+Here's a sign-up post for a doubles tournament. Replace `signups` with the channel name or ID, then send it with `/customize createembed`.
+
 ```text
-{embed}$v{message: Welcome to {guild.name}}$v{color: #2a2d31}$v{title: Read this first}$v{description: Head to {channel.mention} and make sure your profile is set up.}$v{thumbnail: {guild.icon}}$v{field: Member && {user.mention} && inline}$v{field: Joined && {user.joined_at} && inline}$v{footer: User ID: {user.id} && {user.display_avatar}}$v{button: https://discord.com/invite/UePr2KBcFY && Support Server}
+{embed}$v{title: 2v2 sign-ups}$v{description: Drop your team name and tag your duo. Looking for a teammate? Post solo and we'll pair you up.}$v{field: Check-in && Saturday, 7 PM UTC && inline}$v{field: First match && 7:30 PM UTC && inline}$v{footer: Hosted by {user.display_name} && {user.display_avatar}}$v{button: channel link && Sign up && signups}
 ```

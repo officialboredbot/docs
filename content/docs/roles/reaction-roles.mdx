@@ -1,13 +1,15 @@
 ---
 title: Reaction Roles
-description: Let members assign themselves roles with emoji reactions on a message.
+description: Give members roles when they react to a message.
 section: Server Configuration
 icon: hand-thumb-up
 ---
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Reaction Roles let members assign or remove roles simply by reacting to a designated message with a saved emoji.
+Members react to a message to get a role. Removing the reaction gives up the role.
+
+Open `/autorole reactionrole manage` and choose **Add**. Paste a message link, enter the emoji and pick the role. To remove a pairing, select it in the menu and confirm **Remove**.
 
 ## Add a reaction role
 
@@ -35,11 +37,11 @@ bored automatically adds the initial reaction to the message once configured.
 Set `exclusive:true` when members should only hold one role from that reaction group at a time:
 
 ```text
-/autorole reactionrole add message_link:https://discord.com/channels/1/2/3 reaction:🔞 role:@18+ exclusive:true
-/autorole reactionrole add message_link:https://discord.com/channels/1/2/3 reaction:🚫 role:@18- exclusive:true
+/autorole reactionrole add message_link:https://discord.com/channels/1/2/3 reaction:🌅 role:@Morning exclusive:true
+/autorole reactionrole add message_link:https://discord.com/channels/1/2/3 reaction:🌙 role:@Evening exclusive:true
 ```
 
-When a member reacts with `🚫`, bored removes `@18+`, awards `@18-`, and purges their previous reaction.
+Choosing 🌙 gives the member **Evening** and removes their **Morning** role and 🌅 reaction.
 
 ## Remove reaction roles
 
@@ -65,6 +67,18 @@ When a member reacts with `🚫`, bored removes `@18+`, awards `@18-`, and purge
 ```text
 /autorole reactionrole list
 ```
+
+## Manage from one menu
+
+Open a menu that lists every reaction role in the server:
+
+```text
+/autorole reactionrole manage
+```
+
+Pick one from the dropdown and press **Remove** (then **Confirm**) to delete it, or press **Add** to make a new one. The form asks for the message link, the emoji, and the role, with a role picker so you don't have to mention it. Use `/autorole reactionrole add` when you need `exclusive:on`.
+
+![vanity checks a star reaction that grants the Events role in #roles.](/discord-reactionrole.png)
 
 ## Reset all reaction roles
 

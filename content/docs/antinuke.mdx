@@ -1,328 +1,189 @@
 ---
 title: AntiNuke
-description: Remain in control of server moderators restricting them from malicious behavior.
+description: Set limits on staff actions, watch permission grants and choose how bored responds.
 section: Server Security
 icon: lock-closed
 ---
 
-import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
-import { Steps, Step } from "fumadocs-ui/components/steps";
-import { Tabs, Tab } from "fumadocs-ui/components/tabs";
-
-AntiNuke helps you keep moderators and other trusted members within strict safety boundaries. If someone starts abusing destructive administrative actions and exceeds your configured threshold, bored immediately applies your chosen punishment before widespread damage occurs.
-
-## How AntiNuke works
-
-Each AntiNuke module tracks a specific action type and counts occurrences within a sliding time window. Once that counter reaches the threshold you set, bored executes the configured punishment, creates a security log case, and alerts the server owner.
+AntiNuke can alert the owner and take action when a moderator or bot goes over a limit, like banning three members in a minute. For mass joins, use [AntiRaid](/antiraid).
 
 ## Quickstart
 
-<Steps>
-  <Step title="Run setup">
-    This applies bored's recommended security preset.
+The **server owner** or an **AntiNuke admin** with **Manage Server** can run `/antinuke setup`. The rules take effect immediately. By default, creating or deleting a channel can result in a ban on the first action.
+
+![bored added seven protections and twelve permission rules.](/discord-antinuke-setup.png)
+
+Check your limits with `/antinuke config`. Setup only adds missing rules. It keeps custom limits and disabled rules, and retires old rules for permission removals.
+
+If bored needs a permission, open **Roles** in **Server Settings**. Move bored above the roles it needs to manage.
+
+## How AntiNuke works
+
+bored counts actions **per moderator and per protection**. With a ban limit of 3, the third ban in one minute triggers a response. Six bans spread over 20 minutes also trigger it. Turning on `command_detection` includes actions performed through bored's commands.
+
+When someone reaches a limit, bored DMs the server owner and each AntiNuke admin. The alert names the person, shows what they did and tells you whether bored could stop them. Discord's **Administrator** permission alone doesn't put someone on that list.
+
+![bored tells the owner that .sleep_paralysis. triggered kick protection and lost staff roles. The short count was 2 with a limit of 1.](/discord-antinuke-alert.png)
+
+If bored couldn't remove every staff role, check the member's remaining permissions under **Roles** in **Server Settings**. A role above bored's can still give them access.
+
+With **Manage Server**, open `/antinuke config`. Only you see the panel. **Overview** shows which protections are on, who gets alerts and which permissions bored needs.
+
+<PreviewSteps labels={["Configured", "Missing access", "New server"]}>
+
+![AntiNuke has seven protections on. Prunes and vanity changes are off. The owner and one AntiNuke admin get alerts.](/discord-antinuke-config.png)
+
+![The saved rules are still on, but bored needs Manage Roles to strip staff roles.](/discord-antinuke-missing.png)
+
+![All nine protections and permission checks are off on a new server.](/discord-antinuke-empty.png)
+
+</PreviewSteps>
+
+On a new server, run [`/antinuke setup`](#quickstart) to add the defaults. To turn a disabled rule back on, [edit it](#edit-a-protection).
+
+## Edit a protection
+
+In `/antinuke config`, open **Limits**. The server owner and AntiNuke admins with **Manage Server** can choose **Edit** beside any rule. For example, set **Roles** to strip staff after two role creations or deletions in a minute, or four in 20 minutes.
+
+![Limits lists the action and threshold for each protection, including which actions count when using bored commands.](/discord-antinuke-limits.png)
+
+You can also run `/antinuke edit` or choose **Edit** beside **Protections** on **Overview**. Pick **Member bans**, choose the limit, action and whether to count bored commands, then select **Save changes**.
+
+![vanity edits Member bans privately, with a limit of three bans per minute and Strip staff roles selected.](/discord-antinuke-edit.png)
+
+To make the same change directly, run the following command.
 
 ```text
-/antinuke setup
+/antinuke ban status:on threshold:3 punishment:stripstaff command_detection:On
 ```
 
-    It enables protection for dangerous permission grants, channel creation and deletion, role deletion, expression deletion, mass bans, mass kicks, webhook creation, and unauthorized bot joins. Vanity protection can be enabled separately.
-  </Step>
-  <Step title="Review the status">
-    View your active protection matrix, whitelist, and protected roles/members.
-
-```text
-/antinuke config
-```
-  </Step>
-</Steps>
-
-<Callout type="info" title="Bulk toggle">
-Use `/antinuke toggle status:on` or `/antinuke toggle status:off` to quickly toggle all modules without losing your customized thresholds or punishments.
-</Callout>
-
-## Administrators & Whitelist
-
-The **server owner** is an AntiNuke admin by default. Server owners can designate additional trusted admins who are exempt from AntiNuke enforcement and can configure protection settings.
-
-<Callout type="info" title="bored vanity">
-The companion [**bored vanity**](https://discord.com/oauth2/authorize?client_id=1459869503289561293) bot is permanently whitelisted so vanity role rewards never trigger AntiNuke.
-</Callout>
-
-### Add or remove an admin
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/antinuke admin target:<user>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antinuke admin target:@trusted-mod
-```
-
-  </Tab>
-</Tabs>
-
-### View admins
-
-```text
-/antinuke admins
-```
-
-### Whitelist a member or bot
-
-Whitelisted members and bots bypass AntiNuke restrictions completely.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/antinuke whitelist target:<user>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antinuke whitelist target:@trusted-bot
-```
-
-  </Tab>
-</Tabs>
-
-### Whitelist all existing bots
-
-Bulk-whitelist bots already in the server so legitimate utility bots are not penalized:
-
-```text
-/antinuke whitelistbots
-```
-
-## AntiNuke Protect
-
-Protect critical roles or individual users from kicks and bans. If an unauthorized moderator attempts to kick or ban a protected target, bored punishes the actor immediately. This is ideal for your **Server Booster** role or VIP members.
-
-<Tabs items={["Syntax", "Example", "List"]}>
-  <Tab>
-
-```text
-/antinuke protect target:<role or member> [punishment:<punishment>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antinuke protect target:@Server Booster punishment:stripstaff
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antinuke protect view_list:true
-```
-
-  </Tab>
-</Tabs>
+Choose `warn`, `timeout`, `jail`, `stripstaff`, `kick` or `ban`. For `jail`, [set up the jail role](/moderation#first-time-setup) first. A threshold can be any whole number from 1 to 10.
 
 ## Protection modules
 
+These examples change one rule at a time. Use `status:off` to pause a rule and keep its settings.
+
 ### Mass ban protection
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/antinuke ban status:<on or off> [threshold:<1-10>] [punishment:<warn|jail|kick|ban|stripstaff>] [command_detection:<on or off>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antinuke ban status:on threshold:3 punishment:stripstaff command_detection:on
-```
-
-  </Tab>
-</Tabs>
+`/antinuke ban status:on threshold:3 punishment:warn` warns a moderator who reaches the ban limit.
 
 ### Mass kick protection
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+`/antinuke kick status:on threshold:3 punishment:stripstaff` removes staff roles when a moderator reaches the kick limit.
 
-```text
-/antinuke kick status:<on or off> [threshold:<1-10>] [punishment:<warn|jail|kick|ban|stripstaff>] [command_detection:<on or off>]
-```
+### Member prunes
 
-  </Tab>
-  <Tab>
+`/antinuke prune status:on punishment:warn` watches Discord's **Prune** action. A single prune can remove many inactive members. Each prune triggers the chosen response against the person who ran it. bored can't restore those memberships.
 
-```text
-/antinuke kick status:on threshold:2 punishment:stripstaff command_detection:on
-```
-
-  </Tab>
-</Tabs>
+Prune monitoring is off by default. Setup leaves it alone.
 
 ### Channel protection
 
-Protects against channel creation and channel deletion.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/antinuke channel status:<on or off> [threshold:<1-10>] [punishment:<warn|jail|kick|ban|stripstaff>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antinuke channel status:on threshold:1 punishment:ban
-```
-
-  </Tab>
-</Tabs>
+`/antinuke channel status:on threshold:2 punishment:stripstaff` counts channel creation and deletion. When the limit is reached, bored also tries to undo the channel change. Recreating a channel doesn't bring back its messages.
 
 ### Role deletion protection
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/antinuke role status:<on or off> [threshold:<1-10>] [punishment:<warn|jail|kick|ban|stripstaff>] [command_detection:<on or off>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antinuke role status:on threshold:2 punishment:stripstaff command_detection:on
-```
-
-  </Tab>
-</Tabs>
+`/antinuke role status:on threshold:2 punishment:warn` counts roles created or deleted by the same person.
 
 ### Webhook protection
 
-Prevents unauthorized webhook creation.
+`/antinuke webhook status:on threshold:1 punishment:warn` watches for new webhooks. bored uses the audit log to identify the creator and tries to remove the triggering webhook. It needs **Manage Webhooks** to remove one.
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+### Expression and emoji protection
 
-```text
-/antinuke webhook status:<on or off> [threshold:<1-10>] [punishment:<warn|jail|kick|ban|stripstaff>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antinuke webhook status:on threshold:1 punishment:ban
-```
-
-  </Tab>
-</Tabs>
-
-### Expression / emoji protection
-
-Protects against emoji and sticker deletions.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/antinuke expressions status:<on or off> [threshold:<1-10>] [punishment:<warn|jail|kick|ban|stripstaff>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antinuke expressions status:on threshold:2 punishment:kick
-```
-
-  </Tab>
-</Tabs>
+`/antinuke expressions status:on threshold:2 punishment:warn` counts emoji and sticker deletions.
 
 ### Vanity URL protection
 
-Guards your custom server invite vanity URL against theft or unauthorized alteration.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/antinuke vanity status:<on or off> [punishment:<warn|jail|kick|ban|stripstaff>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/antinuke vanity status:on punishment:ban
-```
-
-  </Tab>
-</Tabs>
+`/antinuke vanity status:on threshold:1 punishment:warn` watches changes to your server's custom invite link. Enable it separately if you use one.
 
 ### Bot addition protection
 
-Prevents unwhitelisted bots from being invited to the server.
+`/antinuke botadd status:on punishment:warn` removes unapproved bots and warns the person who invited them. The action you choose applies to the **inviter**. To check only for bots without Discord verification, see [AntiRaid's bot check](/antiraid#unverified-bots).
 
-<Tabs items={["Syntax", "Example"]}>
+### Dangerous permission grants
+
+bored counts a grant when someone adds a permission to a role or gives a member a role that already has it. Open **Permissions** in `/antinuke config` to check which grants count in your server.
+
+![The Permissions tab shows all 12 watched permissions and the action for the first grant.](/discord-antinuke-permissions.png)
+
+<Accordions>
+  <Accordion title="Which 12 permissions can AntiNuke watch?">
+
+| Discord permission | Value for `permission` |
+| --- | --- |
+| Administrator | `administrator` |
+| Ban Members | `ban_members` |
+| Kick Members | `kick_members` |
+| Manage Server | `manage_guild` |
+| Manage Roles | `manage_roles` |
+| Manage Channels | `manage_channels` |
+| Manage Webhooks | `manage_webhooks` |
+| Manage Expressions | `manage_expressions` |
+| Manage Nicknames | `manage_nicknames` |
+| Timeout Members | `moderate_members` |
+| Mention Everyone | `mention_everyone` |
+| View Audit Log | `view_audit_log` |
+
+  </Accordion>
+</Accordions>
+
+Run `/antinuke permissions list` to check your rules. The list groups permissions with the same settings, but bored counts grants separately for each permission.
+
+![Eleven grants are watched. A second Manage Roles grant in one minute strips staff roles. View Audit Log is off.](/discord-antinuke-grants.png)
+
+<Tabs items={["Watch one permission", "Stop watching one", "Watch all"]}>
   <Tab>
 
 ```text
-/antinuke botadd status:<on or off> [punishment:<warn|jail|kick|ban|stripstaff>]
+/antinuke permissions add permission:manage_roles threshold:2 punishment:stripstaff command_detection:on
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/antinuke botadd status:on punishment:ban
+/antinuke permissions remove permission:manage_roles
 ```
 
   </Tab>
+  <Tab>
+
+```text
+/antinuke permissions toggle status:on
+/antinuke permissions toggle status:off
+```
+
+  </Tab>
+
 </Tabs>
 
-### Dangerous permissions grants
+Use `add` again to change one rule. New rules default to `threshold:1`, `punishment:ban` and `command_detection:on`. Choose a threshold from `1` to `10`. Command detection includes grants made through bored's role commands.
 
-Monitors role updates that grant administrative permissions such as Administrator, Ban Members, Manage Channels, or Mention Everyone.
+The permission toggle affects all 12 rules. It keeps each rule's settings unless you supply new ones. For example, `/antinuke permissions toggle status:on threshold:2` changes every threshold to 2 and keeps the actions.
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+## Administrators & Whitelist
 
-```text
-/antinuke permissions toggle status:<on or off> [threshold:<1-10>] [punishment:<punishment>] [command_detection:<on or off>]
-```
+The server owner, AntiNuke admins and whitelisted accounts bypass AntiNuke checks. Give this access only to people and bots you trust.
 
-  </Tab>
-  <Tab>
+### Add or remove an admin
 
-```text
-/antinuke permissions toggle status:on threshold:1 punishment:ban command_detection:on
-```
+Run `/antinuke admin target:@vanity` to give vanity access. Run it again to remove access. The owner can manage anyone. Other admins can manage people below them in the role list or remove themselves.
 
-  </Tab>
-</Tabs>
+Check `/antinuke admins` when staff leave. Former admins can still get DMs until the owner removes their entries.
+
+### Whitelist a member or bot
+
+Use `/antinuke whitelist target:@zorex` to add or remove an exception without giving the account access to settings. The [bored vanity](https://discord.com/oauth2/authorize?client_id=1459869503289561293) companion is always whitelisted.
+
+`/antinuke whitelistbots` exempts every bot currently in the server. Review the installed bots before using it.
+
+## AntiNuke Protect
+
+Use `/antinuke protect target:@Server Booster punishment:stripstaff` to respond immediately if someone kicks or bans a protected member. You can also choose one person instead of a role. Run `/antinuke protect view_list:On` to see protected targets.
 
 ## View settings
 
-```text
-/antinuke config
-```
-
-Or view the detailed list of enabled modules, admins, and whitelist entries:
-
-```text
-/antinuke list
-```
+- `/antinuke config` shows which checks are on, the current limits and missing permissions.
+- `/antinuke list` shows active rules, exceptions and protected targets.
+- `/antinuke toggle status:off` pauses the standard protections. `status:on` turns them on. The toggle includes prune monitoring only after you've configured it at least once. Permission rules and protected targets stay separate.

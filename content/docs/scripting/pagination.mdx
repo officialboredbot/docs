@@ -5,7 +5,7 @@ section: Resources
 icon: arrows-right-left
 ---
 
-Pagination allows members to navigate multi-page embed guides and menus on a single message using reaction arrows. Navigation wraps in both directions: stepping backwards from page 1 opens the final page, and moving forwards from the last page loops back to page 1.
+Put the schedule on the first page and the rules on the second. Members can flip between them with reactions. Going back from the first page opens the last one.
 
 You need **Manage Messages** to configure pagination. bored needs permissions to add and manage reactions in the target channel.
 
@@ -13,23 +13,27 @@ You need **Manage Messages** to configure pagination. bored needs permissions to
 
 <Steps>
   <Step title="Send the base embed">
-    Create the embed that will serve as page 1 using `/customize createembed`, a welcome message, or another bored command.
+    Run `/customize createembed` and paste this into **Message or Script**.
+
+```text
+{embed}$v{title: 2v2 schedule}$v{description: Check in by 7 PM UTC on Saturday. First match at 7:30.}
+```
   </Step>
   <Step title="Enable pagination">
-    Copy the message link and initialize pagination on it.
+    Right-click the message bored sent and choose **Copy Message Link**. On mobile, press and hold the message.
 
     <Tabs items={["Syntax", "Example"]}>
       <Tab>
 
 ```text
-/pagination set message:<message_link>
+/pagination set message_link:<message_link>
 ```
 
       </Tab>
       <Tab>
 
 ```text
-/pagination set message:https://discord.com/channels/123456789012345678/234567890123456789/345678901234567890
+/pagination set message_link:https://discord.com/channels/123456789012345678/234567890123456789/345678901234567890
 ```
 
       </Tab>
@@ -38,20 +42,21 @@ You need **Manage Messages** to configure pagination. bored needs permissions to
     bored registers the current message content as page 1 and attaches navigation reactions.
   </Step>
   <Step title="Add pages">
-    Append additional embed script or Discord JSON payloads.
+    Pick the message link, then paste your embed script or Discord JSON in **Message or Script**.
 
     <Tabs items={["Syntax", "Example"]}>
       <Tab>
 
 ```text
-/pagination add message:<message_link> code:<embed_script>
+/pagination add message_link:<message_link>
 ```
 
       </Tab>
       <Tab>
 
 ```text
-/pagination add message:https://discord.com/channels/123456789012345678/234567890123456789/345678901234567890 code:{embed}$v{title: Page 2}$v{description: Use the arrows to browse sections.}
+/pagination add message_link:https://discord.com/channels/123456789012345678/234567890123456789/345678901234567890
+Message or Script: {embed}$v{title: Match rules}$v{description: Best of three. Both teams must confirm the score before the next round.}
 ```
 
       </Tab>
@@ -63,7 +68,7 @@ You need **Manage Messages** to configure pagination. bored needs permissions to
 
 ## Page variables
 
-Dynamic pagination variables update automatically whenever a user turns a page:
+bored updates these numbers each time someone turns a page.
 
 | Variable | Value |
 | --- | --- |
@@ -71,34 +76,34 @@ Dynamic pagination variables update automatically whenever a user turns a page:
 | `{page.total}` | Total number of saved pages in the collection. |
 
 ```text
-{embed}$v{title: Server Rules}$v{description: Page {page.current} of {page.total}}
+{embed}$v{title: Finals}$v{description: The final is best of five.}$v{footer: Page {page.current} of {page.total}}
 ```
 
 All standard [Scripting Variables](/scripting/variables) are also supported.
 
 ## Restrict access
 
-Lock page navigation controls so only a specific member or role can turn pages.
+Choose a member or role in the `member` field to limit who can turn pages. Leave `member` blank to let everyone turn pages again.
 
 <Tabs items={["Restrict to role", "Restrict to user", "Clear restriction"]}>
   <Tab>
 
 ```text
-/pagination restrict message:<message_link> target:@VIP
+/pagination restrict message:<message_link> member:@VIP
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/pagination restrict message:<message_link> target:@member
+/pagination restrict message:<message_link> member:@vanity
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/pagination restrict message:<message_link> target:clear
+/pagination restrict message:<message_link>
 ```
 
   </Tab>
@@ -110,21 +115,21 @@ Lock page navigation controls so only a specific member or role can turn pages.
   <Tab>
 
 ```text
-/pagination update message:<message_link> page:<number> code:<embed_script>
+/pagination update message_link:<message_link> id:<number>
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/pagination remove message:<message_link> page:<number>
+/pagination remove message_link:<message_link> id:<number>
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/pagination restorereactions message:<message_link>
+/pagination restorereactions message_link:<message_link>
 ```
 
   </Tab>
@@ -143,7 +148,7 @@ Lock page navigation controls so only a specific member or role can turn pages.
   <Tab>
 
 ```text
-/pagination delete message:<message_link>
+/pagination delete message_link:<message_link>
 ```
 
   </Tab>

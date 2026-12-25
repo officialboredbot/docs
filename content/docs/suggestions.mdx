@@ -1,169 +1,125 @@
 ---
 title: Suggestions
-description: Collect, review, vote on, and manage server suggestions.
+description: Collect ideas, review them with staff and let members vote on public suggestions.
 section: Miscellaneous
 icon: light-bulb
 ---
 
-bored's suggestion engine allows community members to pitch ideas, vote via custom reaction emojis, engage in attached discussion threads, and route submissions through optional staff moderation queues.
+Choose whether ideas go straight to a public channel or wait for staff approval. Each suggestion gets a number you can use to approve it, update its status or post a reply.
 
 ## Setup and routing
 
-Configure destination channels for suggestions and staff review.
+You need **Manage Server**. Give bored **View Channel**, **Send Messages**, **Read Message History** and **Embed Links** in each channel you choose. Voting starts on, so give bored **Add Reactions** in the public channel too.
 
-<Tabs items={["Setup", "Channel", "Review queue", "Config"]}>
+With **Administrator**, run `/setup system:suggest` to open a private form. Pick a **Suggestions channel**. Choose a separate **Review channel** for staff approval, or leave it blank to publish immediately.
+
+![The private Set up suggestions form has a required Suggestions channel and an optional Review channel.](/discord-setup-suggest.png)
+
+To set the channels directly, use `/suggest setup`.
+
+<Tabs items={["Review first", "Publish immediately"]}>
   <Tab>
 
+Create a public `#suggestions` channel and a separate `#idea-review` channel that only staff and bored can see.
+
 ```text
-/suggest setup channel:<channel> [review_channel:<channel>]
+/suggest setup channel:#suggestions review_channel:#idea-review
 ```
+
+New ideas appear in `#idea-review`. Approving one publishes it in `#suggestions`.
 
   </Tab>
   <Tab>
 
 ```text
-/suggest channel channel:<channel>
+/suggest setup channel:#suggestions
 ```
 
-  </Tab>
-  <Tab>
-
-```text
-/suggest review channel:<channel>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/suggest config
-```
+Members’ ideas appear in `#suggestions` as soon as they submit the form. If you already use staff review, leaving `review_channel` blank turns it off for future submissions.
 
   </Tab>
 </Tabs>
 
-If a review channel is configured, submissions will wait for staff approval before publishing to the public suggestions channel.
+In `/suggest config`, choose **Edit** beside **Channel**, **Staff review** or **Vote emojis**. Select the current **On** or **Off** button to change **Submissions**, **Voting** or **Discussion threads**.
+
+![Staff review suggestions in #idea-review. Approved ideas go to #suggestions with voting and a discussion thread.](/discord-suggest-config.png)
+
+| Goal | Command |
+| --- | --- |
+| Change the public channel and keep review settings | `/suggest channel channel:#ideas` |
+| Send new ideas to staff first | `/suggest review channel:#idea-review` |
+| Publish new ideas immediately | `/suggest review disable:On` |
+| Pause submissions | `/suggest disable` |
+| Resume submissions | `/suggest enable` |
 
 ## Member submission
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+Run `/suggest submit`. In **New suggestion**, describe the idea and why it would help.
 
 ```text
-/suggest submit suggestion:<string>
+Could we move game night to Friday? More of us can stay for the last round.
 ```
 
-  </Tab>
-  <Tab>
+In `#idea-review`, zorex uses the number in the footer to approve vanity’s idea. Running `/suggest approve target:12` publishes it in `#suggestions` for members to vote on.
 
-```text
-/suggest submit suggestion:Add a dedicated media channel for photography
-```
+<PreviewSteps labels={["Staff review", "Public post"]}>
 
-  </Tab>
-</Tabs>
+![In the staff channel, vanity’s request to move game night to Friday shows suggestion ID 12 and Pending Review.](/discord-suggest-review.png)
 
-## Voting emojis and threads
+![The public post keeps suggestion ID 12 and shows Approved, with 16 votes for Friday and 2 against.](/discord-suggest-approved.png)
 
-<Tabs items={["Voting reactions", "Discussion threads"]}>
-  <Tab>
-
-```text
-/suggest emoji upvote:<string> downvote:<string>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/suggest threads enabled:<on|off>
-```
-
-  </Tab>
-</Tabs>
-
-Enabling discussion threads automatically spawns a dedicated Discord thread under every published suggestion.
+</PreviewSteps>
 
 ## Staff moderation
 
-Review and update the status of submitted suggestions. The `target` accepts the suggestion ID or message link.
+The server owner, members with **Manage Server** and members with a configured staff role can change a suggestion’s status. Use its number, message ID or message link as `target`.
 
-<Tabs items={["Approve", "Deny", "Consider", "In Progress", "Pending", "Custom status"]}>
-  <Tab>
+| Command | What happens |
+| --- | --- |
+| `/suggest approve target:12` | Marks the idea approved and publishes it if it’s still in review. |
+| `/suggest deny target:12` | Marks it denied. If it was waiting for review, it stays private. |
+| `/suggest consider target:12` | Shows staff are considering it. |
+| `/suggest progress target:12` | Marks work as in progress. |
+| `/suggest pending target:12` | Changes the status back to pending. |
 
-```text
-/suggest approve target:<id>
-```
+You can also choose from the status menu with `/suggest status status:Pending review target:12`. Changing the status of an already published suggestion leaves its public post in place.
 
-  </Tab>
-  <Tab>
+## Reply as staff
 
-```text
-/suggest deny target:<id>
-```
-
-  </Tab>
-  <Tab>
+Once suggestion 12 is public, zorex can reply under the original post. Use the suggestion number, the public message ID or its link. A link to the review copy won’t work.
 
 ```text
-/suggest consider target:<id>
+/suggest reply target:12 silent:On
 ```
 
-  </Tab>
-  <Tab>
+In **Reply to suggestion**, enter the following text.
 
 ```text
-/suggest progress target:<id>
+Friday works. We’ll post the schedule in the morning.
 ```
 
-  </Tab>
-  <Tab>
+![A public reply to suggestion 12 signed Staff reads “Friday works. We’ll post the schedule in the morning.”](/discord-suggest.png)
+
+**The reply is public either way.** With `silent:On`, bored signs it as **Staff**. Leave `silent` blank to show your name and avatar. Neither option pings the author, changes the status or affects votes.
+
+You need staff access and permission to view the public channel, read its history and send messages there.
+
+## Voting emojis and threads
+
+Members vote with ✅ or ❌ by default. Each member gets one vote per suggestion. To use different reactions, choose two distinct emojis.
 
 ```text
-/suggest pending target:<id>
+/suggest emoji upvote:👍 downvote:👎
 ```
 
-  </Tab>
-  <Tab>
+Run `/suggest votes enabled:Off` to stop adding reactions and counting votes. Existing reactions stay on the posts. Staff can still review and reply. Use `enabled:On` to resume voting.
 
-```text
-/suggest status status:<string> target:<id>
-```
-
-  </Tab>
-</Tabs>
+To start a discussion under each new public suggestion, give bored **Create Public Threads** and run `/suggest threads enabled:On`. Choose **Off** to stop creating threads.
 
 ## Member and role ignore list
 
-Prevent trolls or specific roles from submitting suggestions.
+With **Manage Server**, you can block a member or role from submitting ideas. For example, use `/suggest ignore add target:@Newcomers` to block a role while its members finish onboarding.
 
-<Tabs items={["Add", "Remove", "List", "Reset"]}>
-  <Tab>
-
-```text
-/suggest ignore add target:<mentionable>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/suggest ignore remove target:<mentionable>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/suggest ignore list
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/suggest ignore reset
-```
-
-  </Tab>
-</Tabs>
+- `/suggest ignore list` shows blocked members and roles.
+- `/suggest ignore remove target:@Newcomers` lets that role submit again.
+- `/suggest ignore reset` asks you to confirm before clearing the entire list.

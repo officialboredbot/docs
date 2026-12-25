@@ -1,120 +1,76 @@
 ---
 title: Command Aliases
-description: Create shortcuts that run other commands with your own saved arguments.
+description: Save a shortcut for a command you use often.
 section: Server Configuration
 icon: link
 ---
 
-import { Tabs, Tab } from "fumadocs-ui/components/tabs";
-
-Command Aliases let you define custom shortcuts that execute existing commands with predefined arguments, flags, or placeholder parameters.
-
 ## Add an alias
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+With **Manage Server**, save `m10` as a shortcut for a 10-minute timeout.
 
 ```text
-/alias add alias:<name> command:<command string> [delete_invoking:<on or off>]
+/alias add shortcut:m10 command:timeout {0} 10m
 ```
 
-  </Tab>
-  <Tab>
+Type `@bored m10 @vanity` to time out vanity for 10 minutes. bored replaces `{0}` with the member you mention. You still need permission to use the command.
+
+<Callout title="How to run an alias">
+Aliases don’t appear in the slash menu. Prefixes like `,` still work for now. Once we remove them, you’ll need to mention bored to run an alias.
+</Callout>
+
+### Delete the trigger message
+
+Add `--delete` at the end to delete the message that ran the alias.
 
 ```text
-/alias add alias:deport command:ban
+/alias add shortcut:clean command:purge 50 --delete
 ```
 
-  </Tab>
-</Tabs>
-
-In this example, typing `,deport @member` automatically executes `,ban @member`. Any extra arguments typed after the alias are forwarded to the underlying command.
-
-### Delete invoking message
-
-You can pass `delete_invoking:on` to automatically purge the member's trigger message whenever the alias is invoked:
-
-```text
-/alias add alias:clean command:purge 50 delete_invoking:on
-```
-
-Or toggle it later with `/alias deletetrigger alias:clean state:on`.
+Use `/alias deletetrigger shortcut:clean` to turn this on or off later.
 
 ## Dynamic argument placeholders
 
-Embed numbered placeholders (`{0}`, `{1}`, `{2}`) to position user arguments into specific slots of your custom command template.
+If you save a command without placeholders, bored adds whatever you type after the shortcut to the end of the command.
 
-### Saved duration shortcut
+| Placeholder | What it takes from `@bored post #chat see you at 8` |
+| --- | --- |
+| `{0}` | `#chat` |
+| `{1}` | `see` |
+| `{1+}` | `see you at 8` |
+| `{0+}` | `#chat see you at 8` |
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/alias add alias:<name> command:<template with {0}>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/alias add alias:m10 command:timeout {0} 10m
-```
-
-  </Tab>
-</Tabs>
-
-Running `,m10 @member` expands to `,timeout @member 10m`.
+Put a phrase in double quotes to keep it together as one argument.
 
 ### Role shortcut
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
 ```text
-/alias add alias:<name> command:<template with {0}>
+/alias add shortcut:pic command:role {0} Pic-Perms
 ```
 
-  </Tab>
-  <Tab>
-
-```text
-/alias add alias:pic command:role {0} @Pic-Perms
-```
-
-  </Tab>
-</Tabs>
-
-Running `,pic @member` expands to `,role @member @Pic-Perms`.
+`@bored pic @vanity` gives vanity the **Pic-Perms** role. If vanity already has it, the same shortcut removes it.
 
 ## Manage aliases
 
-<Tabs items={["View", "List", "Remove", "Reset"]}>
-  <Tab>
+Run `/alias manage` to add, view or remove a server alias. Only you can use the menu. Pick a single word that isn’t already a command.
+
+| Command | What it does |
+| --- | --- |
+| `/alias list` | Lists your server’s shortcuts. |
+| `/alias view shortcut:pic` | Shows the full command. Long scripts open as `alias.txt` or in pages if bored can’t attach files. |
+| `/alias remove shortcut:pic` | Removes one shortcut. For a built-in alias, run it again to turn the alias back on. |
+| `/alias removeall command_name:role` | Removes every server alias for `role`. |
+| `/alias reset` | Removes all server aliases. |
+
+## Personal aliases
+
+Boosters can save shortcuts across servers without **Manage Server**. Only you can use yours.
 
 ```text
-/alias view alias:deport
+/alias self add shortcut:m10 command:timeout {0} 10m
+/alias self list
+/alias self view shortcut:m10
+/alias self remove shortcut:m10
 ```
 
-  </Tab>
-  <Tab>
-
-```text
-/alias list
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/alias remove alias:deport
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/alias reset
-```
-
-  </Tab>
-</Tabs>
+If your shortcut matches a server alias, bored uses yours. Command names always take priority.

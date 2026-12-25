@@ -1,61 +1,38 @@
 ---
-title: Overview
-description: How bored ticketing works, panels vs ticket options, and where to go next.
+title: Tickets
+description: Give members a private place to ask for help and staff a record of each conversation.
 section: Server Configuration
 icon: information-circle
 ---
 
-Ticketing lets members open private support channels from a public panel message. Staff can claim tickets, manage access, close and reopen channels, and use secure transcript links — all from Discord.
+Run [`/ticket setup`](/ticketing/setup) to post a **Support** panel. Anyone who can see the panel can press **Create a ticket** to open a private channel with staff.
 
-bored supports both slash `/ticket` commands and matching prefix `ticket` commands. `tickets` works as a prefix alias.
+![The Support panel in the bored server has a single Create a ticket button.](/discord-ticket-panel.png)
 
 ## How it works
 
-A **panel** is the public message members see: the embed, the channel it lives in, and limits such as how many tickets one person can have open.
+Press **Claim** to take a ticket or **Unclaim** to put it back in the queue. If you use a [form](/ticketing/customization#forms), the answers appear below the welcome.
 
-A **ticket option** is a button on that message. Each option is its own ticket type — with its own category, welcome message, forms, claiming rules, support roles, and button style.
+![bored welcomes vanity to a private ticket with Close and Claim buttons.](/discord-ticket.png)
 
-One panel can show up to **25** enabled options as buttons or in one dropdown. To add another way to open a ticket, add another option under **Ticket Options** instead of creating a second panel message.
-
-| Setting | Panel | Option |
-| --- | --- | --- |
-| Display name | Panel name | Option name |
-| Max open tickets per user | Yes | — |
-| Public embed and channel | Yes | — |
-| Log channel override | Yes | Optional |
-| Create button (label, emoji, style) | — | Yes |
-| Support and required roles | — | Yes |
-| Ticket category | Server default | Yes |
-| Welcome message and controls | — | Yes |
-| Forms | — | Yes |
-| Claiming | — | Yes |
-| Ping support / opener can close | — | Yes |
-| Channel name format | — | Yes |
-
-<Callout type="info" title="Older setups">
-If your server used linked panels before, bored migrates them automatically. Each old panel becomes an option on the panel that owned it.
-</Callout>
+When staff close the ticket, bored removes the opener's access and sends a [close log](/ticketing/logs) to staff. The opener can get a separate transcript link by DM. Staff notes never appear in the transcript.
 
 ## What you can configure
 
-- Quick setup for a default panel and option
-- Multiple panels across different channels
-- Multiple create buttons per panel
-- Per-option support roles, categories, and access rules
-- Optional forms before a ticket opens
-- Custom panel embeds and per-option welcome messages
-- Claim, claim-lock, and unclaim workflows
-- Add and remove access on open tickets
-- Auto-close, close requests, and close-on-leave
-- Optional closed-ticket category, channel-name format, and delayed deletion
-- Reopen and delete controls on closed tickets
-- Optional close-log DMs to the ticket opener (on by default)
-- Opener self-close controls (on by default)
-- Secure transcripts generated automatically when tickets close
+Keep **one panel** if members start in the same channel. Add an **option** for each team. For example, **General support** can open a private thread while **Report a member** opens a channel for the reporter and moderators.
+
+| To change | Open |
+| --- | --- |
+| Where members ask for help | [Panel message](/ticketing/panels-and-options#resend-a-panel) |
+| Buttons, dropdown choices and who replies | [Ticket options](/ticketing/panels-and-options#build-a-multi-option-panel) |
+| Questions before a ticket opens | [Forms](/ticketing/customization#forms) |
+| Who gets the transcript | [Close logs and DMs](/ticketing/logs#choose-a-log-channel) |
+| What happens to closed channels | [Ticket Settings](/ticketing/setup#closed-ticket-behavior) |
+
+Each option has its own open ticket limit. If both options allow one ticket, vanity can have one support ticket and one report open at the same time.
 
 ## Where to start
 
-1. [Quick setup](/ticketing/setup) — get a working panel in a few prompts.
-2. [Panels and options](/ticketing/panels-and-options) — build multi-button panels and manage the configurator.
-3. [Customization](/ticketing/customization) — panel embeds, welcome messages, forms, and variables.
-4. [Commands](/ticketing/commands) — staff tools, admin commands, closing, reopening, and deletion.
+Setting up a server? [Post your first panel](/ticketing/setup) and test it before adding other teams.
+
+Answering a ticket? [Claim it](/ticketing/commands#staff-in-channel-commands), [leave a note for staff](/ticketing/commands#private-staff-notes) or [ask if the member still needs help](/ticketing/commands#close-requests).

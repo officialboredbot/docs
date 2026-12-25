@@ -1,11 +1,11 @@
 ---
 title: Word Stats
-description: Track server-wide word usage, individual leaderboards, and custom shortcuts.
+description: Count how often members use a word and see who uses it most.
 section: Miscellaneous
 icon: chart-bar-square
 ---
 
-Word Stats analyzes and counts normalized vocabulary frequencies across server messages. Command invocations are ignored, and bot accounts can be included or excluded on demand.
+Once tracking is on, `/wordstats leaderboard word:bored` shows who says "bored" the most. Capitalization doesn't matter. bored skips commands, and you can choose whether to count messages from bots.
 
 ## Enable tracking
 
@@ -35,8 +35,6 @@ Word Stats analyzes and counts normalized vocabulary frequencies across server m
 
 ## Word leaderboard
 
-View the top counters for a specific term across the server.
-
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
 
@@ -56,7 +54,7 @@ View the top counters for a specific term across the server.
 
 ## Channel filtering
 
-Restrict or exclude specific text channels and categories.
+Use `ignore` to skip text channels or categories. Use `whitelist` to choose where to count words.
 
 <Tabs items={["Ignore", "Whitelist"]}>
   <Tab>
@@ -75,4 +73,4 @@ Restrict or exclude specific text channels and categories.
   </Tab>
 </Tabs>
 
-When any channel is whitelisted, word tracking operates exclusively within whitelisted destinations.
+Once you add a channel to the whitelist, bored counts words only in the channels on that list.

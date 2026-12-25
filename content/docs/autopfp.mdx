@@ -5,23 +5,19 @@ section: Miscellaneous
 icon: camera
 ---
 
-AutoPFP automates regular aesthetic image, GIF, and header drops directly from curated Pinterest collections into dedicated server channels. It also provides on-demand generation for immediate avatars and banners.
-
-Scheduled cycles execute every 5 minutes and post batches of up to 10 images into designated channels using webhook pipelines when permitted.
+bored posts up to ten images to a channel every five minutes. The first batch arrives as soon as you finish setup.
 
 ## Supported collections
 
-Available categories include:
-- `females`
-- `female gifs`
-- `males`
-- `male gifs`
-- `banners`
-- `banner gifs`
+Pick **Females**, **Females GIFs**, **Males**, **Males GIFs**, **Banners** or **Banners GIFs** from the collection menu.
 
 ## Setup drops
 
-Configure an automated drop pipeline to target a specific text channel.
+With **Administrator**, run `/setup system:autopfp` and choose **Collection** and **Post in**. The first batch goes to that channel as soon as you press **Submit**.
+
+![The private AutoPFP setup form asks for a collection and the channel where images should appear.](/discord-setup-autopfp.png)
+
+You can also pass both options directly to `/autopfp setup`.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -34,7 +30,7 @@ Configure an automated drop pipeline to target a specific text channel.
   <Tab>
 
 ```text
-/autopfp setup collection:"female gifs" channel:#pfps
+/autopfp setup collection:Females GIFs channel:#pfps
 ```
 
   </Tab>
@@ -70,7 +66,7 @@ Requires `Manage Server`. The bot needs permissions to send messages, embed link
 
 ## On-demand avatars and banners
 
-Fetch immediate aesthetic media assets directly to chat.
+Use these commands to get one image without setting up scheduled posts.
 
 <Tabs items={["Avatar", "GIF avatar", "Banner", "GIF banner"]}>
   <Tab>

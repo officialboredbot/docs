@@ -1,0 +1,188 @@
+---
+title: Lookups & Reminders
+description: Look up members, servers, roles, and invites, check local times, and set reminders.
+section: Miscellaneous
+icon: magnifying-glass
+---
+
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+
+Run `/userinfo` for your own profile. To check someone else, choose them in `user`. **Created** shows when they joined Discord. In a server, **Joined** shows when they joined it.
+
+<PreviewSteps labels={["Look up zorex", "Look up vanity"]}>
+  <div>
+
+```text
+/userinfo user:@zorex
+```
+
+![vanity looks up zorex. The profile shows badges, account creation and Nitro dates, a public connection and links to profile assets.](/discord-zorexinfo.png)
+
+  </div>
+  <div>
+
+```text
+/userinfo user:@vanity
+```
+
+![zorex looks up vanity in the bored support server. The card shows vanity's avatar and join dates.](/discord-vanityinfo.png)
+
+  </div>
+</PreviewSteps>
+
+## Use them anywhere
+
+[Add bored to your account](/user-app) to use these commands in DMs and group chats. You can also open bored's profile and choose **Add App**, then **Add to My Apps**.
+
+For just the image, try `/avatar` or `/banner`. Choose a user or leave it blank to see your own.
+
+| Command | What it does |
+| --- | --- |
+| `/avatar [user] [server]` | Show someone's avatar. Add `server:on` for their server avatar. |
+| `/banner [user] [server]` | Show someone's banner. Add `server:on` for their server banner. |
+| `/userinfo [user]` | See the member's banner, badges, account dates, roles and public connections. |
+| `/hex [target] [attachment] [message]` | Pull a color from an image, an avatar, or an embed (`message:` takes a message link). |
+| `/timezone view [user]` | Someone's local time. Leave `user` empty for yours. |
+| `/timezone set location` | Save your timezone, like `New York` or `Europe/London`. |
+| `/remind add duration [every]` | Pick a delay and write your reminder in the form. Add `every:1d` to repeat it. |
+| `/remind list` and `/remind remove reminder` | See and cancel your reminders. |
+| `/inviteinfo code` | Look up a server invite. |
+| `/ping`, `/uptime`, `/about`, `/invite` | Check on bored, or get a link to add it. |
+| `/dictionary word` and `/urban word` | Dictionary and Urban Dictionary definitions. |
+
+## Text, audio and AI
+
+Attach an image to `/ocr` to read its text. Use `/ocrtr` to translate the text in an image. `/transcribe` accepts audio and video. Long results continue in numbered cards.
+
+For `/translate`, choose your languages, then paste the text into the form. Leave the source language blank to let bored detect it. For a message you received, open **Apps** and choose [Translate Message](/user-app#example-translate-message).
+
+```text
+/ai ask prompt:how do i make sushi
+```
+
+![A reply to “how do i make sushi” with a cucumber roll recipe.](/discord-ask-response.png)
+
+## Username alerts
+
+Use `/lookup watch username:vanity` to get one DM the next time bored sees that username drop. Someone may have taken it by the time you check. To cancel, run `/lookup watch username:vanity setting:off`.
+
+## Social profiles
+
+For a Roblox profile or avatar, enter a username, user ID or profile link in `username`. For a community, enter the group ID or link in `group`.
+
+```text
+/roblox user username:Linkmon99
+/roblox avatar username:2207291
+/roblox group group:1200769
+/roblox groups username:Linkmon99
+```
+
+Choose **Outfit** to see what someone is wearing. **Communities** and **Past names** appear when Roblox shares those details. **Open profile** takes you to the account on Roblox.
+
+Use `/roblox groups` to see all the public communities a player belongs to, with their role in each. `/roblox group` looks up one community.
+
+Try `/instagram user:mrbeast`, `/twitter user:NASA` or `/twitch user:kaicenat`. Each needs a username or profile link. A `~` means Instagram rounded the count. If the numbers came from an earlier lookup, the card says so.
+
+## Snapchat
+
+Enter a username or paste a link from `snapchat.com/@name` or `snapchat.com/add/name`. The card shows the handle, public bio and follower count. Choose **Add on Snapchat** to open the profile.
+
+```text
+/snapchat username:nasa
+```
+
+![zorex looks up NASA on Snapchat. The profile shows its handle, bio and public follower count.](/discord-snapchat.png)
+
+If Snapchat stops responding, bored labels any saved result. It keeps profiles for up to an hour.
+
+## Minecraft
+
+<PreviewSteps labels={["Player", "Server"]}>
+  <div>
+
+```text
+/minecraft user username:zorex
+```
+
+Use a Java Edition name. Select the name to open NameMC or **Skin** to open the original texture. You can copy the player's UUID even if the skin doesn't load.
+
+![vanity looks up zorex. The example shows a Minecraft skin from the front and back, the player UUID and a link to the texture.](/discord-minecraft.png)
+
+  </div>
+  <div>
+
+```text
+/minecraft server address:play.example.com
+```
+
+Replace `play.example.com` with a Java Edition server address. Include the port if the server uses one, like `play.example.com:25566`. The card shows the player count, version and server message when available.
+
+![zorex checks a Minecraft server. The example has 42 of 80 players online and shows the address below the server message.](/discord-minecraft-server.png)
+
+Run `/minecraft randomserver` to find an online server.
+
+  </div>
+</PreviewSteps>
+
+## Reverse image search
+
+Attach your own image to `/reverseimage` or paste a public image link. Choose **Google Lens** or **TinEye** in the private reply. Opening the search gives that site access to your image.
+
+## Server lookups
+
+Run `/serverinfo` to check who owns the server, how many members it has and how many are online. **Joins** shows how many members joined today and in the last seven days. If the server has a banner, it appears below the stats.
+
+![vanity runs /serverinfo in the bored support server. The overview lists the owner, creation date, member and online counts, channels, roles, boosts and joins.](/discord-serverinfo.png)
+
+| Command | What it does |
+| --- | --- |
+| `/roleinfo role` | Role card with its color, members, and permissions. |
+| `/channelinfo [channel]` | Channel card. Defaults to the channel you're in. |
+| `/membercount` | Check the member count and today's joins, with joins and messages for the past seven days underneath. |
+| [`/stats server`](/activity-stats) | Messages, voice time, active members, joins and leaves over 1 to 30 days. |
+| `/members role` | Everyone who has a role. |
+| `/roles [member]` | Every role in the server, or one member's roles. |
+| `/seen member` | When a member was last active. |
+| `/permissions [member]` | A member's server permissions. Defaults to you. |
+| `/joins [duration] [members]` | See who joined in the last 24 hours, newest first. Choose `members:all` to include bots. |
+| `/banlist` | Banned users. |
+| `/timezone list` | Saved timezones for members of the server. |
+
+![zorex checks how many members joined the bored server today and over the last week.](/discord-membercount.png)
+
+## Reminders
+
+To get a DM with a link back to a message, open **Apps** on that message and choose [**Remind Me**](/user-app#come-back-to-a-message). For your own reminder text, use `/remind add`.
+
+Set a channel for your reminders in this server with `/remind default channel:#chat`. Anyone in that channel can see them. Use `/remind default direct:True` to switch back to DMs. **Remind Me** always sends the link privately.
+
+<Tabs items={["One time", "Repeating", "List & remove"]}>
+  <Tab>
+
+```text
+/remind add duration:30m
+Reminder: Take the pizza out
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/remind add duration:1d every:1d
+Reminder: Drink water
+```
+
+Repeating reminders must be at least 1 minute apart and keep going until you remove them.
+
+  </Tab>
+  <Tab>
+
+```text
+/remind list
+/remind remove reminder:1
+```
+
+`reminder` autocompletes from your saved reminders.
+
+  </Tab>
+</Tabs>

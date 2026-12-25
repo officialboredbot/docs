@@ -1,6 +1,6 @@
 ---
 title: Counting
-description: Keep your community engaged with a collaborative counting minigame channel.
+description: Set up a counting channel, choose what resets the count and track server records.
 section: Server Configuration
 icon: calculator
 ---
@@ -9,12 +9,12 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 
-Counting turns a text channel into an interactive counting minigame. Members work together to count up by one. If someone makes a mistake, the count resets to zero, celebratory records are tracked, and customizable fail roles and emoji reactions are applied.
+Members take turns counting up by one. By default, a wrong number or a second turn in a row resets the count to zero. The server keeps its high score.
 
 ## Quickstart
 
 <Steps>
-  <Step title="Designate a counting channel">
+  <Step title="Choose a counting channel">
     Select the channel where members should count.
 
 ```text
@@ -22,14 +22,14 @@ Counting turns a text channel into an interactive counting minigame. Members wor
 ```
   </Step>
   <Step title="Review the settings">
-    View your server's counting dashboard to see the active channel, current count, high score, and rules.
+    Check the channel, current count, high score and rules.
 
 ```text
 /games counting config
 ```
   </Step>
-  <Step title="Start counting!">
-    Send `1` in the configured channel. Members must alternate numbers in sequence: `1`, `2`, `3`, and so on.
+  <Step title="Start counting">
+    Send `1` and wait for someone else to send `2`. You can then send `3`.
   </Step>
 </Steps>
 
@@ -56,7 +56,7 @@ Counting turns a text channel into an interactive counting minigame. Members wor
 
 ### Disable counting
 
-To turn off counting and remove the channel binding, use:
+Moving the game with `/games counting channel channel:#new-channel` keeps the count and settings. To remove the game and its channel settings, run the command below.
 
 ```text
 /games counting disable
@@ -93,13 +93,28 @@ View and adjust counting game rules using `/games counting config`.
 
 ### Game options
 
-* **Math mode (`math`)**: When enabled, members can type arithmetic math expressions (e.g. `2+2`, `10*5`, `2^3`) instead of plain numbers. All expressions are safely evaluated. Default: `on`.
-* **Same-user / Consecutive counts (`same_user`)**: When disabled, a member cannot submit two counts in a row; two different members must alternate. Default: `off`.
-* **Strict mode (`strict`)**: When enabled, any message in the channel that is not a valid number or math expression counts as a mistake and breaks the streak. When disabled, normal chatter is ignored. Default: `off`.
+Members with **Manage Server** can change each rule with `on` or `off`.
+
+| Command | Default | What happens when it's on |
+| --- | --- | --- |
+| `/games counting canlose` | `on` | Mistakes reset the count and can transfer the fail role. |
+| `/games counting config same_user:on` | `off` | One member can count twice in a row. |
+| `/games counting config math:on` | `on` | Members can send expressions such as `2+2` or `2^3`. |
+| `/games counting ignore` | `on` | Ordinary chat doesn't count as a mistake. This is the same as `strict:off`. |
+| `/games counting deletemessages` | `off` | bored deletes wrong counts, disallowed repeat turns and ordinary chat. This requires **Manage Messages**. |
+
+For a channel that keeps only correct counts and never resets on mistakes, use these settings.
+
+```text
+/games counting canlose state:off
+/games counting deletemessages state:on
+```
+
+The next number and whose turn it is stay the same after a mistake. Ignoring chat protects the streak even when bored deletes that chat. Bot commands are skipped.
 
 ## Reactions
 
-Bored reacts to counts automatically to give instant visual feedback.
+Choose which emojis bored adds to correct and incorrect counts.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -124,7 +139,7 @@ Bored reacts to counts automatically to give instant visual feedback.
 
 ## Fail role
 
-Give a role of shame to whoever ruins the count! When a user enters the wrong number or violates a rule, the fail role is stripped from the previous ruiner and given to the new one.
+The fail role goes to the last person who broke a rule or sent the wrong number. Each time that happens, bored moves the role to that member.
 
 <Tabs items={["Syntax", "Example", "Clear"]}>
   <Tab>
@@ -151,14 +166,14 @@ Give a role of shame to whoever ruins the count! When a user enters the wrong nu
 </Tabs>
 
 <Callout type="info" title="Role hierarchy">
-Make sure bored's highest role is positioned above the fail role in your server's role list so the bot has permission to assign and remove it.
+Move bored's highest role above the fail role so it can add and remove it.
 </Callout>
 
 ## Statistics & leaderboards
 
 ### Server statistics
 
-View comprehensive server metrics including current count, next expected count, all-time high score, total counts, and total resets.
+Check the current number, what comes next, the server record and how many times the count has reset.
 
 ```text
 /games counting stats

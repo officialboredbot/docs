@@ -1,19 +1,53 @@
 ---
 title: Button Roles
-description: Let members assign themselves roles with clickable buttons on a bored message.
+description: Let members pick roles with buttons.
 section: Server Configuration
 icon: cursor-arrow-ripple
 ---
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Button Roles let members assign or remove roles by clicking interactive buttons attached to a bot message.
+Members can pick more than one platform. When vanity clicks **Console**, bored gives them `@Console` and confirms it privately. Clicking again removes the role.
 
-bored's highest role must be positioned above any roles configured for button roles.
+<PreviewSteps labels={["Panel", "Added", "Removed"]}>
+
+![The post in #roles has buttons for Console, PC and Mobile.](/discord-role-buttons.png)
+
+![Only vanity sees the confirmation that bored added @Console.](/discord-role-buttons-result.png)
+
+![A second click removes @Console and sends vanity a private confirmation.](/discord-role-buttons-remove.png)
+
+</PreviewSteps>
 
 ## Add a button role
 
-<Tabs items={["Syntax", "Example"]}>
+You need **Manage Server** and **Manage Roles**. Create `@Console`, `@PC` and `@Mobile` below bored’s highest role.
+
+Choose a message bored sent, or post this one with **Manage Messages**. Use **Copy Message Link** and paste your link in each command.
+
+<Tabs items={["Add buttons", "Post in #roles", "Syntax"]}>
+  <Tab>
+
+```text
+/autorole buttonrole add message_link:https://discord.com/channels/1/2/3 role:@Console style:blurple emoji:🎮
+/autorole buttonrole add message_link:https://discord.com/channels/1/2/3 role:@PC style:green emoji:🖥️
+/autorole buttonrole add message_link:https://discord.com/channels/1/2/3 role:@Mobile style:gray emoji:📱
+```
+
+  </Tab>
+  <Tab>
+
+Run `/embed create name:platforms` and paste this into **Message or Script**.
+
+```text
+{component}$v{container}$v{text: ### What do you play on?}$v{text: Pick your platforms to find teammates. Click a button again to remove that role.}
+```
+
+```text
+/embed send channel_or_name:#roles embed_name:platforms
+```
+
+  </Tab>
   <Tab>
 
 ```text
@@ -21,14 +55,9 @@ bored's highest role must be positioned above any roles configured for button ro
 ```
 
   </Tab>
-  <Tab>
-
-```text
-/autorole buttonrole add message_link:https://discord.com/channels/1/2/3 role:@Verified style:green emoji:✅ label:Verify Here
-```
-
-  </Tab>
 </Tabs>
+
+Leave `label` blank to use the role name.
 
 ### Button styles
 
@@ -39,11 +68,7 @@ bored's highest role must be positioned above any roles configured for button ro
 
 ### Exclusive button sets
 
-Set `exclusive:true` when members should only hold one role at a time from that button group (e.g. mutually exclusive notification or age roles). Clicking an alternate option strips the previous role and grants the new one.
-
-<Callout type="warning" title="Target messages">
-Button roles can only be attached to messages sent by **bored** (such as custom embed posts or embed script messages), as Discord requires the message author to edit components.
-</Callout>
+Set `exclusive:true` on each button that belongs to a set. Choosing one removes the other exclusive roles on that message. Buttons outside the set still work independently.
 
 ## Remove button roles
 
@@ -54,7 +79,7 @@ Button roles can only be attached to messages sent by **bored** (such as custom 
 /autorole buttonrole remove message_link:https://discord.com/channels/1/2/3 index:1
 ```
 
-Index represents button position from left to right starting at `1`.
+Count from the left, starting at `1`. In the example, this removes the Console button.
 
   </Tab>
   <Tab>
@@ -74,7 +99,7 @@ Index represents button position from left to right starting at `1`.
 
 ## Reset all button roles
 
-Wipes every button role configured across the server:
+This removes every button role in the server.
 
 ```text
 /autorole buttonrole reset

@@ -1,15 +1,17 @@
 ---
 title: Confessions
-description: Let members submit anonymous confessions, replies, votes, reports, and staff blocks.
+description: Set up anonymous posts and replies, choose voting buttons and send reports to staff.
 section: Server Configuration
 icon: eye-slash
 ---
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Confessions lets members submit anonymous confessions via `/confess`. Confession posts support interactive upvote/downvote buttons, anonymous reply threads, and staff report routing.
+Use `/confess` to post without showing your name in the channel. If someone reports your post or reply, [the staff report](#staff-report-channel) identifies you and the person who reported it.
 
-## Setup confession channel
+## Set up a confession channel
+
+You need **Manage Server**. Choose a text channel where members can read confessions.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -28,17 +30,29 @@ Confessions lets members submit anonymous confessions via `/confess`. Confession
   </Tab>
 </Tabs>
 
-bored requires View Channel, Send Messages, Embed Links, Read Message History, and Create Public Threads in the confession channel.
+Give bored **View Channel**, **Send Messages**, **Embed Links** and **Read Message History** in that channel. For replies, bored also needs **Create Public Threads** and **Send Messages in Threads**.
 
-## Member submission flow
+## Check your settings
+
+Open `/confessions config` and choose **Edit** beside **Channel**, **Staff reports** or **Vote buttons**. To hide a vote button, enter `none` for its emoji. Only you see these settings.
+
+![Confessions go to #confessions and reports to #staff-chat. Members wait 60 seconds between posts and 30 seconds between replies.](/discord-confession-config.png)
+
+## Post a confession
 
 ```text
 /confess
 ```
 
-Members run `/confess` to open an anonymous confession modal. Submissions cannot be blank, cannot contain links or Discord invites, and are checked against blacklisted keywords.
+Write your confession in the form and press **Submit**. bored rejects empty messages, links, Discord invites and [blocked words](#blacklisted-words).
+
+The post shows a number in place of your name. Members can [vote](#voting-buttons) or press **Reply** to answer anonymously in a thread.
+
+![The author of confession #7 made an alt to hype up their edits. The alt made more friends. Members can vote or reply anonymously.](/discord-confession-post.png)
 
 ## Staff report channel
+
+With **Manage Server**, use `/confessions reportchannel` to choose a channel only staff can read. To report a confession, use its number. For a reply, use the reply's message ID.
 
 <Tabs items={["Set channel", "Report confession"]}>
   <Tab>
@@ -59,7 +73,7 @@ Members run `/confess` to open an anonymous confession modal. Submissions cannot
 
 ## Member mutes
 
-Block abusive members from submitting anonymous confessions:
+With **Manage Messages**, you can stop someone from posting confessions or let them post again.
 
 <Tabs items={["Mute", "Unmute"]}>
   <Tab>
@@ -80,7 +94,7 @@ Block abusive members from submitting anonymous confessions:
 
 ## Blacklisted words
 
-Filter specific words or slurs from anonymous confessions and replies:
+bored checks both confessions and replies for blocked words and phrases.
 
 <Tabs items={["Add", "Remove", "List", "Clear"]}>
   <Tab>
@@ -115,7 +129,7 @@ Filter specific words or slurs from anonymous confessions and replies:
 
 ## Voting buttons
 
-Configure custom upvote/downvote button emojis on confession embeds:
+Use a standard emoji or a server emoji for each button. Enter `none` to hide a button.
 
 <Tabs items={["Set emojis", "View emojis", "Reset emojis"]}>
   <Tab>
@@ -142,6 +156,8 @@ Configure custom upvote/downvote button emojis on confession embeds:
 </Tabs>
 
 ## Disable confessions
+
+Run this command and confirm to stop new confessions and replies.
 
 ```text
 /confessions disable

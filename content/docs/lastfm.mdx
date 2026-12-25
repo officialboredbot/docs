@@ -1,0 +1,120 @@
+---
+title: Last.fm
+description: Link your account, check what someone is playing and compare listening stats in your server.
+section: Miscellaneous
+icon: lastfm
+---
+
+## Link your account
+
+1. Connect your music app to [Last.fm](https://www.last.fm/settings/applications). For Spotify, turn on **Spotify Scrobbling**.
+2. Run `/fm login`. Open the link in your DMs and approve the connection.
+3. Play a song and run `/fm now`.
+
+## Now playing
+
+<PreviewSteps labels={["Now playing", "Last played"]}>
+
+![zorex is listening to ASTROTHUNDER by Travis Scott.](/discord-fm-now.png)
+
+![vanity last played PRIDE. by Kendrick Lamar seven minutes ago.](/discord-fm-last.png)
+
+</PreviewSteps>
+
+Use `/fm now member:@vanity` to check a friend’s track. If they’ve stopped listening, bored shows the last song they played.
+
+### Recent tracks
+
+`/fm recent` lists your latest plays, also called scrobbles. Add `member` to check someone else’s history.
+
+![Recent tracks from Travis Scott, Kendrick Lamar, Frank Ocean, SZA, The Weeknd and Brent Faiyaz.](/discord-fm-recent.png)
+
+### Change your card
+
+Run `/fm settings mode` and choose **Compact** to keep the cover or **Minimal** for text only. Choose **Default** to switch back.
+
+<PreviewSteps labels={["Compact", "Minimal"]}>
+
+![Compact mode puts the song and artist on one line beside the album cover.](/discord-fm-compact.png)
+
+![Minimal mode shows the song, artist and playback status without the cover or play count.](/discord-fm-minimal.png)
+
+</PreviewSteps>
+
+| Command | What it changes |
+| --- | --- |
+| `/fm settings color hexc:#658a95` | Set the accent color. Use `off` to clear it. |
+| `/fm settings embed` | Write an [embed script](/scripting/embeds), then select `custom` as your mode. Use `{album.plays}` for your album play count. |
+| `/fm settings artwork` | Paste the cover link in `url`. Leave `album` blank for the current album. Use `url:remove` to reset it. |
+
+Artwork links must point to a PNG, JPEG, GIF or WebP. Discord attachment links expire, so bored won't save them.
+
+## Server rankings
+
+`/fm server whoknows` ranks listeners of the artist you’re playing. You can also look up an artist, album or track by name.
+
+```text
+/fm server whoknows artist:Kendrick Lamar
+/fm server wkalbum album:Kendrick Lamar - DAMN.
+/fm server wktrack track:Kendrick Lamar - PRIDE.
+```
+
+![vanity leads the server with 1,327 Kendrick Lamar plays.](/discord-fm-whoknows.png)
+
+If your play counts look out of date, run `/fm update` to refresh your library.
+
+| Command | What you'll see |
+| --- | --- |
+| `/fm server crown` | The member with the most plays of an artist and who held the crown before them. |
+| `/fm charts crowns` | The server's top artists and their crown holders. |
+| `/fm charts mostcrowns` | Members with the most crowns. |
+| `/fm server scoreboard` | Members ranked by total scrobbles. |
+| `/fm server playing` | Who's listening right now. |
+| `/fm charts recommendation` | An artist to try based on the server's listening history. |
+
+Use `/fm server globalwhoknows`, `/fm server globalwkalbum`, `/fm server globalwktrack` or `/fm server globalboard` to compare plays across servers.
+
+## Your stats
+
+```text
+/fm topartists period:7d
+/fm topalbums member:@vanity period:1m
+/fm toptracks period:overall
+```
+
+| Command | What you'll see |
+| --- | --- |
+| `/fm plays artist:Kendrick Lamar` | Your plays for one artist. Add `member` to look up someone else. |
+| `/fm charts playstrack`, `/fm charts playsalbum`, `/fm charts playsall` | Play counts for a track or album. |
+| `/fm charts toptentracks`, `/fm charts toptenalbums` | Your ten most played tracks or albums by an artist. |
+| `/fm charts count`, `/fm charts streak` | Total scrobbles, today's plays or consecutive listening days. |
+| `/fm charts recentfor`, `/fm charts favorites` | Recent plays for an artist or your loved tracks. |
+| `/fm charts taste` | How much listening history you share with another member. |
+| `/fm charts milestone number:1000` | Your thousandth scrobble. |
+| `/fm charts overview`, `/fm charts collage` | A library summary or a grid of album covers. |
+
+## Your Last.fm account
+
+Use `/fm whois` to open your linked profile or `/fm logout` to disconnect it.
+
+### Looking things up
+
+Use `/fm artist`, `/fm album`, `/fm track` or `/fm cover` to look up an artist, album, track or cover. Leave the search field blank to use the current track.
+
+### Love a track or save a play
+
+`/fm love` adds a song to your loved tracks. `/fm unlove` removes it. To record a play, use `/fm scrobble`. Leave `track` blank for the current song.
+
+## Custom commands and reactions
+
+Run `/fm customcommand set trigger:playing` to save a shortcut. Triggers start private. Use `/fm customcommand public` to share one. A member's own trigger takes priority over a shared one.
+
+- `/fm customcommand list` shows saved triggers. `/fm customcommand reset` clears yours.
+- `/fm customcommand remove` removes one member's trigger. `/fm customcommand cleanup` clears triggers left by former members.
+- `/fm customcommand blacklist` controls who can use public triggers.
+
+Use `/fm settings customreactions upvote:🔥 downvote:👎` for your own reactions. With **Manage Server**, `/fm settings react` sets the server pair. Leave both emojis blank to check the current pair.
+
+### Hide a member from rankings
+
+With **Manage Server**, run `/fm server hide` to open the member picker. Use `/fm hide add member:@vanity` to hide vanity from artist rankings or `/fm hide remove member:@vanity` to show them again.

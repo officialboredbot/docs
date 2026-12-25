@@ -17,7 +17,7 @@ Staff members need `Manage Channels` to manage giveaways. Awarding winner roles 
   <Tab>
 
 ```text
-/giveaway start duration:<string> winners:<integer> prize:<string> [channel:<channel>] [description:<string>] [hosts:<string>] [requiredroles:<string>] [roles:<string>] [voice:<string>] [minlevel:<integer>] [maxlevel:<integer>] [invites:<integer>] [messages:<integer>] [voicelevel:<integer>] [age:<integer>] [stay:<integer>] [color:<string>] [thumbnail:<string>] [image:<string>] [bonus_target:<mentionable>] [bonus_entries:<integer>]
+/giveaway start duration:<string> winners:<integer> prize:<string> [channel:<channel>] [hosts:<string>] [requiredroles:<string>] [roles:<string>] [voice:<string>] [minlevel:<integer>] [maxlevel:<integer>] [invites:<integer>] [messages:<integer>] [voicelevel:<integer>] [age:<integer>] [stay:<integer>] [color:<string>] [thumbnail:<string>] [image:<string>] [bonus_target:<mentionable>] [bonus_entries:<integer>] [bonus_roles:<string>]
 ```
 
   </Tab>
@@ -30,7 +30,7 @@ Staff members need `Manage Channels` to manage giveaways. Awarding winner roles 
   </Tab>
 </Tabs>
 
-If you omit `channel`, bored uses the configured default giveaway channel. If no default is configured, it sends to the channel where the command was invoked.
+When you start or edit a giveaway, write the description in the form. Submit it blank to use the default or keep the existing description. If you omit `channel`, bored uses the default giveaway channel or the channel you're in.
 
 ## Giveaway parameters
 
@@ -64,11 +64,16 @@ roles:<@roles>
 ```
   </Accordion>
   <Accordion title="Bonus entries">
-    Grants a specific role or member extra entries (up to 100 bonus entries).
+    Give each role or member up to 100 extra entries. Use `bonus_roles` for a comma-separated list of role names, mentions or IDs. Set an amount beside each role or use `bonus_entries` for a shared amount.
 
 ```text
-bonus_target:<@role|@member> bonus_entries:<count>
+bonus_roles:@Booster 2, @VIP 3
+bonus_roles:@Booster, @VIP bonus_entries:2
+bonus_target:<@role|@vanity> bonus_entries:<count>
 ```
+
+    Bonuses stack. In the first example, a member with both roles gets six entries including their base entry. Each role counts once, and the last amount you enter for it wins.
+
   </Accordion>
   <Accordion title="Voice requirement">
     Requires entrants to be actively connected to a voice channel.
@@ -169,7 +174,7 @@ Modify properties of an active giveaway message without restarting it.
   <Tab>
 
 ```text
-/giveaway edit message_id:<id> [prize:<string>] [duration:<string>] [winners:<integer>] [description:<string>] [hosts:<string>] [requiredroles:<string>] [roles:<string>] [voice:<string>] [minlevel:<integer>] [maxlevel:<integer>] [invites:<integer>] [messages:<integer>] [bonus_target:<mentionable>] [bonus_entries:<integer>]
+/giveaway edit message_id:<id> [prize:<string>] [duration:<string>] [winners:<integer>] [hosts:<string>] [requiredroles:<string>] [roles:<string>] [voice:<string>] [minlevel:<integer>] [maxlevel:<integer>] [invites:<integer>] [messages:<integer>] [bonus_target:<mentionable>] [bonus_entries:<integer>] [bonus_roles:<string>]
 ```
 
   </Tab>
@@ -181,6 +186,12 @@ Modify properties of an active giveaway message without restarting it.
 
   </Tab>
 </Tabs>
+
+Set a bonus to `0` to remove it. This removes the Booster bonus, changes VIP to four extra entries and leaves all other bonuses alone.
+
+```text
+/giveaway edit message_id:123456789012345678 bonus_roles:@Booster 0, @VIP 4
+```
 
 ## Blacklists
 

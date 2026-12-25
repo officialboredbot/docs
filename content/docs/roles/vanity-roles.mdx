@@ -1,135 +1,56 @@
 ---
 title: Vanity Roles
-description: Award roles when a member's custom status matches your server vanity substring.
+description: Give members a role when they include your server invite in their Discord status.
 section: Server Configuration
 icon: identification
 ---
 
-import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+If your invite is `discord.gg/boredbot`, you can give members a role for putting `/boredbot` in their custom status. The companion bot **bored vanity** checks the status and manages the role.
 
-Vanity Roles are managed by the dedicated companion [**bored vanity**](https://discord.com/oauth2/authorize?client_id=1459869503289561293) bot. It automatically awards roles when a member includes your server's custom vanity invite code in their Discord Custom Status.
+## Add bored vanity
 
-<Callout type="warning" title="Server requirement">
-Your server must have a custom **vanity URL** (Discord Level 3 Server Boost).
-</Callout>
+Your server needs a custom invite, Level 3 and at least 14 boosts. [Add bored to your server](https://bored.rest/invite?to=server) first, then [invite bored vanity](https://discord.com/oauth2/authorize?client_id=1459869503289561293). AntiNuke allows bored vanity by default.
 
-<Callout type="warning" title="Companion bot architecture">
-**bored vanity** joins servers that already have the main **bored** bot. The bot is permanently whitelisted from AntiNuke.
-</Callout>
+Give bored vanity **Manage Roles** and move its highest role above the reward role. In Discord's command picker, choose **bored vanity** for the commands below.
 
 ## Set vanity string
 
-Configure the custom status substring bored-vanity searches for:
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+With **Manage Server**, set the part of your invite that members should put in their status.
 
 ```text
-/vanity string action:set text:<vanity substring>
+/vanity set substring:/boredbot
 ```
 
-  </Tab>
-  <Tab>
-
-```text
-/vanity string action:set text:.gg/boredbot
-```
-
-  </Tab>
-</Tabs>
+By default, both `/boredbot` and `join discord.gg/boredbot` match. Use `/vanity strict setting:yes` to require the entire status to match your text. Capitalization doesn't matter in either mode.
 
 ## Manage reward roles
 
-<Tabs items={["Add role", "Remove role", "List roles"]}>
-  <Tab>
+With **Manage Roles**, add a reward role. Run the first command again for each additional role.
 
 ```text
-/vanity role action:add role:@Vanity
+/vanity role add role:@Vanity
+/vanity role list
 ```
 
-  </Tab>
-  <Tab>
-
-```text
-/vanity role action:remove role:@Vanity
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/vanity role action:list
-```
-
-  </Tab>
-</Tabs>
+To stop awarding a role, run `/vanity role remove role:@Vanity`. Removing it from the list doesn't delete the role.
 
 ## Offline member status handling
 
-Control whether members retain their vanity role when offline or invisible:
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/vanity offline setting:<yes or no>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/vanity offline setting:no
-```
-
-  </Tab>
-</Tabs>
-
-`/vanity offline setting:no` is the recommended default. It preserves roles during client disconnects and network reconnects, preventing role flapping and duplicate award DMs.
+Use `/vanity offline setting:no` to let members keep their role when they go offline or invisible. Choose `yes` to remove the role while they're offline.
 
 ## Award notifications & channel
 
-<Tabs items={["Set channel", "Set message", "Sync members"]}>
-  <Tab>
+Choose a text channel, then write the message members will see when they earn the role. Give bored vanity **View Channel** and **Send Messages** there.
 
 ```text
-/vanity channel channel:#vanity-rewards
+/vanity award channel channel:#vanity-rewards
+/vanity message message:Thanks for sharing our invite, {user.mention}!
 ```
 
-  </Tab>
-  <Tab>
-
-```text
-/vanity message action:set text:Thanks for repping our vanity, {user.mention}!
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/vanity sync
-```
-
-Backfills and syncs vanity roles across all online members.
-
-  </Tab>
-</Tabs>
+Preview the message with `/vanity view message`. To stop notifications, run `/vanity message clear:True`.
 
 ## View settings & disable
 
-<Tabs items={["View config", "Disable"]}>
-  <Tab>
+Run `/vanity view substring` to check the invite text, strict matching and offline setting. Use `/vanity award channel` with no options to check the notification channel.
 
-```text
-/vanity config
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/vanity disable
-```
-
-  </Tab>
-</Tabs>
+To stop all new awards, run `/vanity role list` and remove each role with `/vanity role remove`.

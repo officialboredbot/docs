@@ -4,8 +4,11 @@ import { source } from "../../lib/source.js";
 
 export default function Layout({ children }) {
   return (
-    <DocsLayout tree={source.getPageTree()} {...baseOptions()}>
-      {children}
-    </DocsLayout>
+    <>
+      <a href="#nd-page" className="skip-guide">Skip to guide</a>
+      <DocsLayout tree={source.getPageTree()} {...baseOptions()}>
+        {children}
+      </DocsLayout>
+    </>
   );
 }

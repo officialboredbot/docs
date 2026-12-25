@@ -5,8 +5,12 @@ const withMDX = createMDX({
 });
 
 export default withMDX({
+  expireTime: 120,
   turbopack: {
     root: new URL(".", import.meta.url).pathname
+  },
+  async redirects() {
+    return [{ source: "/index", destination: "/", permanent: true }];
   },
   async rewrites() {
     return [

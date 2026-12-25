@@ -1,0 +1,168 @@
+---
+title: Command Access
+description: Choose who can use each command and where.
+section: Server Security
+icon: lock-closed
+---
+
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+
+Choose who can run a command and where they can use it. Most rules cover both the prefix and slash versions.
+
+<Callout title="Owners and admins are exempt">
+The server owner and members with **Administrator** skip this server’s command restrictions. Personal booster perks still require an active boost or a grant.
+</Callout>
+
+## Disable a command
+
+Turn a command off for one channel, a whole category, a role, or a single member. Pick exactly one target.
+
+<Tabs items={["Syntax", "Example", "Everywhere"]}>
+  <Tab>
+
+```text
+/disablecommand set command:<command> [channel:<channel>] [category:<category>] [role:<role>] [member:<member>]
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/disablecommand set command:fm channel:#chat
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/disablecommand all command:fm
+```
+
+  </Tab>
+</Tabs>
+
+Turn it back on with the same target:
+
+```text
+/enablecommand set command:fm channel:#chat
+/enablecommand all command:fm
+```
+
+### Make an exception
+
+If you disabled `fm` in #chat, you can let @vanity use it there. Everyone else can still use it in the other channels.
+
+```text
+/enablecommand set command:fm member:@vanity
+```
+
+The exception applies to channels where you disabled `fm`. If you set an allowlist, @vanity still needs a listed role and an allowed channel.
+
+For a member rule, bored needs **Manage Roles**. Keep its highest role above the command role and leave the command role’s permissions and channel overrides empty.
+
+### Review and copy rules
+
+<Tabs items={["List", "Copy"]}>
+  <Tab>
+
+```text
+/disablecommand list
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/disablecommand copy old_target:#chat new_target:#cmd
+```
+
+Copy the list of disabled commands from one channel or category to another.
+
+  </Tab>
+</Tabs>
+
+## Restrict a command
+
+A restriction is an allowlist. Once a command has one, only the roles and channels you add can use it.
+
+<Tabs items={["Role", "Channel", "Remove", "List"]}>
+  <Tab>
+
+```text
+/settings restrictcommand add command:ban role:@Moderators
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/settings restrictcommand add command:fm channel:#music
+```
+
+Pick a category to add every channel in it.
+
+  </Tab>
+  <Tab>
+
+```text
+/settings restrictcommand remove command:ban role:@Moderators
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/settings restrictcommand list [command:ban]
+```
+
+  </Tab>
+</Tabs>
+
+A listed role can use the command in a disabled channel as long as the channel is on any channel allowlist you set. A member-specific block still applies.
+
+Use `/settings restrictcommand list` to see which rules are exceptions. `/settings restrictcommand reset` clears the server’s command restrictions.
+
+## Ignore members
+
+Make bored stop replying to someone in this server:
+
+<Tabs items={["Ignore", "Unignore", "List"]}>
+  <Tab>
+
+```text
+/ignore add member:@vanity
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/ignore remove member:@vanity
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/ignore list
+```
+
+  </Tab>
+</Tabs>
+
+## Permissions
+
+| Commands | Who can use them |
+| --- | --- |
+| `/disablecommand`, `/enablecommand` | Manage Channels |
+| `/settings restrictcommand`, `/ignore` | Manage Server |
+
+To let staff manage bored without giving them the real Discord permission, see [Fake Permissions](/fake-permissions).
+
+## Ignore a channel or category
+
+Use `/ignore channel channel:#chat state:on` to stop commands in that channel. `/ignore channel channel:#chat state:off` accepts commands again and keeps any rules for individual commands. When you select a category, bored applies the change to its current channels.
+
+## Clear completed commands
+
+Administrators can run `/autodelete commands duration:3s channel:#chat` to remove a prefix command and its replies three seconds after it finishes. Use `/autodelete commands duration:off channel:#chat` to stop. Other channels keep their own settings. Pinned messages and active controls stay in place.

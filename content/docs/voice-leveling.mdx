@@ -1,35 +1,29 @@
 ---
 title: Voice Leveling
-description: Track voice activity, award XP and roles, run a crownboard, and log stream or camera time.
+description: Give members XP and roles for spending time in voice.
 section: Server Configuration
 icon: microphone
 ---
 
-import { Steps, Step } from "fumadocs-ui/components/steps";
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Voice leveling tracks time members spend connected to voice channels, awarding voice XP, milestone reward roles, and updating live crownboard displays.
+## Check your time in voice
 
-Members earn **10 XP per minute** while connected to non-ignored voice channels.
-
-## Quickstart
-
-<Steps>
-  <Step title="Enable voice leveling">
-    Voice leveling is disabled by default. Enable it with:
+Run `/voicelevel stats` to check your rank, time in voice and XP. The voice leaderboard ranks members by time in voice. The stream leaderboard adds camera and screen sharing time and shows both amounts.
 
 ```text
-/voicelevel enable
+/voicelevel stats member:@vanity
+/voicelevel leaderboard
+/voicelevel stream leaderboard
 ```
-  </Step>
-  <Step title="Check your voice stats">
-    View your total voice hours, rank, and XP progress:
 
-```text
-/voicelevel stats
-```
-  </Step>
-</Steps>
+![zorex checks vanity’s time in voice, sessions, XP and rank.](/discord-voicerank.png)
+
+For a daily graph, try [`/stats chart voice days:7`](/activity-stats#check-one-metric).
+
+## Enable voice leveling
+
+With **Manage Server**, run `/voicelevel enable`. Members earn **10 XP per minute** in voice channels that count toward leveling.
 
 ## Reward roles
 
@@ -98,7 +92,7 @@ Backfills voice roles for all active members.
 
 ## Channel notifications
 
-Configure where voice level-up notifications are dispatched:
+You need **Manage Server** to set or clear the channel for voice level-up messages.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -142,42 +136,25 @@ Prevent XP gain in AFK or muted voice channels:
 
 ## Leaderboards & Crownboards
 
-### Live crownboard
-
-Post an automatically updating voice leaderboard embed:
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+With **Manage Channels**, choose a channel where bored can send messages. The crownboard shows the ten members with the most voice time and refreshes every **10 minutes**.
 
 ```text
-/voicelevel crownboard channel:<channel>
+/voicelevel crownboard channel:#levels
 ```
 
-  </Tab>
-  <Tab>
-
-```text
-/voicelevel crownboard channel:#general
-```
-
-  </Tab>
-</Tabs>
-
-Refreshes every **10 minutes**.
-
-### Server leaderboard
-
-```text
-/voicelevel leaderboard
-```
+Use `/voicelevel leaderboard` to see more than ten members or check the latest standings between refreshes.
 
 ## Settings & Reset
 
-View configuration:
+With **Manage Messages**, you can check the XP rate, ignored channels and rewards. You also need **Manage Server** to make changes here.
 
 ```text
 /voicelevel config
 ```
+
+Choose **Edit** beside **Level-up messages** to set the channel. Select the current **On** or **Off** button to change **Voice XP** or **Stack reward roles**.
+
+![Voice leveling gives 10 XP per full minute. The AFK channel is excluded and the Voice Legend role unlocks at level 5.](/discord-voicelevel-config.png)
 
 Reset a single member or wipe all voice level data:
 
@@ -185,7 +162,7 @@ Reset a single member or wipe all voice level data:
   <Tab>
 
 ```text
-/voicelevel reset user:@member
+/voicelevel reset user:@vanity
 ```
 
   </Tab>
@@ -200,7 +177,7 @@ Reset a single member or wipe all voice level data:
 
 ## Screen share & camera tracking
 
-Track when members stream games or turn on video in voice rooms.
+Track when members stream games or turn on video in voice channels.
 
 <Tabs items={["Enable", "Disable", "Stats", "Leaderboard"]}>
   <Tab>

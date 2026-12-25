@@ -1,39 +1,41 @@
 ---
 title: Fake Permissions
-description: Let staff use bored's moderation commands without giving them the matching native Discord permissions.
+description: Give a role access to bored commands without changing its Discord permissions.
 section: Server Security
 icon: key
 ---
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Fake Permissions let staff run bored's commands without holding native Discord administrative permissions. This prevents rogue moderators from abusing native Discord audit menus or bypassing the bot.
+Fake permissions only affect the checks bored runs when someone uses a command.
 
 ## How Fake Permissions work
 
-When a role is granted a fake permission (such as `ban_members`), members holding that role pass bored's command checks for ban commands. However, they do not gain native Discord ban permissions in server settings, so they cannot ban members natively or through other bots.
+For example, give `@Moderator` the fake permission `ban_members` to let moderators use bored's ban commands. This leaves the role's **Ban Members** permission in Discord unchanged.
 
-<Callout type="warning" title="Server owner only">
-Only the **server owner** can manage fake permissions.
+<Callout type="warning" title="Who can manage fake permissions?">
+Only the **server owner** or an [AntiNuke admin](/antinuke#add-or-remove-an-admin) with **Manage Server** can make changes. Granting `administrator` lets a role pass almost every permission check in bored. You'll need to confirm it first.
 </Callout>
 
 ## Allowed fake permissions
 
-These are the permission identifiers recognized by bored:
+Use these names in the `permissions` field. Separate multiple names with commas or spaces.
 
-- `administrator` — full command execution access.
-- `ban_members` — ban and unban commands.
-- `kick_members` — kick commands.
-- `manage_messages` — purge, clean, and message commands.
-- `moderate_members` — timeout, mute, and jail commands.
-- `manage_guild` — server configuration commands.
-- `manage_channels` — channel creation, deletion, and slowmode.
-- `manage_roles` — role award and modification commands.
-- `manage_nicknames` — nickname moderation.
-- `manage_webhooks` — webhook management.
-- `manage_expressions` — custom emoji and sticker management.
-- `mention_everyone` — commands with mention permissions.
-- `view_audit_log` — audit log viewer commands.
+| Permission | Commands it covers |
+| --- | --- |
+| `administrator` | Almost all permission checks |
+| `ban_members` | Bans and unbans |
+| `kick_members` | Kicks |
+| `manage_messages` | Purges, cleanup and message management |
+| `moderate_members` | Timeouts, mutes and jail |
+| `manage_guild` | Server settings |
+| `manage_channels` | Channel creation, deletion and slowmode |
+| `manage_roles` | Assigning and editing roles |
+| `manage_nicknames` | Changing nicknames |
+| `manage_webhooks` | Managing webhooks |
+| `manage_expressions` | Managing custom emojis and stickers |
+| `mention_everyone` | Commands that require permission to mention everyone |
+| `view_audit_log` | Reading the audit log |
 
 ## Add fake permissions
 
@@ -92,11 +94,11 @@ These are the permission identifiers recognized by bored:
   </Tab>
 </Tabs>
 
-If you omit the role option, bored lists all active fake permission bindings across the entire server.
+Leave `role` blank to see every role with fake permissions.
 
 ## Reset all fake permissions
 
-Clear every fake permission configured in the server:
+This removes fake permissions from every role in the server.
 
 ```text
 /settings fakepermissions reset

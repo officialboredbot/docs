@@ -1,0 +1,721 @@
+---
+title: Changelog
+description: New features, command changes and fixes in bored.
+section: Overview
+icon: megaphone
+---
+
+<nav className="release-months" aria-label="2026 changelog by month">
+  <strong>2026</strong>
+  <a href="#december-25-2026---christmas-update" aria-label="December 2026">Dec</a>
+  <a href="#november-2026" aria-label="November 2026">Nov</a>
+  <a href="#october-2026" aria-label="October 2026">Oct</a>
+  <a href="#september-2026" aria-label="September 2026">Sep</a>
+  <a href="#august-2026" aria-label="August 2026">Aug</a>
+  <a href="#july-2026" aria-label="July 2026">Jul</a>
+  <a href="#june-2026" aria-label="June 2026">Jun</a>
+  <a href="#may-2026" aria-label="May 2026">May</a>
+  <a href="#april-2026" aria-label="April 2026">Apr</a>
+  <a href="#march-2026" aria-label="March 2026">Mar</a>
+</nav>
+
+## December 25, 2026 - Christmas Update
+
+🎄 Merry Christmas! If your server hasn't had a trial yet, [add bored](https://bored.rest/invite?to=server) between December 25 and 31 (UTC) for [**30 days free**](/purchase#free-server-trial) instead of 3.
+
+We've added over 100 Discord examples to the [docs](/). Here's what's changed since November 7.
+
+### New Features
+
+- [**`/reactpunish`**](/reaction-triggers#blocked-reactions) removes reactions you block. By default, bored warns the member. You can choose a timeout or jail instead.
+- [**Activity stats**](/activity-stats) show who sends the most messages and spends the most time in voice. Use `/stats server` to see your busiest channels, check streaks and track member retention.
+- [**Social feeds**](/social-feeds) support YouTube, TikTok, X, Instagram, Reddit, Bluesky, SoundCloud, Twitch, Kick and Pinterest. Add feeds with `/feeds manage` and preview posts privately with `/feeds test`.
+- [**Tickets**](/ticketing/setup) can open in private threads. Staff can save replies, leave notes and claim tickets automatically on their first reply. You can also set support hours, send reminders and collect ratings. See the queue with `/ticket board` and response times with `/ticket stats`.
+- [**User Apps**](/user-app) are free. Try `/repost` in DMs or open **Apps** on a message to transcribe audio, convert a video to a GIF or set a reminder.
+- Play [**tic-tac-toe**](/games#example-tictactoe) or [**rock paper scissors**](/games#example-rps) in DMs with `/tictactoe` and `/rps`.
+
+#### Reactions and suggestions
+
+- [Starboard](/starboard#choose-a-channel-for-each-emoji) can send each emoji to a different channel. Send ⭐ to `#highlights` and 😂 to `#funny`.
+- Add up to three [auto-reactions per member](/reaction-triggers#member-auto-reactions). [Forum rules](/reaction-triggers#react-to-new-forum-posts) react to new posts and skip replies.
+- Turn off voting with [`/suggest votes enabled:Off`](/suggestions#voting-emojis-and-threads). Staff can still approve or deny suggestions. [`/suggest reply`](/suggestions#reply-as-staff) leaves the status unchanged.
+
+#### Moderation and server setup
+
+- Choose a private forum in [`/logs add`](/logging#choose-a-destination). **All** creates one thread per event. Use `post_id` to pick an existing thread.
+- [Reaction logs](/logging#reaction-logs) show added, removed and cleared reactions and link to the message.
+- [`/setup`](/#choose-a-system) lets you pick a system. It defaults to jail and moderation logs.
+- [`/antiraid setup`](/antiraid) alerts staff and pauses greetings after five joins in ten seconds. Kicks and locks are optional.
+- [`/antinuke setup`](/antinuke) fills in missing rules without changing yours. Set [limits per permission](/antinuke#dangerous-permission-grants) with `/antinuke permissions add`.
+- Set [automatic actions](/moderation#automatic-actions) for warnings, [block a specific GIF](/filter#block-one-gif) or [restrict commands](/command-access) by channel or role.
+- [`/autodelete commands`](/command-access#clear-completed-commands) clears prefix commands and replies on a timer per channel.
+- [`/counter role`](/counter-channels#count-members-with-a-role) shows a role’s member count in the channel name.
+
+#### Tools and lookups
+
+- [`/lookup watch`](/lookups#username-alerts) sends you a DM when a username becomes available.
+- Choose a reminder channel per server with [`/remind default`](/lookups#reminders). **Remind Me** stays in DMs.
+- [`/reverseimage`](/media#reverse-image-search) accepts uploads. [`/emoji combine`](/media#combine-emojis) mixes two emojis.
+- [`/roblox groups`](/lookups#social-profiles) lists a player’s groups and their role in each.
+
+### Changed Behavior
+
+- Most commands now use **Discord Components V2**. We also cleaned up [case logs](/moderation#case-logs), [ticket logs](/ticketing/logs#read-a-close-log) and [server logs](/logging).
+- [Ticket answers](/ticketing/customization#forms) now appear in their own section under the ticket welcome message.
+
+#### Commands
+
+- [`/confess`](/confessions#post-a-confession) replaces `/confessions confess` and opens the anonymous form directly. Staff can edit the channels and vote buttons in [`/confessions config`](/confessions#check-your-settings).
+- [`/misc choose`](/user-app#pick-an-option) replies with just the chosen option. Formatting and spoilers stay intact. Nobody gets pinged.
+- [Aliases](/command-aliases#dynamic-argument-placeholders) accept full sentences. `{0+}` takes everything after the shortcut. `{1+}` skips the first argument. Run aliases with `@bored`. Prefix support is limited and will be removed.
+- [`/screenshot`](/media#website-screenshots) now requires **Embed Links** and **Attach Files** for you and bored. It checks redirects and scans the image before sending it.
+
+#### Messages and settings
+
+- Use `silent:On` for [welcomes](/messages/welcome-messages), [goodbyes](/messages/leave-messages) and [boosts](/messages/boost-messages) to skip push and desktop notifications.
+- Preview and edit welcomes privately with `/welcome manage`. Manage [repeating messages](/timers) with `/timer manage`.
+- [`/feeds options`](/social-feeds#feed-options) shows the account, channel and notification settings. [Live alerts](/social-feeds#live-streams) update the original post when a stream ends.
+- Edit channels and roles in `/settings config`. Check rules in `/filter config`, `/antinuke config` or `/antiraid config`.
+
+### Bug Fixes
+
+- Fixed [`/repost`](/reposting#supported-links) rejecting `/share/` links copied from the Instagram app. Automatic reposts now leave messages with multiple links intact.
+- Long scripts no longer break [`/alias list`](/command-aliases#manage-aliases). Use `/alias view` for the full command.
+- Fixed duplicate stories, missed Pinterest pins and old posts showing up again after you moved a feed. YouTube updates no longer hide feed errors.
+- [First message greetings](/greet) work even if the member spoke in another channel first.
+- [AntiNuke alerts](/antinuke#example-antinuke-alert) report the action taken and the limit reached.
+- Fixed `/translate` mistaking short messages like `bonjour` for English.
+- Ticket previews no longer count as staff replies. Private transcripts stay out of public log channels.
+- [VoiceMaster](/voicemaster) locks private voice channels as soon as they’re created. Hiding a channel keeps its lock.
+- Fixed missing `/ocr` replies and music stopping on repeat.
+- Stats from private threads now stay in the original thread.
+
+## December 2026
+
+### December 9 - Update in progress
+
+Updated profile cards for Discord, Instagram, Twitter, Twitch and Roblox started rolling out. The [Christmas update](#december-25-2026---christmas-update) has the full list of changes.
+
+## November 2026
+
+### November 6 - Counting, role transfers and thread support
+
+Changes from October 18 through November 6.
+
+#### New Features
+
+- [Counting](/counting) tracks records, accepts math and lets staff choose reactions and a role for missed counts.
+- [Transfer roles](/moderation#role-transfer) between members, set XP multipliers by role and let selected members keep a booster role after they stop boosting.
+- Limit who can turn pages, set multiple lockdown roles and choose whether partial role names need confirmation.
+- Webhooks can post in threads, forums and media channels. Aliases can delete the message that triggered them. Embed scripts can limit who gets mentioned.
+- New tools clean up emojis and stickers. The avatar card switches between server and global photos. Music requests accept file uploads.
+
+#### Changed Behavior
+
+- More commands appear in Discord's slash menu. Ban and unban options now cover hardbans, mass unbans and cancellation.
+- Giveaway hosts can edit several bonuses at once. AutoPFP sends its first post immediately. Honeypot notices update when the punishment changes.
+- Translation stopped returning the original text as a result. Reposts send sooner and compress large videos.
+
+#### Bug Fixes
+
+- Restoring roles keeps managed and existing roles. AntiRaid app checks work in servers with many roles.
+- Fixed ticket setup timeouts, configuration forms that wouldn't open and buttons that broke when an emoji disappeared.
+- Crownboards recover after Discord rate limits. Long links work in reposts. Starting a giveaway keeps its confirmation, and embed scripts respect @everyone permissions.
+
+## October 2026
+
+### October 17 - Ticket controls, pins and filters
+
+Changes from October 4 through October 17.
+
+#### New Features
+
+- Staff can rename tickets and choose which panel options send close logs by DM. Members can browse pinned messages a page at a time.
+- Discord's command picker gained restrictions and [filter controls](/filter). Reposts now recognize both Threads domains.
+
+#### Changed Behavior
+
+- Ticket panels and welcomes accept plain text. Deleting a ticket channel closes the ticket record.
+- Paginated messages support Components V2. Roblox lookups accept IDs. Support server boosters get premium commands automatically.
+- Filter exclusions for channels and categories apply across rules.
+
+#### Bug Fixes
+
+- Fixed member and role exceptions for disabled commands. Jail and mute permissions now wait for setup.
+- Audit history handles former members, and level resets work after confirmation.
+
+### October 4 - Ticket attachments and AntiNuke rules
+
+Changes from September 18 through October 4.
+
+#### New Features
+
+- [Ticket transcripts](/ticketing/commands) keep images and videos up to 50 MB after the channel is deleted.
+- Staff can manage replies from the slash menu, watch individual [dangerous permissions](/antinuke#dangerous-permission-grants) and tell sticky messages to ignore bots. Pinned messages got a list view.
+
+#### Changed Behavior
+
+- Editing a case reason updates the original moderation log. A custom giveaway host list no longer includes the person who ran the command by default.
+- Removed the recent-ban shortcut.
+
+#### Bug Fixes
+
+- Fixed removing AntiNuke rules, selecting multiple giveaway hosts or roles and handling long role names.
+- Fixed AFK nickname restoration, duplicate boost messages and counter updates hitting Discord's edit limit.
+- Global avatars no longer show the server photo. TikTok lookups handle more profile responses.
+
+## September 2026
+
+### September 17 - Separate messages and booster roles
+
+#### New Features
+
+- Messages and embeds can be sent separately with `/say` and the embed creator.
+
+#### Changed Behavior
+
+- The embed creator moved out of the miscellaneous group. Today, use `/customize createembed`. Booster roles are removed when a member stops boosting.
+
+#### Bug Fixes
+
+- Fixed missed repeat boosts, stale booster roles, missing mentions in level alerts and failed answers from `/ai ask`.
+
+### September 12 - First-message greetings
+
+#### New Features
+
+- [Greet](/greet) replies to a member's first message. Staff can customize the honeypot notice and skip punishment DMs on any moderation action.
+
+#### Changed Behavior
+
+- Scheduled channel resets ask whether to keep settings such as welcome messages.
+
+#### Bug Fixes
+
+- Website screenshots recognize routes after a URL's `#`. Bot information loads more reliably.
+
+### September 11 - Ticket forms and voice controls
+
+#### New Features
+
+- [Ticket forms](/ticketing/panels-and-options) support dropdown questions and optional answers. Sticky messages can notify members and roles.
+
+#### Changed Behavior
+
+- Lock and unlock accept a role. Level resets ask about removing reward roles and preserve role positions.
+
+#### Bug Fixes
+
+- Fixed missing VoiceMaster categories and member mentions in mute, invite and ticket commands.
+- Fixed empty embed errors after component edits, oversized giveaway winner counts, large role icons and role creation at Discord's role limit.
+- Fixed Last.fm loves and scrobbles, text-to-speech playback, music queues and some video reposts.
+- Fixed stalled translations, image requests and screenshots. User information, avatars and banners can find people by ID without a shared server.
+
+## August 2026
+
+### August 28 - Triggers, reactions and utilities
+
+#### New Features
+
+- Autoresponders can target whole categories. Swear alerts can disappear after a delay, sticky messages can ping and mock messages can include reactions.
+- Added password generation, a checksum utility, a channel talking toggle and Snake.
+
+#### Changed Behavior
+
+- Booster role commands gained a shorter alias. The Magic 8 Ball reply changed.
+
+#### Bug Fixes
+
+- Fixed Components V2 in Last.fm cards, removing all aliases from the slash menu and deleting reminders with oversized IDs.
+- Long role names return a warning. Dictionary lookups recover from an unavailable provider.
+
+### August 16 - Nickname lists and moderation alerts
+
+#### New Features
+
+- Added a calculator and editable word lists for random nicknames. Moderators can rename members below them.
+- Jail notices, replies and level alerts can expire. Custom channel replies can also reply directly or delete the triggering message.
+
+#### Changed Behavior
+
+- AntiNuke alerts reach configured admins as well as the owner. Case history shows three cases per page. Quotes made from the context menu stay in the current channel.
+- Bot information includes user installs. The honeypot notice changed.
+
+#### Bug Fixes
+
+- Channel locks leave reaction permissions alone. Purge works in voice chat. AntiNuke no longer reports a punishment it couldn't apply because of role order.
+
+### August 5 - Random nicknames and Medal clips
+
+#### New Features
+
+- Added random nicknames, Medal.tv clip reposts and solo rounds for flag and logo games.
+
+#### Changed Behavior
+
+- AntiNuke checks role order before one admin removes another. The command cooldown allows more requests before a spam warning.
+- Updated profile and GitHub cards. Text options also recognize long dashes.
+
+#### Bug Fixes
+
+- Fixed sticker uploads and GitHub repository lookups from full URLs.
+
+### August 1 - Private jail threads
+
+#### New Features
+
+- Added [private jail threads](/moderation#private-jail-threads), customizable reminder replies, audio attachments for playback and a screenshot delay of up to 15 seconds.
+- Added quote and settings options for mock messages. Mock posts now share one slash command group.
+
+#### Changed Behavior
+
+- Large animated stickers are compressed before upload. Word tracking accepts multiple words. The global swear counter lost its reset option.
+
+#### Bug Fixes
+
+- Fixed large case IDs and XP multipliers, already-deleted emojis, transparent backgrounds and some Last.fm album and artist searches.
+
+## July 2026
+
+### July 29 - Media effects and appeal links
+
+#### New Features
+
+- Added image effects, [appeal server links](/moderation#appeal-server) in punishment DMs and variables for a member's join position.
+- The embed builder accepts `\n` and `{NEWLINE}` for line breaks. Two user badge variables were retired.
+
+#### Changed Behavior
+
+- Quotes link back to the original message. Shorts repost sooner. Bot details and lyrics got updated cards.
+- AntiNuke admins gained access to delegated permissions.
+
+#### Bug Fixes
+
+- Fixed empty character searches and clearing the swear alert channel.
+
+### July 28 - Reaction leaderboards
+
+#### New Features
+
+- [Reaction tracking](/reaction-stats) counts selected emojis and ranks members by reactions received.
+
+#### Changed Behavior
+
+- Swear counts became global while each server kept its own opt-in. VoiceMaster posts controls in each new voice channel's chat.
+
+#### Bug Fixes
+
+- Fixed webhook sends, autoresponder replies and YouTube Shorts reposts.
+
+### July 25 - Swear counts and voice level alerts
+
+#### New Features
+
+- Added swear counts, leaderboards and custom voice level alerts. Media commands and quotes gained GIF output.
+
+#### Changed Behavior
+
+- AntiNuke combined emoji and sticker protection under expressions. The old muted-role setting was removed.
+
+#### Bug Fixes
+
+- Fixed GIF processing on replies, the quote action in DMs and changing bored's server avatar.
+
+### July 20 - AFK names and private stars
+
+#### New Features
+
+- AFK can mark your server nickname and restore it when you return. Staff can pick an option when opening a ticket for someone and set an overflow category.
+- [Starboard](/starboard) can exclude messages from private channels.
+
+#### Bug Fixes
+
+- Fixed duplicate starboard posts.
+
+### July 18 - Components V2, suggestions and streaks
+
+#### New Features
+
+- [Components V2](/scripting/components) landed in scripts and the [embed builder](https://bored.rest/embeds). Media tools gained captions, GIF editing, effects and file details.
+- Added [streaks](/streaks), role menus, custom page controls and [suggestions](/suggestions) with staff review, threads and voting.
+- Staff can test or reset custom replies, clear logging settings, unpin messages and deafen or undeafen members.
+- Added a dictionary, playback history, a previous-track control and duplicate removal in the queue.
+
+#### Changed Behavior
+
+- Updated ticket close logs, DMs, footers and booster role examples.
+
+#### Bug Fixes
+
+
+### July 12 - Personal aliases and ticket claims
+
+#### New Features
+
+- Added [personal aliases](/command-aliases), [automatic snipe logs](/autosnipe) and a [message leaderboard](/message-tracking#leaderboard).
+- VoiceMaster gained a rename button. Members can limit AFK to one server. Ticket claims can lock the conversation to the assigned staff member.
+
+#### Changed Behavior
+
+- Updated Last.fm's now-playing card.
+
+#### Bug Fixes
+
+- Ticket welcome messages fill in variables correctly.
+
+### July 5 - Honeypot and giveaway bonuses
+
+#### New Features
+
+- [Honeypot](/honeypot) can catch accounts that post in a decoy channel. Staff gained silent moderation, moderation logs and bonus entries for giveaway participants.
+- Added page controls, embed accents, a reminder destination, a join ping timer and a way to clear all text locks.
+
+#### Changed Behavior
+
+- Removed the typing race. Updated emoji uploads, text recognition, lookup results, mock messages and repost details.
+
+#### Bug Fixes
+
+- Fixed ticket button emojis, VoiceMaster setup permissions, nickname checks and Roblox avatars.
+
+### July 2 - Mock messages
+
+#### New Features
+
+- Added mock messages.
+
+#### Changed Behavior
+
+- Updated quote and compatibility cards and improved TikTok and Instagram reposts.
+
+#### Bug Fixes
+
+- Fixed missing timezone commands, stalled Instagram lookups for invalid accounts and intermittent disconnect errors.
+
+## June 2026
+
+### June 28 - Automatic profile pictures
+
+#### New Features
+
+- [AutoPFP](/autopfp) posts profile pictures to a channel. New searches find avatars, GIFs and banners. Timezone and Last.fm refresh commands became available globally.
+
+#### Changed Behavior
+
+- AntiNuke admins can customize bored. Badge announcements gained a cooldown. Invite tracker setup changed and the global uptime command was removed.
+
+#### Bug Fixes
+
+- Fixed Pinterest search and intermittent Last.fm refresh failures.
+
+### June 20 - Saved embeds and filter setup
+
+#### New Features
+
+- Added saved embed sending and [filter setup](/filter) with a configuration view.
+
+#### Changed Behavior
+
+- Creating an embed without arguments now opens a form. Updated the saved embed list and removed the separate boost variables command.
+
+#### Bug Fixes
+
+- Fixed custom emojis on buttons and hex color lookups.
+
+### June 7 - Mute permissions and purging
+
+#### Changed Behavior
+
+- Mute setup now handles channel overrides more consistently.
+
+#### Bug Fixes
+
+- Fixed message purging, TikTok slideshow reposts and several fun commands.
+
+### June 6 - Multiple embeds per message
+
+#### New Features
+
+- Messages can contain several embeds. Members can view and clear name history by server.
+- Added repository and email lookups for GitHub. GitHub and Cash App commands became available globally.
+
+#### Bug Fixes
+
+- Fixed compatibility cards and bump thank-you messages with notifications enabled.
+
+### June 4 - Starboard reactions and reposts
+
+#### Changed Behavior
+
+- Updated [starboard settings](/starboard) and command help.
+
+#### Bug Fixes
+
+- Starboard keeps the selected emoji and recognizes custom reactions when adding or removing them.
+- Fixed reposts for Instagram and text-only X posts. Short translation requests that resemble language codes no longer cause errors.
+
+### June 2 - Level crownboards
+
+#### New Features
+
+- Added [level crownboards](/leveling) and staff commands to set voice levels and adjust voice XP.
+
+#### Changed Behavior
+
+- Updated server and member cards, playback and marriage features. Retired the separate autoresponder variables command.
+
+## May 2026
+
+### May 30 - Voice levels and tags
+
+#### New Features
+
+- [Voice leveling](/voice-leveling) introduced XP, role rewards and leaderboards. Servers can also track streaming time.
+- Added tags with search, author lookup and editing.
+
+#### Changed Behavior
+
+- Guild tag rewards moved to [badge commands](/roles/guild-tag-roles) to distinguish them from saved tags.
+
+### May 28 - Join requests and app protection
+
+#### New Features
+
+- [AntiRaid](/antiraid) gained app protection. Staff can list, accept, decline and clear join requests and configure notifications.
+
+### May 23 - Custom bot names
+
+#### New Features
+
+- Added a server-specific name for bored.
+
+#### Changed Behavior
+
+- Jail tracks its role by ID so renaming it keeps the setup intact. Updated the Telegram card and VoiceMaster icons.
+
+### May 20 - Large reposts and ticket colors
+
+#### Changed Behavior
+
+- Large reposts use compression or a download link when the file exceeds Discord's upload limit.
+
+#### Bug Fixes
+
+- Fixed YouTube Shorts reposts, playback interruptions and ticket embeds that put a removed color back.
+
+### May 3 - Global Last.fm commands
+
+#### New Features
+
+- [Last.fm commands](/lastfm) became available globally.
+
+#### Changed Behavior
+
+- Updated now-playing cards, shortened customization cooldowns to six hours and adjusted spam cooldowns. Removed the Last.fm URL shortcut and retired the economy system and its stored data.
+- Timeouts ask for confirmation before renewing indefinitely if the duration is missing or exceeds 28 days.
+
+#### Bug Fixes
+
+- Fixed Last.fm taste comparisons for a selected time period.
+
+### May 2 - Anonymous confessions
+
+#### New Features
+
+- Added [confessions](/confessions) with reports, muting and moderation controls. Members can save word alerts.
+- Staff can select a channel for jail notices and assign multiple roles at once.
+
+#### Changed Behavior
+
+- Kicks and bans during a raid count toward AntiNuke limits.
+
+#### Bug Fixes
+
+- Fixed a broken roleplay command.
+
+### May 1 - Pinning and returning members
+
+#### New Features
+
+- Added quick message pinning by link, ID, reply or the latest message in a channel.
+
+#### Changed Behavior
+
+- Jail reapplies when a member rejoins. Punishment DMs identify the moderator and moderation warnings name the affected member.
+- Updated missing-command help, descriptions and profile cards. Embed code moved under embed tools. The old talk command was removed.
+
+#### Bug Fixes
+
+- Fixed jail notice variables and invite records for members who left.
+
+## April 2026
+
+### April 26 - Join dates and exclusive roles
+
+#### New Features
+
+- Staff can assign roles by join date and restrict reaction or button panels to one choice.
+
+#### Changed Behavior
+
+- Birthday setup accepts more date formats.
+
+#### Bug Fixes
+
+- Fixed the footer icon on Google results.
+
+### April 23 - One-time bump reminders
+
+#### New Features
+
+- [Bump reminders](/bump-reminder) can stop after the first reminder for each bump.
+
+#### Changed Behavior
+
+- Invite tracking separates vanity and unknown invite messages. Role membership lookups accept partial names.
+
+#### Bug Fixes
+
+- Fixed removing hardbans and Valorant lookups.
+
+### April 17 - Multiple roles at once
+
+#### New Features
+
+- Role commands accept several comma-separated roles. Added text locks with protected members and support for delegating **Manage Messages**.
+
+#### Changed Behavior
+
+- Paginated embeds show up to ten items per page.
+
+#### Bug Fixes
+
+- Fixed broken Minecraft avatar and skin buttons.
+
+### April 15 - Public and private voice channels [#april-15---public-and-private-voice-rooms]
+
+#### New Features
+
+- [VoiceMaster](/voicemaster) gained separate public and private voice channels for Join to Create. [AntiNuke](/antinuke) gained protected members.
+- Added command ignores, username and vanity checks, filter editing and message forwarding through bored.
+
+#### Changed Behavior
+
+- The embed builder moved to [bored.rest/embeds](https://bored.rest/embeds).
+
+#### Bug Fixes
+
+- Fixed intermittent failures on Minecraft commands.
+
+### April 14 - Ticket forms and restart recovery
+
+#### New Features
+
+- Added [ticket forms](/ticketing/panels-and-options), ticket reasons, logging setup and length filters for username and vanity searches.
+
+#### Changed Behavior
+
+- Automatic closing and close requests survive restarts. Guessing games wait for two players. The old chat and snipe immunity commands were removed.
+
+#### Bug Fixes
+
+- Fixed AntiNuke blocking approved role changes and booster roles appearing below their base role.
+- Animated stickers retain their size and motion. Server logs recover when a saved webhook disappears.
+
+### April 8 - Ticket panels
+
+#### New Features
+
+- [Tickets](/ticketing) launched with panels, claims, access controls, transcripts, close requests and automatic closing.
+- Giveaways can require participants to stay in voice. Number guessing games gained custom ranges and a choice of channel.
+
+#### Changed Behavior
+
+- Replaced the previous guessing command and improved duplicate emoji handling.
+
+#### Bug Fixes
+
+- Long autoresponder previews arrive as text files. Sticker and emoji extraction respond again.
+
+## March 2026
+
+### March 29 - Game lookups and Pinterest feeds
+
+#### New Features
+
+- Added [Pinterest feeds](/social-feeds#pinterest), Minecraft server searches and Steam profiles and games.
+- Roblox lookups gained groups, friends, name history, avatars, accessories and emotes. Text recognition and text-to-speech became global commands.
+
+#### Changed Behavior
+
+- Game searches expanded beyond Steam. Quotes got an updated layout.
+
+### March 26 - Transcription and jail timers
+
+#### New Features
+
+- Added media transcription, remaining jail time, an IQ command and live playback status in voice channels.
+
+#### Changed Behavior
+
+- Timeouts without a duration now ask before renewing every 28 days. Giveaway cards got a new layout.
+
+#### Bug Fixes
+
+- Matchmaking games recover when Discord is temporarily unavailable.
+
+### March 23 - JSON embeds and VoiceMaster access
+
+#### New Features
+
+- [Embed scripts](/scripting/embeds) accept JSON. Twitter profiles show the gold verification badge.
+
+#### Changed Behavior
+
+- Rejecting someone from a voice channel disconnects them and blocks rejoining. This replaced the separate disconnect action.
+- Restored the previous translation card and removed the Roblox history button.
+
+#### Bug Fixes
+
+- You can lock a voice channel without a private category. The disconnect menu only lists members in that channel.
+
+### March 21 - Profile cards and level rankings
+
+#### Changed Behavior
+
+- Updated [level cards and leaderboards](/leveling), plus Instagram, TikTok, Twitter, Twitch and compatibility cards.
+- Shortened the TikTok feed command and removed the old Roblox templates, Discord account mapping and extra lookup button.
+
+#### Bug Fixes
+
+- Fixed adding button roles, TikTok slideshows and moderation and VoiceMaster actions that could target the person running them.
+
+### March 20 - A single repost command
+
+#### New Features
+
+- Added Twitter and Twitch lookups, a giveaway blocklist and support for up to five starboard emojis.
+
+#### Changed Behavior
+
+- [Reposting](/reposting) now uses one command across platforms. A typing indicator shows work in progress and the card uses the sender's display name and avatar.
+- Simplified reaction and toggle commands. Removed the old YouTube, privacy and clownboard commands. Existing clownboard channels kept their settings.
+
+#### Bug Fixes
+
+- Fixed button role help, thread variables in embeds, the translation icon and links to channels in message logs.
+
+### March 19 - Voice channels and color cards [#march-19---voice-rooms-and-color-cards]
+
+#### New Features
+
+- VoiceMaster owners can disconnect members. Bans gained an option to delete message history.
+
+#### Changed Behavior
+
+- Color cards show a larger preview and more detail. Updated invite, channel and role cards, moderation durations, log messages and voice channel controls.
+- Changed when automatic reposts delete the original message.
+
+#### Bug Fixes
+
+- Fixed timeouts on `/screenshot` and YouTube repost failures.

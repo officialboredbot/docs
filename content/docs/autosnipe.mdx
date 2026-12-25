@@ -1,17 +1,17 @@
 ---
 title: Autosnipe
-description: Automatically repost deleted, edited, and removed-reaction snipes in selected channels.
+description: Log deleted messages, edits and removed reactions in the channels you choose.
 section: Miscellaneous
 icon: archive-box-arrow-down
 ---
 
-Autosnipe streams snipe events automatically to designated channels rather than requiring manual invocations of `/snipe`, `/reaction editsnipe`, or `/reaction reactionsnipe`.
+When someone deletes or edits a message or removes a reaction, bored can post a copy in a log channel. For a one-time lookup, use the [manual commands](#manual-snipe-commands).
 
-Each event type can post to **one channel per server**. Enabling an event type in a new channel replaces the previous destination. Autosnipe respects `/filter snipe` exclusions.
+Choose **one channel per event type** in each server. Picking a new channel replaces the old one. bored skips anything you exclude with [`/filter snipe`](/filter#snipe-safety).
 
 ## Enable an event type
 
-Configure automatic snipe forwarding for specific message lifecycle events.
+For example, `/autosnipe delete channel:#logs setting:on` sends deleted messages to `#logs`.
 
 <Tabs items={["Deleted", "Edited", "Reaction", "Example"]}>
   <Tab>
@@ -46,7 +46,7 @@ Configure automatic snipe forwarding for specific message lifecycle events.
 
 ## Enable all events
 
-Send deleted messages, edited messages, and removed reactions to a unified log channel.
+Send all three kinds of updates to the same channel.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -67,7 +67,7 @@ Send deleted messages, edited messages, and removed reactions to a unified log c
 
 ## View configuration
 
-Inspect currently active autosnipe channels across all event types.
+Check which channel gets each type of update.
 
 <Tabs items={["Config", "List"]}>
   <Tab>
@@ -88,7 +88,7 @@ Inspect currently active autosnipe channels across all event types.
 
 ## Manual snipe commands
 
-For on-demand inspection, use the native slash snipe suite:
+Use `/snipe` for a deleted message, `/reaction editsnipe` for an edit or `/reaction reactionsnipe` for a removed reaction.
 
 <Tabs items={["Deleted", "Edited", "Reactions", "Clear"]}>
   <Tab>
@@ -123,7 +123,7 @@ For on-demand inspection, use the native slash snipe suite:
 
 ## Reset autosnipe
 
-Disable autosnipe for a specific channel or clear server-wide settings.
+Choose a channel to stop logging there, or leave it blank to reset the whole server.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>

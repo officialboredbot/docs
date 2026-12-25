@@ -1,11 +1,11 @@
 ---
 title: Reaction Stats
-description: Track received reaction counts for up to three emojis and inspect member leaderboards.
+description: See who gets the most reactions for up to three emojis.
 section: Miscellaneous
 icon: face-smile
 ---
 
-Reaction Stats counts reactions members receive on their messages once enabled. When another member adds a tracked reaction, the author's tally increments. Self-reactions are ignored, and removing a reaction deducts from the balance. Up to **3** emojis can be tracked simultaneously.
+Choose up to **3 emojis** to track. Each reaction adds one to the message author's count. Removing it takes one away. Reactions to your own messages don't count.
 
 ## Setup and tracked emojis
 
@@ -66,6 +66,32 @@ Reaction Stats counts reactions members receive on their messages once enabled. 
   </Tab>
 </Tabs>
 
+After tracking ⭐ with `/reactstats add emoji:⭐`, run `/reactstats user member:@vanity emoji:⭐` to see how many stars vanity has received.
+
+![vanity has received 47 stars, ranks second out of 38 members and needs four more stars to tie for first.](/discord-reaction-counts.png)
+
+## Customize the member reply
+
+With **Manage Server**, use `/reactstats message` to set plain text, an [embed script](/scripting/embeds) or a [Components V2 script](/scripting/components). Member lookups and custom shortcuts use the same reply. Leaderboards keep their existing layout.
+
+```text
+/reactstats message message:{user.mention} received {count} {emoji} {label}.
+/reactstats message message:{embed}$v{title: {user.name} | {emoji}}$v{description: {count} received}$v{footer: Rank {rank} of {tracked}}
+```
+
+| Variable | Value |
+| --- | --- |
+| `{user.mention}` | Member whose stats you're viewing |
+| `{author.mention}` | Member who ran the command |
+| `{emoji}` | Tracked emoji |
+| `{label}` | Shortcut or emoji name, pluralized for the count |
+| `{count}` | Reactions received |
+| `{rank}` | Server rank for that emoji, or `unranked` at zero |
+| `{tracked}` | Members with at least one of these reactions |
+| `{need}` | Reactions needed to tie the next higher count, or zero if unavailable |
+
+The stats variables also accept a `reactstats.` or `emojistats.` prefix, as in `{reactstats.count}`. The reply sends no mention notifications. Run `/reactstats message message:reset` to restore the default reply without changing counts.
+
 ## Bot filtering and channel rules
 
 <Tabs items={["Bots", "Ignore", "Whitelist"]}>
@@ -92,4 +118,4 @@ Reaction Stats counts reactions members receive on their messages once enabled. 
   </Tab>
 </Tabs>
 
-When bot counting is disabled, reactions from bot accounts and reactions placed on bot messages are discarded.
+Turn off bot counting to skip reactions from bots and reactions on their messages.

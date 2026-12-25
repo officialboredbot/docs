@@ -1,21 +1,28 @@
 ---
 title: Variables
-description: Browse the shared variables bored can fill in dynamically across supported commands.
+description: Put names, dates, channel links and server counts in your messages.
 section: Resources
 icon: variable
 ---
 
-Variables fill themselves in when the command runs. Most message systems share the core guild, user, channel, and date variables below. Context-only variables only appear in systems that actually provide that data.
+Variables let you write one message for everyone. In a welcome message, `{user.mention}` tags the person who joined. In a VoiceMaster announcement, it tags the person who created the voice channel.
 
-If a value does not exist in the current context, bored usually falls back to `n/a`.
+## Show who invited someone
 
-<Callout type="info" title="Aliases">
-`{guild}` resolves to the server name, and `{channel}` resolves to the current channel name.
-</Callout>
+Turn on [invite tracking](/invite-tracking) with `/invites enable`. Run `/welcome add channel:#welcome` and paste both lines into **Message or Script**.
 
-<Callout type="info" title="VoiceMaster announcements">
-In VoiceMaster announcements, `{user.*}` refers to the channel creator, and `{channel.*}` refers to the newly created voice channel.
-</Callout>
+```text
+welcome to **{guild.name}**, {user.mention}
+-# {guild.count_formatted} members and we still let {inviter.mention} send invites
+```
+
+![vanity joins bored through zorex’s invite. The welcome message shows 3,402 members.](/discord-variables.png)
+
+Use `{guild.count_formatted}` for `3,402` or `{guild.count}` for `3402`. If bored can't tell who sent the invite, `{inviter.mention}` shows `n/a`. Leave out the second line if you don't track invites.
+
+## Variable reference
+
+`{guild}` is short for `{guild.name}`. `{channel}` gives the channel name. In a VoiceMaster announcement, that's the new voice channel.
 
 <Tabs items={["Guild", "User", "Channel", "Date & Time", "Invite", "Leveling", "Boost", "Bump Reminder", "Punishments", "Ticketing", "Last.fm", "Honeypot"]}>
   <Tab>
@@ -25,7 +32,8 @@ In VoiceMaster announcements, `{user.*}` refers to the channel creator, and `{ch
 | `{guild}` | Server name shortcut. |
 | `{guild.name}` | Server name. |
 | `{guild.id}` | Server ID. |
-| `{guild.count}` | Server member count. |
+| `{guild.count}` | Member count in plain digits, like `3402`. |
+| `{guild.count_formatted}` | Member count with commas, like `3,402`. |
 | `{membercount}` | Alias for the server member count. |
 | `{member_count}` | Alias for the server member count. |
 | `{guild.region}` | Legacy guild region value when available. |
@@ -86,8 +94,8 @@ In VoiceMaster announcements, `{user.*}` refers to the channel creator, and `{ch
 | `{user.bot}` | `Yes` or `No` depending on whether the target is a bot. |
 | `{user.badges_icons}` | Reserved badge icon output. Currently returns `n/a`. |
 | `{user.badges}` | Reserved badge text output. Currently returns `n/a`. |
-| `{user.join_position}` | Reserved join position output. Currently returns `n/a`. |
-| `{user.join_position_suffix}` | Reserved join position with suffix. Currently returns `n/a`. |
+| `{user.join_position}` | Join order among current members, or `n/a` if the member list is incomplete. |
+| `{user.join_position_suffix}` | Join order with a suffix, like `42nd`. |
 
   </Tab>
   <Tab>
@@ -220,7 +228,7 @@ Punishment variables are only available in invoke and punishment message templat
 | `{ticket.creator.mention}` | Ticket opener mention. |
 | `{ticket.creator.name}` | Ticket opener username. |
 | `{ticket.creator.display_name}` | Ticket opener display name. |
-| `{panel.name}` | Ticket panel name. |
+| `{panel.name}` | Name of the chosen ticket option, or the panel name for older tickets. |
 | `{panel.button_label}` | Public button label for the ticket option the member clicked. |
 
 Ticket welcome messages can also use the shared variables from the `Guild`, `User`, `Channel`, and `Date & Time` tabs above.
@@ -250,6 +258,7 @@ Last.fm variables are only available in Last.fm custom embeds and use Last.fm-sp
 | `{lower(album.name)}` | Current album name in lowercase. |
 | `{album.url}` | Current album URL. |
 | `{album.cover}` | Current album cover image. |
+| `{album.plays}` | The listener's plays of this album. Shows `n/a` if Last.fm omits the count. |
 | `{track.name}` | Current track name. |
 | `{lower(track.name)}` | Current track name in lowercase. |
 | `{track.status}` | Listening state, such as `is listening to` or `last listened to`. |

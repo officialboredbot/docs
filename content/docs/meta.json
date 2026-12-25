@@ -3,6 +3,10 @@
   "pages": [
     "---Overview---",
     "index",
+    "user-app",
+    "booster",
+    "changelog",
+    "purchase",
     "donate",
     "customization",
     "---Server Security---",
@@ -11,6 +15,7 @@
     "antiraid",
     "honeypot",
     "fake-permissions",
+    "command-access",
     "filter",
     "---Server Configuration---",
     "roles",
@@ -21,6 +26,7 @@
     "invite-tracking",
     "confessions",
     "auto-responders",
+    "sticky-messages",
     "voicemaster",
     "reaction-triggers",
     "command-aliases",
@@ -32,6 +38,12 @@
     "starboard",
     "counting",
     "---Miscellaneous---",
+    "games",
+    "lookups",
+    "activity-stats",
+    "social-feeds",
+    "reposting",
+    "lastfm",
     "autosnipe",
     "message-tracking",
     "streaks",
@@ -43,6 +55,7 @@
     "counter-channels",
     "giveaways",
     "---Resources---",
+    "server-removal",
     "scripting"
   ]
 }

@@ -1,128 +1,145 @@
 ---
 title: Logging
-description: Send server event logs to one or more channels and customize what each channel receives.
+description: Send edits, reactions, joins and other server events to staff channels or forum posts.
 section: Server Configuration
 icon: clipboard-document-list
 ---
 
-import { Steps, Step } from "fumadocs-ui/components/steps";
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Logging sends detailed server activity events (deletes, edits, member leaves, role modifications, channel creation, audit logs) to your chosen staff channels.
+You need **Manage Server** to configure logging. Choose a destination for each event. For example, staff can read deleted messages in `#message-logs` and check joins and leaves in a separate forum post.
 
 ## Quickstart
 
+For one event, create a private staff channel and run the following command.
+
 ```text
-/logs setup
+/logs add event:messages channel:#message-logs
 ```
 
-This creates a private `logs` category hidden from `@everyone` with dedicated channels for messages, members, roles, channels, invites, emojis, voice, and moderation events.
+Open `/logs config` to see where each event goes. If nothing is set up yet, bored suggests `/logs setup`. Changing a destination only affects future logs.
+
+![Five of nine events have destinations. Reactions and members share #staff-logs. Moderation goes to #mod-logs.](/discord-logs-config.png)
+
+When someone edits a message, staff can compare **Before** and **After** and follow the link back to the conversation.
+
+![Staff can see the edit from “hell” to “hello” and open the message in #chat.](/discord-logs-edit.png)
+
+### Set up every event
+
+For a separate text channel per event, use `/logs setup`. Administrators can also choose `/setup system:logs`. Give bored **Manage Channels** and **Manage Roles** to create private channels, plus **View Audit Log** for moderation events. It creates or reuses the `logs` category, hides it from `@everyone` and sets up nine channels. Check that your staff roles can see them.
+
+<Callout type="warning" title="Already have a logs category?">
+`/logs setup` changes the destination for every event. It reuses matching channels in that category, renames older ones such as `#voice-logs` to `#voice` and syncs their permissions with the category. To change just one event, [choose a destination](#choose-a-destination) for that event.
+</Callout>
 
 ## Supported events
 
-* `messages` — deleted messages, edited messages, and bulk message purges.
-* `members` — joins, leaves, nickname changes, and role assignments.
-* `roles` — role creation, deletion, and permission updates.
-* `channels` — channel creation, deletion, and topic/permission changes.
-* `invites` — invite creation and deletion.
-* `emojis` — custom emoji and sticker additions/removals.
-* `voice` — connects, disconnects, and channel moves.
-* `moderation` — audit log actions, kicks, and bans.
+| Event | What bored logs |
+| --- | --- |
+| `messages` | Edits, deletions and bulk deletions |
+| `reactions` | Reactions added or removed, all reactions cleared or one emoji cleared |
+| `members` | Joins, leaves, profile changes, nicknames and role assignments |
+| `roles` | Role creation, deletion, name changes and color changes |
+| `channels` | Channel creation, deletion, name changes and topic changes |
+| `invites` | Invite creation and deletion |
+| `emojis` | Custom emoji additions and removals |
+| `voice` | Joins, disconnects and moves between voice channels |
+| `moderation` | Discord audit log entries such as kicks, bans, timeouts and AutoMod actions |
 
-## View configuration
+Give bored **View Audit Log** for moderation events. To change where bored sends the moderation logs you set up with `/setup`, use [`/settings modlog`](/moderation#modlog-channel).
 
-```text
-/logs config
-```
+## Choose a destination
 
-## Channel routing
+Choose an event or **All**, then fill in either `channel` or `post_id`. You and bored need **View Channel** and **Read Message History**. Give bored **Embed Links** for logs and **Attach Files** for bulk deletion reports.
 
-### Add event to channel
-
-<Tabs items={["Syntax", "Example"]}>
+<Tabs items={["Text channel", "Forum", "Existing post"]}>
   <Tab>
 
 ```text
-/logs add channel:<channel> [event:<event name>]
+/logs add event:members channel:#staff-logs
 ```
+
+You and bored both need **Send Messages** in the channel. Choose **All** to send all nine events to that channel.
+
+In a join log, **Created** is when the member opened their Discord account. The timestamp at the bottom shows when bored logged the join.
+
+![The join log in #staff-logs shows vanity’s avatar, account creation date and user ID.](/discord-logs-join.png)
 
   </Tab>
   <Tab>
 
 ```text
-/logs add channel:#logs event:messages
+/logs add event:All channel:#staff-forum
 ```
 
-  </Tab>
-</Tabs>
-
-If you omit the event option, all logging events are bound to that channel.
-
-### Remove event from channel
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/logs remove channel:<channel> [event:<event name>]
-```
+bored creates one post per event. Running the command again reuses the configured posts. If someone deletes the voice post, run `/logs add event:voice channel:#staff-forum` to replace it.
 
   </Tab>
   <Tab>
 
 ```text
-/logs remove channel:#logs event:messages
+/logs add event:reactions post_id:123456789012345678
 ```
+
+Choose a forum post in `channel` or use `post_id` if it’s archived. With Discord’s Developer Mode on, copy the ID of the post itself. **All** sends every event to that one post.
 
   </Tab>
 </Tabs>
+
+### Forum access
+
+Hide the forum from `@everyone` and your server’s base role. Give trusted staff and bored **Send Messages in Threads**. Creating posts also requires **Send Messages**.
+
+If the forum requires a tag, create a tagged post first and use its ID. Discord can reopen an archived post when the next log arrives. Unlock a locked post before choosing it.
+
+## Reaction logs
+
+```text
+/logs add event:reactions channel:#staff-logs
+```
+
+Use a channel hidden from `@everyone` and your server’s base role. This also applies when you choose **All**, since that includes reactions.
+
+If vanity reacts to a message, staff see the member, the emoji and a link to the message. bored leaves out the message text and doesn’t ping vanity. When someone clears reactions, Discord leaves out who cleared them.
+
+### If a log is missing
+
+- Check `/logs config`. **Hidden** means you can’t view the destination. **Not set** means the event needs a destination.
+- Check `/logs ignore list` and bored’s access to the original channel.
+- For messages and reactions, bored skips private threads and checks who can read the original channel. If the log would give more people access, bored skips it.
+
+## Stop logging an event
+
+Use the destination shown in `/logs config`. For example, to stop message logs in a forum, run the following command.
+
+```text
+/logs remove event:messages channel:#staff-forum
+```
+
+For a specific forum post, use `/logs remove event:reactions post_id:123456789012345678`. **All** stops every event assigned to that destination. Channels, posts and earlier logs stay in place.
 
 ## Event embed colors
 
-Customize embed accent colors per event type:
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+Logs have no accent color by default. Choose an event that already goes to the destination. Set its color with a six-digit hex code, then check the result with `/logs color list`.
 
 ```text
-/logs color set channel:<channel> event:<event> color:<hex>
+/logs color set event:reactions color:#ff3b30 channel:#staff-logs
+/logs color list channel:#staff-logs
 ```
 
-  </Tab>
-  <Tab>
-
-```text
-/logs color set channel:#logs event:messages color:#ff3b30
-```
-
-  </Tab>
-</Tabs>
+Choose **All** to change every event at that destination. For an existing forum post, replace `channel` with `post_id`.
 
 ## Ignored targets
 
-Prevent noisy channels, spam bots, or testing categories from polluting your logs.
-
-<Tabs items={["Toggle ignore", "List ignored"]}>
-  <Tab>
+Choose one member, channel or category per command. Run the same command again to resume logging for that target. Message and reaction logs also check the thread’s parent channel or forum.
 
 ```text
-/logs ignore toggle [channel:#counting] [member:@spam-bot]
-```
-
-  </Tab>
-  <Tab>
-
-```text
+/logs ignore toggle channel:#counting
+/logs ignore toggle member:@zorex
 /logs ignore list
 ```
 
-  </Tab>
-</Tabs>
-
 ## Reset logging
 
-Wipes all logging channel routes and event configurations:
-
-```text
-/logs reset
-```
+Run `/logs reset` and confirm to clear all event destinations, colors and ignores. Existing channels, forum posts and earlier logs stay in place.

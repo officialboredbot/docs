@@ -1,13 +1,13 @@
 ---
 title: Bump Reminder
-description: Remind members to run DISBOARD bumps and optionally keep the bump channel clean.
+description: Remind members when they can bump the server on DISBOARD again.
 section: Server Configuration
 icon: bell-alert
 ---
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Bump Reminder monitors a channel for successful DISBOARD `/bump` executions, posts an automated thank-you note, and schedules a reminder alert `2` hours later when bumping is ready again.
+When someone successfully runs DISBOARD's `/bump` in your chosen channel, bored thanks them and posts a reminder two hours later.
 
 ## Set bump channel
 
@@ -30,16 +30,16 @@ Bump Reminder monitors a channel for successful DISBOARD `/bump` executions, pos
 
 ## Reminder message
 
-Configure the reminder message posted 2 hours after a bump:
+Choose what bored posts when the server is ready for another bump.
 
 <Tabs items={["Set message", "Preview"]}>
   <Tab>
 
 ```text
-/bumpreminder message set [message:<text or embed>] [pingable:<on or off>] [remind_once:<on or off>]
+/bumpreminder message set [pingable:<on or off>] [remind_once:<on or off>]
 ```
 
-Example: `/bumpreminder message set message:{bumpreminder.last_user}, time to /bump! pingable:on`
+Run `/bumpreminder message set pingable:on` and type `{bumpreminder.last_user}, time to /bump!` in **Message or Script**.
 
   </Tab>
   <Tab>
@@ -53,16 +53,16 @@ Example: `/bumpreminder message set message:{bumpreminder.last_user}, time to /b
 
 ## Thank-you message
 
-Configure the immediate acknowledgement sent when a member bumps:
+Choose what bored says right after a successful bump.
 
 <Tabs items={["Set thank-you", "Preview"]}>
   <Tab>
 
 ```text
-/bumpreminder thankyou set [message:<text or embed>] [pingable:<on or off>]
+/bumpreminder thankyou set [pingable:<on or off>]
 ```
 
-Example: `/bumpreminder thankyou set message:Thanks for bumping the server, {bumpreminder.last_user}!`
+Run `/bumpreminder thankyou set` and type `Thanks for bumping the server, {bumpreminder.last_user}!` in **Message or Script**.
 
   </Tab>
   <Tab>
@@ -83,7 +83,7 @@ Example: `/bumpreminder thankyou set message:Thanks for bumping the server, {bum
 /bumpreminder autolock choice:<on or off>
 ```
 
-Locks `#bump` for `@everyone` after a successful bump, and automatically unlocks it 2 hours later when the reminder fires.
+After a successful bump, bored locks `#bump` for `@everyone`. It unlocks the channel with the next reminder.
 
   </Tab>
   <Tab>
@@ -92,17 +92,21 @@ Locks `#bump` for `@everyone` after a successful bump, and automatically unlocks
 /bumpreminder autoclean choice:<on or off>
 ```
 
-Automatically purges non-bump chat from the bump channel.
+bored deletes other messages in the bump channel.
 
   </Tab>
 </Tabs>
 
 ## Dynamic variables
 
-* `{bumpreminder.last_user}` — Mention of the member who ran the last bump.
-* `{bumpreminder.next_bump}` — Relative Discord timestamp until the next eligible bump.
+* `{bumpreminder.last_user}` mentions the last person to bump the server.
+* `{bumpreminder.next_bump}` shows the time until the next bump as a relative Discord timestamp.
 
 ## View settings & disable
+
+With **Manage Channels**, run `/bumpreminder config` to check the last bump, next reminder and channel lock. If you also have **Manage Server** and can see the bump channel, choose **Edit** beside **Schedule** to switch between **Once per bump** and **Every 2 hours**.
+
+![vanity bumped the server. The channel stays locked until the next reminder at 11:38 AM.](/discord-bumpreminder-config.png)
 
 <Tabs items={["View config", "Disable"]}>
   <Tab>

@@ -1,6 +1,6 @@
 ---
 title: Leveling
-description: Track message activity, award XP, and configure reward roles and level-up messages.
+description: Give members XP for chatting and award roles when they level up.
 section: Server Configuration
 icon: academic-cap
 ---
@@ -8,34 +8,50 @@ icon: academic-cap
 import { Steps, Step } from "fumadocs-ui/components/steps";
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Leveling tracks server message activity, awarding XP, unlocking reward roles, and powering server rankings and live crownboards.
+## Check your rank
 
-Members can gain XP once every `60` seconds, awarding a random base of `15` to `25` XP before server and role multipliers are applied.
+Run `/levels rank` to check your progress or pick another member. The leaderboard ranks members by XP.
 
-## Quickstart
+```text
+/levels rank
+/levels rank member:@vanity
+/levels leaderboard
+```
+
+![zorex checks vanity’s level, progress to the next level and server rank.](/discord-rank.png)
+
+Of vanity’s **765 XP**, **290** count toward level 4. That leaves **5 XP** to go.
+
+`/levels leaderboard` shows up to 100 members, ten per page. When everyone fits on one page, the controls stay hidden.
+
+![The level leaderboard shows vanity at level 3 with 765 XP.](/discord-levels.png)
+
+For raw counts, open the [message leaderboard](/message-tracking#leaderboard). For time in calls, see [voice leveling](/voice-leveling).
+
+## Enable leveling
 
 <Steps>
-  <Step title="Enable leveling">
-    Leveling is disabled by default. Enable it with:
+  <Step title="Turn on XP">
+    Leveling starts off. With **Manage Server**, run the following command.
 
 ```text
 /levels enable
 ```
   </Step>
-  <Step title="Check your rank">
-    View your current rank card, level, and XP progress.
-
-```text
-/levels rank
-```
+  <Step title="Send a message">
+    Members earn **15 to 25 XP** for chatting, up to once a minute. Server and role multipliers can change the amount. Send a message in a channel that counts toward XP, then check `/levels rank`.
   </Step>
 </Steps>
+
+In `/levels config`, choose **Edit** beside **XP multiplier**, **Level-up messages** or **Leaderboard**. Use **Preview level-up message** to check the message privately.
+
+![At 1.5x, each eligible message earns 22 to 37 XP before role bonuses. zorex checks reward roles and the level-up channel.](/discord-levels-config.png)
 
 ## XP rate & multipliers
 
 ### Global server rate
 
-Scale all XP gains across the server by a global multiplier:
+Set how fast everyone earns XP:
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -177,22 +193,25 @@ Re-evaluate and backfill reward roles for all server members:
   <Tab>
 
 ```text
-/levels message set text:<template>
+/levels message set
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/levels message set text:Congrats {user.mention} on reaching level {level.new_rank} in {guild.name}!
+/levels message set
+Message or Script: Congrats {user.mention} on reaching level {level.new_rank} in {guild.name}!
 ```
 
   </Tab>
 </Tabs>
 
+Both `{level}` and `{level.new_rank}` show the new level in your message.
+
 ### Dispatch destination
 
-Control where level-up alerts are posted:
+In `/levels config`, choose **Edit** beside **Level-up messages**, pick **One channel** and select `#level-up`.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -205,13 +224,13 @@ Control where level-up alerts are posted:
   <Tab>
 
 ```text
-/levels message mode mode:channel channel:#level-up
+/levels message mode mode:Channel channel:#level-up
 ```
 
   </Tab>
 </Tabs>
 
-Modes: `pm` (direct message), `context` (channel where the member sent the message), `channel` (designated channel), or `none` (silent).
+Choose `pm` for a DM, `context` for the channel where the member chatted, `channel` for a specific destination or `none` to turn off alerts.
 
 ## Ignore channels & roles
 
@@ -236,34 +255,21 @@ Prevent XP gain in spam or bot channels:
 
 ## Leaderboards & Crownboards
 
-### View leaderboard
+Use `/levels leaderboard` for a snapshot. To change the title, you need **Manage Server**. Choose a name up to 100 characters long.
 
 ```text
-/levels leaderboard
+/levels leaderboardrename text:Chat leaders
 ```
 
 ### Live updating crownboard
 
-Post an automatically updating top-10 leaderboard embed in a dedicated channel:
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/levels crownboard channel:<channel>
-```
-
-  </Tab>
-  <Tab>
+A crownboard keeps the top ten in one message. With **Manage Channels**, choose a channel where bored can send messages.
 
 ```text
 /levels crownboard channel:#levels
 ```
 
-  </Tab>
-</Tabs>
-
-Refreshes automatically every **10 minutes**.
+bored refreshes the post every **10 minutes**. Check the original post after someone earns XP. Running the setup command again creates another post.
 
 ## Manual adjustments & moderation
 

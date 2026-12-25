@@ -1,15 +1,35 @@
 ---
 title: Counter Channels
-description: Create channels that automatically show server totals and countdowns.
+description: Show role counts, server totals and countdowns in channel names.
 section: Miscellaneous
 icon: calculator
 ---
 
-Counter channels display dynamic server statistics directly in channel or category titles. They automatically update member metrics, channel totals, boost counts, or live countdown timers to a Unix timestamp.
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Managing counters requires `Manage Channels`. The bot must also possess permissions to create and rename channels.
+bored creates a channel or category and updates its name as the count changes. You and bored both need **Manage Channels**.
 
-## Add a counter
+## Count members with a role
+
+Choose a role and a channel type. For example, this creates a voice channel named `VIPs: 12` when 12 members have the VIP role.
+
+```text
+/counter role role:@VIP channel_type:voice format:VIPs: {count}
+```
+
+Leave `format` blank to use the role's current name followed by the count. You can also enter a label or place `{count}` anywhere in the name. `{role}` follows the role when you rename it.
+
+| Format | Channel name for 12 members with the VIP role |
+| --- | --- |
+| `Supporters` | `Supporters: 12` |
+| `{count} supporters` | `12 supporters` |
+| `{role} members ({count})` | `VIP members (12)` |
+
+The count includes bots with the role. To count everyone, use `/counter add metric:members channel_type:voice`. If you delete the role, bored stops updating the channel and leaves it in place.
+
+Discord limits how often a channel can be renamed. A change can take several minutes to appear.
+
+## Add a server counter
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -28,8 +48,6 @@ Managing counters requires `Manage Channels`. The bot must also possess permissi
   </Tab>
 </Tabs>
 
-bored creates the managed channel immediately and keeps its name synchronized with live server activity.
-
 ## Supported metrics
 
 Available metrics for `metric`:
@@ -47,7 +65,7 @@ Available metrics for `metric`:
 - `booster_count` - Distinct server booster member count
 - `<timestamp>` - Unix epoch timestamp (renders a live countdown)
 
-Supported channel types for `channel_type`: `voice`, `text`, `category`, `announce`, `stage`.
+Both `/counter add` and `/counter role` support `voice`, `text`, `category`, `announce` and `stage` channels.
 
 ## Remove a counter
 
@@ -68,11 +86,11 @@ Supported channel types for `channel_type`: `voice`, `text`, `category`, `announ
   </Tab>
 </Tabs>
 
-Removing a counter unregisters it from background sync routines without deleting the channel.
+Removing a counter stops name updates and keeps the channel.
 
 ## List active counters
 
-Inspect all active counters tracked in the guild.
+See each channel and the role or metric it counts.
 
 ```text
 /counter list

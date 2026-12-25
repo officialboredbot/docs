@@ -5,7 +5,21 @@ section: Miscellaneous
 icon: photo
 ---
 
-bored's media engine applies high-performance transformations across images, animated GIFs, and video clips. Media sources can be supplied via direct attachment upload, image URL, or member avatar.
+Use an attachment, a public image link or a member's avatar with the media commands below.
+
+## Website screenshots
+
+Run `/screenshot url:example.com` to take a screenshot of a public page. In a server, you and bored both need **Embed Links** and **Attach Files** in the channel where you run the command.
+
+If the page needs time to load, choose a delay from 1 to 15 seconds.
+
+```text
+/screenshot url:example.com delay:3
+```
+
+Use a public link that is safe to share. The capture service receives the URL, so leave out private files, sign-in links and access tokens.
+
+bored checks the destination and scans the image before posting. Blocked pages get a plain `no`. If bored can't verify the page or the image, it withholds the screenshot. Automated checks can miss content, so only request pages you trust.
 
 ## Captions and meme templates
 
@@ -13,7 +27,7 @@ bored's media engine applies high-performance transformations across images, ani
   <Tab>
 
 ```text
-/media caption text:<string> [attachment:<attachment>] [url:<string>] [member:<user>] [bottom:<string>] [black:<string>]
+/media caption [attachment:<attachment>] [url:<string>] [member:<user>] [bottom:<string>] [black:<string>]
 ```
 
   </Tab>
@@ -34,6 +48,8 @@ bored's media engine applies high-performance transformations across images, ani
 </Tabs>
 
 ## GIF and video conversions
+
+Right-click a message with an image or video, then choose **Convert to GIF** under **Apps**. On mobile, press and hold the message. Use `/media gif` when you want to set the width, frame rate, or speed.
 
 <Tabs items={["Convert to GIF", "Playback speed", "Reverse"]}>
   <Tab>
@@ -108,7 +124,42 @@ Apply stylistic filters, blurs, color inversions, and liquid distortions.
   </Tab>
 </Tabs>
 
-## Inspection and direct URLs
+## Quote a message
+
+From the **Apps** menu on a message, choose **Quote Message** to turn it into an image. To write your own, run `/quote` and enter the text in the form. You can also paste a Discord message link there.
+
+## Quote defaults
+
+With **Manage Server**, use `/quotechannel channel:#quotes` to choose where quotes go. Enter the following values in the `channel` field to check or change the defaults for that destination.
+
+```text
+/quotechannel channel:default
+/quotechannel channel:default font Playfair Display
+/quotechannel channel:default light on
+/quotechannel channel:default grayscale off
+/quotechannel channel:default gif on
+```
+
+`flip` and `watermark` also accept `on` or `off`. Each channel keeps its own settings. Use `/quotechannel channel:default reset` to reset the current channel or `/quotechannel channel:off` to send quotes where the command was run.
+
+## Reverse image search
+
+Attach an image to `/reverseimage` or paste a public image URL. Choose **Google Lens** or **TinEye** in the private reply. The site you open gets the image link. For Discord files, upload the image directly. Links to messages and private attachments won’t work.
+
+## Save emojis and stickers
+
+Open the message menu and select **Apps**. You and bored both need **Create Expressions** in the server.
+
+- **Add Emojis** saves emojis from the message text. Reactions don't count.
+- **Add Sticker** uses the sticker on the message or the first attached image.
+
+bored skips duplicates and tells you privately what it could add.
+
+## Combine emojis
+
+To mix two standard emojis, use `/emoji combine first:🥳 second:🤠`. Server emojis don't work, and some pairs have no combined image.
+
+## File details
 
 <Tabs items={["Media info", "Direct URL"]}>
   <Tab>

@@ -1,0 +1,296 @@
+---
+title: Social Feeds
+description: Get new videos, posts and live alerts in a Discord channel.
+section: Miscellaneous
+icon: bell-alert
+---
+
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+
+Open `/feeds manage` and choose **Add**. Pick a platform, enter an account and choose a channel. If you paste a profile link, you can skip the platform picker.
+
+You need **Manage Channels**. Give bored **View Channel**, **Send Messages** and **Embed Links** where you want it to post.
+
+![The New feed form with platform icons, an account field and a channel picker.](/discord-feeds-add.png)
+
+To follow a YouTube channel in `#uploads` and preview its latest video, run these commands in order.
+
+```text
+/feeds add platform:YouTube account:@MrBeast channel:#uploads
+/feeds test feed:MrBeast
+```
+
+Pick the account and channel from the `feed` suggestions. The preview is private and sends no pings.
+
+## Supported platforms
+
+<div className="platform-table feed-limits">
+
+| Platform | What it posts | Checked every | Per server |
+| --- | --- | --- | --- |
+| <Platform>Twitch</Platform> | A streamer goes live | 45 seconds | 45 |
+| <Platform>Kick</Platform> | A streamer goes live | 1 minute | 45 |
+| <Platform>Bluesky</Platform> | New posts, plus reposts and thread replies | 1 minute | 45 |
+| <Platform>YouTube</Platform> | New videos and Shorts | 90 seconds | 45 |
+| <Platform>SoundCloud</Platform> | New tracks, plus albums, EPs and singles | 3 minutes | 35 |
+| <Platform>Reddit</Platform> | New posts in a subreddit | 5 minutes | 10 |
+| <Platform>TikTok</Platform> | New videos, plus live streams and stories if you turn them on | 7 minutes (streams every 90 seconds) | 5 |
+| <Platform>X</Platform> | New posts, plus retweets if you turn them on | 10 minutes | 8 |
+| <Platform>Instagram</Platform> | New posts, plus stories if you turn them on | 15 minutes | 5 |
+
+</div>
+
+Feeds start with new posts. Check times can vary during outages.
+
+Each card links to the creator and the original post. Reposts credit both accounts. If several posts arrive together, bored sends up to three at a time, oldest first. It picks up the rest on the next check while the platform still lists them.
+
+<Callout type="info" title="Limits">
+You can follow **100** accounts across these platforms. The last column shows each platform's limit. [Pinterest](#pinterest) has a separate limit.
+</Callout>
+
+## Add a feed
+
+<Tabs items={["Syntax", "Example"]}>
+  <Tab>
+
+```text
+/feeds add platform:<platform> account:<account> [channel:<channel>]
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/feeds add platform:YouTube account:@MrBeast channel:#uploads
+```
+
+  </Tab>
+</Tabs>
+
+Enter a username, handle, subreddit or profile link. Leave `channel` blank to use the current channel.
+
+## Manage feeds
+
+Pick an account in `/feeds manage` to see where it posts, who it pings and when bored last checked it. **Preview** shows you the latest post. **Options** lets you change the card color and choose which updates to send.
+
+Choose **Message** to edit the saved text. Clear the field to restore the default card. If someone else edits the feed first, reopen the menu to see their changes.
+
+![Example of a YouTube feed that posts to #uploads and notifies the Uploads role.](/discord-feeds.png)
+
+| Command | What it does |
+| --- | --- |
+| `/feeds manage` | Pick a feed to preview, edit, move or remove. Press **Add** to follow another account. |
+| `/feeds list` | Every feed in the server. A feed bored can't reach, or can't post in, gets a warning line. |
+| `/feeds move feed channel` | Send future updates to another channel. |
+| `/feeds ping feed [role]` | Notify a role when the feed posts. Leave the role empty to turn it off. |
+| `/feeds remove feed` | Stop a feed. Pick it from the list as you type. |
+| `/feeds test feed` | Preview the latest post or stream without pinging anyone. Offline channels show a sample stream. |
+| `/feeds clear` | Remove every feed in the server. bored asks first. |
+
+### Move a feed
+
+Choose **Move** and pick a text channel. The feed keeps its settings and skips posts you've already received. If a stream is live, its alert stays in the original channel until it ends. The next stream goes to the new channel.
+
+An age-restricted feed channel can only move to another age-restricted channel. If the destination already follows that account, the two feeds stay where they are.
+
+### Notify a role
+
+Press **Ping role** in `/feeds manage` and choose a role. Submit the form with no role to turn it off. For a role that isn't mentionable, both you and bored need **Mention Everyone** in the destination channel.
+
+```text
+/feeds move feed:<feed> channel:#uploads
+/feeds ping feed:<feed> role:@Uploads
+```
+
+If you follow an account in several channels, choose the entry with the right channel in the feed picker.
+
+Role notifications work with default cards and plain messages. A custom script controls its own mentions. Use `/feeds test` to see the message without sending a notification.
+
+## Custom messages
+
+```text
+/feeds message feed:<feed>
+```
+
+Choose your feed and write the notification in **Message or Script**. The form shows variables for that platform. Submit a blank form to view the saved message, or type `reset` to restore the default card.
+
+![Example of a saved YouTube notification using the creator's name, video title and link.](/discord-feeds-edit.png)
+
+Plain text appears above the post. An [embed script](/scripting/embeds) replaces the whole message. Users and roles can be pinged. `@everyone` and `@here` only ping when the feed's [everyone option](#every-platform) is on.
+
+If your custom message is invalid, `/feeds test` asks you to fix it with `/feeds message`. You won’t see a default card in its place.
+
+If your custom message fails during delivery, bored tries the default card and sends the server owner one DM. Check `/feeds list` or `/feeds manage` to see which feed needs attention.
+
+### Message variables
+
+| Variable | Output |
+| --- | --- |
+| `{feed.platform}` | The platform's name |
+| `{feed.account}` | The account's display name |
+| `{feed.handle}` | The account's handle, without the `@` |
+| `{feed.url}` | A link to the account |
+| `{feed.avatar}` | The account's profile picture |
+| `{post.url}` | A link to the post or stream |
+| `{post.title}` | The post's title |
+| `{post.text}` | The post's text, or the stream's title |
+| `{post.image}` | The post's image or the stream's preview |
+| `{post.timestamp}` | When it was posted, or when the stream started |
+| `{post.game}` | The stream's category (streams only) |
+| `{post.viewers}` | The stream's viewer count (streams only) |
+
+Every [server variable](/scripting/variables) works too.
+
+### Platform variables
+
+You can mix these with the shared variables above. Missing values stay blank. Preview your message with `/feeds test` before turning on notifications.
+
+<div className="platform-table">
+
+| Platform | Variables |
+| --- | --- |
+| <Platform>YouTube</Platform> | `{youtube.video.url}`, `{youtube.video.title}`, `{youtube.video.thumbnail_url}`, `{youtube.video.created_at}`, `{youtube.channel.name}`, `{youtube.channel.url}`, `{youtube.channel.id}` |
+| <Platform>Twitch</Platform> | `{twitch.url}`, `{twitch.name}`, `{twitch.title}`, `{twitch.game}`, `{twitch.viewers}`, `{twitch.thumbnail}`, `{twitch.avatar}` |
+| <Platform>Kick</Platform> | `{kick.url}`, `{kick.name}`, `{kick.title}`, `{kick.thumbnail}`, `{kick.avatar}` |
+| <Platform>X</Platform> | `{x.url}`, `{x.text}`, `{x.author}`, `{x.author.avatar}`, `{x.image}`, `{x.created_at}`, `{x.quote.author}`, `{x.quote.text}` |
+| <Platform>TikTok</Platform> | `{tiktok.url}`, `{tiktok.caption}`, `{tiktok.image}`, `{tiktok.author}`, `{tiktok.author.name}`, `{tiktok.author.avatar}`, `{tiktok.views}`, `{tiktok.likes}`, `{tiktok.created_at}` |
+| <Platform>Instagram</Platform> | `{instagram.url}`, `{instagram.caption}`, `{instagram.image}`, `{instagram.author}`, `{instagram.author.name}`, `{instagram.author.avatar}`, `{instagram.created_at}` |
+| <Platform>Reddit</Platform> | `{reddit.url}`, `{reddit.title}`, `{reddit.text}`, `{reddit.subreddit}`, `{reddit.author}`, `{reddit.image}`, `{reddit.created_at}` |
+| <Platform>SoundCloud</Platform> | `{sc.title}`, `{sc.url}`, `{sc.id}`, `{sc.artwork.url}`, `{sc.author.name}`, `{sc.author.username}`, `{sc.author.full_name}`, `{sc.author.icon_url}`, `{sc.plays}`, `{sc.created_at}` |
+| <Platform>Bluesky</Platform> | `{bluesky.url}`, `{bluesky.text}`, `{bluesky.author}`, `{bluesky.author.name}`, `{bluesky.author.avatar}`, `{bluesky.image}`, `{bluesky.created_at}`, `{bluesky.quote.author}`, `{bluesky.quote.text}`, `{bluesky.reposter}` |
+
+</div>
+
+Dates are in UTC, like `2026-11-20 18:30:00`. For a repost or retweet, the author variables are the account that wrote the original post.
+
+## Live streams
+
+Twitch and Kick feeds post one card when a stream starts. TikTok feeds do the same when you turn on **Live streams**. Press **Watch live** beside the title to join. The card includes the category, start time, viewer count and preview when the platform sends them.
+
+After 90 seconds offline, bored updates the same card with the end time, duration and **View channel** button. The duration uses the first offline check. If the stream comes back during those 90 seconds, the card stays live. Custom scripts keep their own layout.
+
+## Feed options
+
+```text
+/feeds options feed:<feed> [option:<option>] [state:<on or off>] [value:<color>]
+```
+
+Run `/feeds options` and pick a feed to see its settings. Select the account name to open its profile.
+
+<PreviewSteps labels={["YouTube", "TikTok"]}>
+
+![YouTube feed settings and the channel that receives new posts.](/discord-feed-options-youtube.png)
+
+![TikTok feed settings and the linked account.](/discord-feed-options-tiktok.png)
+
+</PreviewSteps>
+
+Choose an option without a `state` to toggle it. To change several settings at once, open **Options** in `/feeds manage`.
+
+### Every platform
+
+* **Embed color**: Give a feed its own accent with a hex code like `#5e89db` or a name like `orange`. Clear the field in **Options** or type `reset` to restore the default. Custom scripts keep their own color.
+* **@everyone pings**: Let `@everyone` and `@here` in a custom message notify the server. This is off by default. Turning it on requires **Mention Everyone** or **Administrator**. Anyone who can manage feeds can turn it off.
+
+```text
+/feeds options feed:<twitch feed> option:Embed color value:#5e89db
+/feeds options feed:<reddit feed> option:Embed color value:#ff4500
+/feeds options feed:<youtube feed> option:@everyone pings state:on
+```
+
+### Bluesky
+
+* **Reposts**: Post the account's reposts, with the original author on top and who reposted it at the bottom. On for new feeds.
+* **Thread replies**: Post the account's replies inside its own threads. Replies to other people are never posted. Off for new feeds.
+
+Bluesky posts labeled as adult content only go to age-restricted channels. Feeds you added before options existed keep posting only the account's own posts until you change them.
+
+### X
+
+* **Retweets**: Post the account's retweets, linking the original post, with the original author on top and who retweeted it at the bottom. Off until you turn it on.
+
+```text
+/feeds options feed:<x feed> option:Reposts / retweets state:on
+```
+
+### SoundCloud
+
+* **Albums**: Post the artist's new albums, EPs and singles as one card with the cover, the type and the track count. The tracks that came out with an album aren't posted on top of it. On for new feeds. Feeds you added before this option existed keep posting only tracks until you turn it on, and turning it on doesn't post old releases. The card uses the same SoundCloud variables as a track, with `{sc.url}` linking the album.
+
+```text
+/feeds options feed:<soundcloud feed> option:Albums state:on
+```
+
+### TikTok
+
+* **Live streams**: Post a live card when the account goes live, and update it when the stream ends. bored checks for a stream every 90 seconds while this is on. Off until you turn it on.
+
+```text
+/feeds options feed:<tiktok feed> option:Live streams state:on
+```
+
+* **Stories**: Post the account's stories while they're up, oldest first, with the story's first photo or video cover and when it ends. Each story is posted once, and the card links to the account's page because a story has no lasting link of its own. Off until you turn it on. Turning it on posts the stories that are still up, up to 5 at a time.
+
+```text
+/feeds options feed:<tiktok feed> option:Stories state:on
+```
+
+### Instagram
+
+* **Stories**: Post the account's stories while they're up, oldest first, with the story's picture or video cover and when it ends. Each story is posted once, and the card links to the account's stories page. Off until you turn it on. Turning it on posts the stories that are still up, up to 5 at a time. Stories need bored's Instagram login, so a failed story check never holds back the account's posts.
+
+```text
+/feeds options feed:<instagram feed> option:Stories state:on
+```
+
+## Pinterest
+
+Open `/feeds pinterest manage` to follow a public account or board. Each server can follow up to **45** accounts and boards. bored checks for new pins every five minutes.
+
+```text
+/feeds pinterest add channel:#pins account:pinterest
+/feeds pinterest add channel:#pins account:username/board
+/feeds pinterest test account:username/board channel:#pins
+```
+
+| Command | What it does |
+| --- | --- |
+| `/feeds pinterest manage` | Browse feeds, edit a message or change the channel's card settings. |
+| `/feeds pinterest add` | Follow an account or board. Older pins stay out of the channel. |
+| `/feeds pinterest remove` | Stop following an account or board in one channel. |
+| `/feeds pinterest list` | Show all Pinterest feeds in this server. |
+| `/feeds pinterest embeds channel:#pins state:off` | Send the image as a file with your message or the pin's link. Use `on` to restore cards. |
+| `/feeds pinterest message` | Edit the message for an account. Use `pingable` to allow role and user notifications. |
+| `/feeds pinterest test` | Preview the latest pin without notifying anyone. Select a channel to use its card settings. |
+
+Choose **Message** to set what appears with a pin. The same message applies in every channel following that account or board.
+
+- Plain text is sent above the card.
+- An [embed](/scripting/embeds) or [components](/scripting/components) script replaces the card. If the script has an error, bored tells you before saving.
+- If Discord rejects the message, bored tries the default pin card.
+
+Use these Pinterest variables alongside the [server variables](/scripting/variables):
+
+| Variable | Output |
+| --- | --- |
+| `{pinterest.url}` | The pin's link |
+| `{pinterest.title}` | The pin's title (possibly empty) |
+| `{pinterest.image}` | The pin's image, 736 pixels wide |
+| `{pinterest.board}` | The board's name for a board feed, empty for an account |
+| `{pinterest.author}` | The account's username, or the board's owner |
+| `{pinterest.video}` | Always empty, because Pinterest's feed doesn't include videos |
+| `{pinterest.author.avatar}` | Always empty, because Pinterest's feed doesn't include it |
+
+## Age-restricted content
+
+bored skips NSFW posts outside age-restricted channels.
+
+## If a feed stops posting
+
+Run `/feeds list` to see the last error. Use `/feeds test` to check the message.
+
+* **Missing permissions**. Restore bored’s access to the channel. New posts resume, but bored skips posts from the gap.
+* **Platform outage**. bored keeps the feed and checks again at longer intervals, up to an hour apart.
+* **Discord rate limit**. The post stays pending. bored waits for the cooldown and tries again. This doesn’t count toward the five retries for timeouts and server errors.
+* **Rejected message**. For live posts, bored tries the default card, then a plain link. To check a fix privately, run `/feeds test`.
+* **Deleted channel**. Add the feed again in another channel.

@@ -1,6 +1,6 @@
 ---
 title: Filter
-description: Block links, invites, filtered words, spam bursts, edited bait messages, and other risky chat patterns.
+description: Block spam, links, invites and words you choose.
 section: Server Security
 icon: funnel
 ---
@@ -9,42 +9,42 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { Steps, Step } from "fumadocs-ui/components/steps";
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-`filter` is bored's comprehensive chat protection system. It combines Discord AutoMod rules with bored's high-speed runtime checks so staff can control server-wide filters, channel-scoped filters, word rules, whitelists, and snipe safety from one unified command suite.
+Use `/filter` to block links, invites, spam or specific words. You can apply a rule to the whole server or just the channels you choose.
 
 `filter links` and `filter invites` default to **on** across all channels.
 
 ## How it works
 
-Filter operates across three coordinated layers:
-
-- **AutoMod filters** use Discord AutoMod to block messages before they land. This covers `links`, `invites`, and the word/regex filter.
-- **Runtime filters** are enforced directly by bored after a message is sent. This covers `spam`, `caps`, `spoilers`, `massmention`, `musicfiles`, `emoji`, and `edit`.
-- **Snipe filters** do not block live chat. They decide which deleted or edited content `snipe` and `editsnipe` are allowed to show later.
+- **Discord AutoMod** can block links, invites, words and regex matches before a message appears in chat.
+- **Runtime filters** check messages after they appear. These include `spam`, `caps`, `spoilers`, `massmention`, `musicfiles`, `voicemessages`, `gif`, `emoji` and `edit`.
+- **Snipe filters** control which deleted or edited messages `/snipe` and `/reaction editsnipe` can show later. They leave live chat alone.
 
 ## Quickstart
 
 <Steps>
   <Step title="Apply the starter preset">
-    Quickly enable recommended anti-spam and moderation filters.
+    Run `/filter setup` or, with **Administrator**, choose `/setup system:filter`.
 
 ```text
 /filter setup
 ```
 
-    This enables `invites`, `spam`, `caps`, `massmention`, and `emoji` across all channels with delete enforcement.
+    This turns on `invites`, `spam`, `caps`, `massmention` and `emoji` in every channel. The default action is to delete matching messages.
   </Step>
   <Step title="Review configuration">
-    Open the complete overview after setup.
+    Check which rules are on and how many words, GIFs and patterns you’ve blocked.
 
 ```text
-/filter status
+/filter config
 ```
   </Step>
 </Steps>
 
+![The filter config shows two blocked words and five active rules. One role can post invites.](/discord-filter-config.png)
+
 ## Word filter
 
-The word filter syncs blocked phrases directly into Discord's native AutoMod keyword rule, blocking messages instantly at the API boundary.
+bored adds blocked phrases to Discord's AutoMod keyword rule. Discord stops matching messages before anyone in the channel sees them.
 
 ### Add or remove keywords
 
@@ -76,7 +76,7 @@ The word filter syncs blocked phrases directly into Discord's native AutoMod key
 
 ### Word whitelist
 
-Whitelisted words are exempted from the word filter:
+The word filter skips words on this list.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -97,7 +97,7 @@ Whitelisted words are exempted from the word filter:
 
 ### Regex patterns
 
-Sync custom regex patterns into Discord AutoMod:
+Add a regular expression to match a pattern in Discord AutoMod.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -117,6 +117,17 @@ Sync custom regex patterns into Discord AutoMod:
 </Tabs>
 
 ## Link & invite filters
+
+### Allow invites in one channel
+
+To keep invites out of every channel except `#partners`, turn on the server filter first. Then add an exception for that channel.
+
+```text
+/filter invites set setting:on all_channels:on
+/filter invites set setting:off channel:#partners
+```
+
+Use `/filter invites set setting:on channel:#partners` to remove the exception. The other channels keep their settings. Use `/filter invites set setting:off all_channels:on` only when you want to turn off invite filtering across the server.
 
 ### Links filter
 
@@ -170,9 +181,27 @@ Sync custom regex patterns into Discord AutoMod:
   </Tab>
 </Tabs>
 
+Run `/filter invites exempt` without options to open the menu. Here, the filter skips `#partners` and members with `@Support`. Pick a channel or role again to remove its exemption.
+
+![The invite filter lists #partners and @Support as exclusions. zorex can select a member, role, channel or category.](/discord-filter-invites.png)
+
 ## Runtime filters
 
-Runtime filters are evaluated in real time by bored. When triggered, the message is deleted, and optional timeout punishments are applied.
+bored deletes messages that match these rules. You can also set a timeout for the sender.
+
+### Block one GIF
+
+Use a Tenor or GIPHY share link, a provider's media link, or a direct `.gif` URL. With **Manage Server** and **Manage Channels**, you can block a single GIF while leaving others available.
+
+```text
+/filter gif add url:https://tenor.com/view/example-gif-12345678
+/filter gif list
+/filter gif remove url:https://tenor.com/view/example-gif-12345678
+```
+
+bored checks new messages, edits, attachments and link previews in channels where it has **Manage Messages**. The filter checks the GIF ID or file path and ignores tracking parameters. A re-upload at a new path needs its own entry. If Tenor uses a separate media ID, add that link too.
+
+Use `/filter gif exempt member:@vanity` to exempt vanity. Run it again to remove the exemption.
 
 ### Spam bursts
 
@@ -271,7 +300,7 @@ Runtime filters are evaluated in real time by bored. When triggered, the message
 
 ### Edited messages
 
-Deletes messages immediately when edited:
+This filter deletes a message as soon as someone edits it.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -292,7 +321,7 @@ Deletes messages immediately when edited:
 
 ## Exemptions
 
-Exempt roles, channels, categories, or members from specific filters:
+Choose the roles, channels, categories or members each filter should skip.
 
 ```text
 /filter exempt toggle [channel:<channel>] [role:<role>] [member:<user>]
@@ -301,7 +330,7 @@ Exempt roles, channels, categories, or members from specific filters:
 
 ## Snipe safety
 
-Prevent sensitive content (like deleted invites, links, or filtered words) from being exposed through `/snipe` or `/reaction editsnipe`:
+Hide deleted invites, links or blocked words from `/snipe` and `/reaction editsnipe`.
 
 <Tabs items={["Syntax", "Example", "List"]}>
   <Tab>

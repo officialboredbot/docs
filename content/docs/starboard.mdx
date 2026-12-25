@@ -1,6 +1,6 @@
 ---
 title: Starboard
-description: Showcase the best messages in a dedicated channel when they reach your reaction threshold.
+description: Send messages to a starboard when enough people react.
 section: Server Configuration
 icon: star
 ---
@@ -8,29 +8,22 @@ icon: star
 import { Steps, Step } from "fumadocs-ui/components/steps";
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Starboard lets bored repost popular messages into a dedicated channel once they collect enough configured reactions.
+Starboard reposts messages when enough people react with the same emoji. You need **Manage Server** to change the settings.
 
-By default, the threshold starts at `3`, the default emoji is `⭐`, `selfstar` is off, and jump URL, timestamp, and attachments are on.
+By default, a message needs **3** ⭐ reactions from other people in public channels. The repost includes attachments, the time and a link to the message.
 
 ## Start here
 
 <Steps>
-  <Step title="Set the Starboard channel">
-    Choose where reposted messages should go.
+  <Step title="Set the default channel">
+    Give bored **View Channel**, **Send Messages**, **Embed Links** and **Read Message History** in the destination.
 
 ```text
 /starboard set channel:#starboard
 ```
   </Step>
-  <Step title="Confirm at least one emoji">
-    New servers start with `⭐`. You can add custom or standard emojis anytime.
-
-```text
-/starboard emoji add emojis:⭐
-```
-  </Step>
   <Step title="Enable Starboard">
-    Turn the system on once a channel and at least one emoji are ready.
+    The default star is ready to use. If you removed it, add a reaction emoji first.
 
 ```text
 /starboard enable
@@ -38,13 +31,38 @@ By default, the threshold starts at `3`, the default emoji is `⭐`, `selfstar` 
   </Step>
 </Steps>
 
-Other setup commands still work while Starboard is disabled, so you can configure first and enable last.
+When the third person adds ⭐ to zorex’s message in `#chat`, bored posts it in `#starboard` with a link back to the conversation.
+
+<PreviewSteps labels={["In chat", "Starboard"]}>
+
+![Three people react with a star to zorex’s message, “star”.](/discord-starboard-source.png)
+
+![The Starboard post shows three stars, zorex’s original message and a Jump to message link for #chat.](/discord-starboard-post.png)
+
+</PreviewSteps>
+
+You can change the settings while Starboard is disabled and enable it when you’re ready.
+
+## Choose a channel for each emoji
+
+Keep stars in `#highlights` and send funny messages to `#funny`.
+
+```text
+/starboard set channel:#highlights
+/starboard set channel:#funny emoji:😂
+```
+
+Choosing an emoji adds it to the watch list. With a threshold of `3`, one message with three `⭐` and three `😂` gets a post in each channel. If someone removes a `😂`, only the post in `#funny` disappears.
+
+Your existing channel stays the default. Changing it only affects emojis that follow the default. To make `😂` follow the default again, run `/starboard set channel:#highlights emoji:😂` while `#highlights` is the default.
+
+When you change a destination, bored moves an existing post the next time its reaction count changes. If you delete a destination, those emojis pause until you choose a channel again. All destinations share the same threshold, ignores and privacy settings.
 
 ## View the current config
 
-```text
-/starboard config
-```
+Run `/starboard config` to see which emoji posts to each channel. Choose **Edit** beside **Threshold** or **Post color**. Use the button beside **Self stars** to decide whether members can star their own messages.
+
+![Three stars send a message to #highlights. Three laughing reactions send it to #funny. Only public channels count.](/discord-starboard-config.png)
 
 ## Threshold
 
@@ -67,7 +85,7 @@ Set the number of unique reactions required before bored reposts a message.
   </Tab>
 </Tabs>
 
-The threshold must be at least `1`. The reaction count reflects unique users across all configured Starboard emojis. If the same member reacts with two watched emojis, they still count once.
+The threshold must be at least `1`. Each emoji has its own count. A member who reacts with two watched emojis counts once toward each.
 
 ## Emojis
 
@@ -86,7 +104,7 @@ Starboard can watch up to `5` emojis at once.
   <Tab>
 
 ```text
-/starboard emoji add emojis:⭐
+/starboard emoji add emojis:🔥
 ```
 
   </Tab>
@@ -111,13 +129,15 @@ Starboard can watch up to `5` emojis at once.
   </Tab>
 </Tabs>
 
+Removing an emoji stops tracking it and deletes its starboard posts. Original messages and posts for other emojis stay in place. You can remove every emoji, including `⭐`.
+
 ### List configured emojis
 
 ```text
 /starboard emoji list
 ```
 
-This shows every emoji Starboard is currently watching.
+This shows each emoji and its destination. `No channel` means reposts are paused for that emoji.
 
 ## Channel appearance
 
@@ -269,7 +289,7 @@ Disable new starboard reposts without wiping your saved settings.
 
 ## Reset everything
 
-Clear all starboard settings, ignore lists, and saved repost records for the server.
+Delete the tracked reposts in every destination and clear the server's settings and ignore lists.
 
 ```text
 /starboard reset

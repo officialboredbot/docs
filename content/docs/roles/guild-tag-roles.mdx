@@ -8,7 +8,7 @@ icon: tag
 import { Steps, Step } from "fumadocs-ui/components/steps";
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Guild tag roles award designated roles when a member equips your server's custom Discord **guild tag** badge on their profile.
+bored gives members the roles you choose when they display your server's **guild tag** on their profile.
 
 <Callout type="warning" title="Server requirement">
 Your server must have Discord guild tags unlocked.
@@ -17,22 +17,29 @@ Your server must have Discord guild tags unlocked.
 ## Quickstart
 
 <Steps>
+  <Step title="Enable guild tag rewards">
+    With **Manage Server**, turn on rewards. Run `/badge config` without a setting to check the current state.
+
+```text
+/badge config setting:on
+```
+  </Step>
   <Step title="Add reward roles">
-    Add the roles members should receive when sporting your server tag:
+    Give bored **Manage Roles** and move its highest role above each reward role.
 
 ```text
 /badge role action:add role:@Tagged
 ```
   </Step>
-  <Step title="Configure announcement channel">
-    Set where public celebratory messages are posted:
+  <Step title="Choose an announcement channel (optional)">
+    Pick a channel, then [write an award message](#award-channel--messages). bored needs both to post an announcement.
 
 ```text
 /badge channel channel:#tag-rewards
 ```
   </Step>
   <Step title="Sync existing members">
-    Backfill rewards for members who already have your server tag equipped:
+    Run a sync to update roles for members who already display the tag.
 
 ```text
 /badge sync
@@ -40,7 +47,13 @@ Your server must have Discord guild tags unlocked.
   </Step>
 </Steps>
 
-## Reward roles management
+## Roles shared with other rewards
+
+When a member removes the tag, bored checks each reward role before taking it away. The same check runs during `/badge sync`. Members keep a role if they earned it through the server's active leveling system or bored vanity still tracks it as a reward for them.
+
+For example, if `@Supporter` is a tag reward and a level 5 reward, a member at level 5 keeps it after removing the tag. If level roles don't stack, only the highest tier the member has reached counts.
+
+## Manage reward roles
 
 <Tabs items={["Add role", "Remove role", "List roles"]}>
   <Tab>
@@ -79,7 +92,8 @@ Your server must have Discord guild tags unlocked.
   <Tab>
 
 ```text
-/badge message action:set text:{user.mention} just equipped our guild tag!
+/badge message action:set
+Message or Script: {user.mention} just equipped our guild tag!
 ```
 
   </Tab>
@@ -104,3 +118,15 @@ Your server must have Discord guild tags unlocked.
 ```text
 /badge config
 ```
+
+Choose **Edit** beside **Award channel** to move announcements. To pause or resume rewards, select the button beside **Automatic rewards**.
+
+When vanity equips the tag, bored replaces `{user.mention}` with their mention in `#tag-rewards`.
+
+<PreviewSteps labels={["Settings", "Award"]}>
+
+![zorex checks the tag reward settings. One role is enabled and the award message goes to #tag-rewards.](/discord-badge-config.png)
+
+![bored posts the announcement in #tag-rewards with a mention of vanity.](/discord-badge-award.png)
+
+</PreviewSteps>

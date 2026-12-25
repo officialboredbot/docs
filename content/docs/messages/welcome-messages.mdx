@@ -1,84 +1,73 @@
 ---
 title: Welcome Messages
-description: Send configurable join messages to one or more channels when members join.
+description: Greet new members, preview the message privately and test it in one channel.
 section: Server Configuration
 icon: user-plus
 ---
 
-import { Tabs, Tab } from "fumadocs-ui/components/tabs";
-
-Welcome Messages dispatch customized greeting messages, rich embeds, or interactive cards whenever a new member joins your server.
-
-<Callout type="warning" title="Raid state">
-When AntiRaid **raid state** is active, welcome messages are temporarily paused until the raid batch is cleared.
-</Callout>
+Welcome messages go out as soon as people join. To wait until they send their first message, use [first message greetings](/greet).
 
 ## Add a welcome message
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+You need **Manage Server**. Pick a text channel or an open public thread where you and bored can both read and send messages. Give bored **Embed Links** if you use an embed.
+
+For a greeting that disappears after 30 seconds, run this command.
 
 ```text
-/welcome add channel:<channel> message:<text or embed script>
+/welcome add channel:#welcome self_destruct:30 pingable:Off
 ```
 
-  </Tab>
-  <Tab>
+In **Message or Script**, paste the greeting below and press **Submit**.
 
 ```text
-/welcome add channel:#welcome message:Welcome to {guild.name}, {user.mention}!
+Welcome to {guild.name}, {user.mention}!
 ```
 
-  </Tab>
-</Tabs>
+![The Welcome Message form for #welcome shows available variables and the greeting in Message or Script.](/discord-welcome-add.png)
 
-Messages support plain text, bored's embed scripting format (`{embed}$v...`), and [Components V2 container scripts](/scripting/components).
+When vanity joins the bored server, `{guild.name}` becomes the server name and `{user.mention}` becomes a mention of vanity.
 
-<Callout type="info" title="Invite-aware welcomes">
-If [Invite Tracking](/invite-tracking) is enabled and your welcome message uses invite variables like `{inviter}` or `{invite.code}`, it seamlessly replaces the default tracker notice.
+![The greeting appears in the bored server as “Welcome to bored, @vanity!”](/discord-greeting.png)
+
+To include a profile picture, try this [welcome embed](/scripting/embeds#welcome-with-a-profile-picture). You can also paste a [Components V2 script](/scripting/components). **All variables** in the form opens the [variable guide](/scripting/variables).
+
+| Option | What to choose |
+| --- | --- |
+| `self_destruct` | Leave blank or choose `0` to keep the message. Choose `1` through `60` to delete it after that many seconds. |
+| `pingable` | New greetings start with role pings off. Choose **On** to notify roles you and bored can both mention. You can still mention the new member when role pings are off. |
+| `silent` | Choose **On** to skip desktop and push notifications. Mentions still appear in chat. |
+
+## Manage welcome messages
+
+Run `/welcome manage` and select a channel. Choose **Preview** to see the greeting privately using your profile. Choose **Edit** to change the text, deletion timer or notifications.
+
+![zorex selects #welcome. The message disappears after 30 seconds, role pings are off and the menu offers Add, Preview, Edit and Remove.](/discord-welcome.png)
+
+Each channel has one saved welcome. **Add** lets you choose another channel. **Remove** asks you to confirm before deleting the selected welcome. If someone else edits it while your form is open, reopen the menu for the latest version.
+
+<Callout title="Show who invited the new member">
+With [Invite Tracking](/invite-tracking) on, add `{inviter}` or `{invite_code}` to your welcome. bored sends that greeting in place of the default invite notice. Previews and tests don’t have a real invite to look up.
 </Callout>
 
 ## View & test welcome messages
 
-<Tabs items={["View saved message", "Test live in channel", "List channels"]}>
-  <Tab>
+`/welcome view channel:#welcome` shows the saved message privately. Longer scripts come as a `.txt` file.
+
+![The saved welcome script for the bored support server.](/discord-welcome-script.png)
+
+Use `/welcome list` to see all your welcome channels.
+
+**Test posts in the channel.** To see the message with vanity’s profile, run the following command.
 
 ```text
-/welcome view channel:#welcome
+/welcome test member:@vanity channel:#welcome
 ```
 
-  </Tab>
-  <Tab>
+The test keeps the deletion timer and sends no pings or notifications. Leave `member` blank to use your profile. Leave `channel` blank only if you want to post in every configured welcome channel.
 
-```text
-/welcome test channel:#welcome
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/welcome list
-```
-
-  </Tab>
-</Tabs>
+If welcomes and tests stop, check `/antiraid config`. bored pauses both during a raid. [End raid mode](/antiraid#end-raid-mode) when the server is ready to reopen.
 
 ## Remove or reset
 
-<Tabs items={["Remove single", "Reset all"]}>
-  <Tab>
-
-```text
-/welcome remove channel:#welcome
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/welcome reset
-```
-
-  </Tab>
-</Tabs>
+- `/welcome remove channel:#welcome` stops future greetings in one channel.
+- `/welcome reset` asks before clearing every welcome in this server. Your [leave messages](/messages/leave-messages) and [boost messages](/messages/boost-messages) stay in place.

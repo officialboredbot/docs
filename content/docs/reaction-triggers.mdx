@@ -1,15 +1,13 @@
 ---
 title: Reaction Triggers
-description: Add emoji reactions automatically when messages contain saved trigger words.
+description: React to words, channels or members and set rules for blocked reactions.
 section: Server Configuration
 icon: cursor-arrow-rays
 ---
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Reaction Triggers let bored react automatically with custom or Unicode emojis whenever a message contains a designated trigger word.
-
-Triggers match anywhere within message content, so a saved trigger like `sob` reacts whenever that word appears.
+Choose a word and the emojis bored should add when someone types it. A trigger like `sob` matches anywhere in the message.
 
 ## Add a reaction trigger
 
@@ -29,6 +27,8 @@ Triggers match anywhere within message content, so a saved trigger like `sob` re
 
   </Tab>
 </Tabs>
+
+![vanity types "sob" and bored reacts with a crying emoji.](/discord-trigger-result.png)
 
 ## Remove a reaction trigger
 
@@ -70,7 +70,7 @@ Triggers match anywhere within message content, so a saved trigger like `sob` re
 
 ## Reset all triggers
 
-Clear all saved reaction triggers from the server:
+This removes every saved word trigger in the server.
 
 ```text
 /reaction clear
@@ -78,7 +78,7 @@ Clear all saved reaction triggers from the server:
 
 ## Channel auto-reactions
 
-Automatically react to every message sent in a specific media or showcase channel:
+To react to every message in a text channel, set slowmode to at least one minute or make the channel image-only.
 
 <Tabs items={["Set reactions", "List channels", "Remove reactions"]}>
   <Tab>
@@ -86,8 +86,6 @@ Automatically react to every message sent in a specific media or showcase channe
 ```text
 /reaction messages set channel:#selfies primary_emoji:🔥 secondary_emoji:❤️ tertiary_emoji:✨
 ```
-
-Channels must have slowmode enabled (at least 1 minute) or be configured as an image-only channel.
 
   </Tab>
   <Tab>
@@ -105,3 +103,42 @@ Channels must have slowmode enabled (at least 1 minute) or be configured as an i
 
   </Tab>
 </Tabs>
+
+### React to new forum posts
+
+Set **post creation slowmode** to at least one minute and select the forum itself. The rule adds reactions to the first message of each post and skips replies.
+
+```text
+/reaction messages set channel:#ideas primary_emoji:👍 secondary_emoji:👎
+```
+
+To stop adding reactions, run `/reaction messages clear channel:#ideas`.
+
+## Member auto-reactions
+
+With **Manage Expressions**, choose up to three emojis for a member. bored adds them to that member's new messages wherever it can read the message history and add reactions. A matching channel or word trigger won't add the same emoji twice.
+
+```text
+/reaction member set member:@vanity first:🔥 second:❤️
+/reaction member list
+```
+
+Run `/reaction member set member:@vanity` without emojis to clear vanity's reactions.
+
+## Blocked reactions
+
+With **Administrator**, run `/reactpunish add emoji:🤡` to block 🤡 as a reaction across the server. By default, bored removes the reaction and warns the person who added it. The original message stays in chat.
+
+Use `/reactpunish list` to check the blocked emojis and current punishment. To allow 🤡 again, run `/reactpunish remove emoji:🤡`.
+
+Choose one punishment for all blocked emojis. A timeout or jail lasts 10 minutes by default. You can set a duration from 1 second to 28 days.
+
+```text
+/reactpunish punishment punishment:warn
+/reactpunish punishment punishment:timeout duration:15m
+/reactpunish punishment punishment:jail duration:1h
+```
+
+bored needs **Manage Messages** in the channel. Timeouts also require **Moderate Members**. Jail requires **Manage Roles** and a configured jail role that bored can assign.
+
+The rule skips bots, the server owner, staff, members at or above bored's highest role, and members protected by AntiNuke. Reaction-role emojis are exempt on their configured messages. To exempt a member, use `/noselfreact exempt member target:@vanity`. You can also exempt a role or channel.

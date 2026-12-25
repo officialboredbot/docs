@@ -1,98 +1,124 @@
 ---
 title: Panels and options
-description: Create panels, add ticket options, and resend public panel messages.
+description: Add buttons or a dropdown to route tickets to different teams.
 section: Server Configuration
 icon: rectangle-stack
 ---
 
-import { Steps, Step } from "fumadocs-ui/components/steps";
-import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+A **panel** is the message members see in `#support`. An **option** is one choice on that message. Use separate panels when you want different messages in different channels.
 
-Panels and options are the core of ticket configuration. A panel represents the shared public embed post, while options are individual buttons or dropdown choices members click to open private channels.
+If the server has no panels yet, start with [quick setup](/ticketing/setup).
 
 ## Resend a panel
 
-Members only see ticket choices on the **active** panel message. After modifying options, display mode, or embed copy, resend the panel so the public message reflects the latest configuration:
+Run `/ticket config` and select **Manage Ticket Panels**, **Manage Panels**, then **Support**. Choose **Preview** to check the panel privately. Its buttons are disabled.
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/ticket panel panel:<panel name> [channel:<channel>]
-```
-
-  </Tab>
-  <Tab>
+Choose **Edit** beside **Panel message**. To change where the panel goes, edit **Panel channel**. Use **Send Panel** or the command below when you're ready to post.
 
 ```text
-/ticket panel panel:Support channel:#tickets
+/ticket panel panel:Support channel:#support
 ```
 
-  </Tab>
-</Tabs>
-
-If you omit the channel option, bored sends the panel to its saved channel.
+Leave out `channel` to use the saved destination. bored posts the replacement before removing the old message. Changes to the message, button labels or dropdown update the existing panel as soon as you save them.
 
 ## Build a multi-option panel
 
-<Steps>
-  <Step title="Open the configurator">
-    Run `/ticket config` and choose **Manage Ticket Panels**.
-  </Step>
-  <Step title="Create or select a panel">
-    Select **Create Panel** or choose an existing panel from the menu.
-  </Step>
-  <Step title="Set the panel message">
-    Configure the shared embed layout, public channel, and whether options appear as **Buttons** or a **Dropdown Menu**.
-  </Step>
-  <Step title="Add ticket options">
-    Open **Ticket Options**, then **Add Option** for each ticket choice you want on that panel (e.g. `General Support`, `Billing`, `Staff Report`).
-  </Step>
-  <Step title="Configure options">
-    Configure specific button styles, categories, support roles, welcome embeds, claiming rules, and form modals.
-  </Step>
-  <Step title="Resend the panel">
-    Run `/ticket panel panel:Support channel:#tickets` to post the live controls.
-  </Step>
-</Steps>
+This example puts **Get help** and **Report a member** in a single dropdown.
+
+![The public panel offers Get help for command issues and Report a member for private reports to moderators.](/discord-ticket-menu.png)
+
+1. In **Support**, choose **Edit** beside **Ticket options**. Select the first option, then **Ticket Settings**. Set **Option name** to **General support** and **Support roles** to `@Support`.
+2. Under **Appearance**, use `Get help` as the label. Add `Commands, setup or server settings` as its dropdown description.
+3. In **Ticket options**, press **Add Option** and name it **Report a member**. Open that option’s **Ticket Settings** and set **Support roles** to your moderators. Use **Category** to choose where reports open.
+4. Next to **Option display**, press **Edit**. Select **Dropdown** and set **Dropdown Placeholder** to `What do you need help with?`.
+5. Return to the panel editor and press **Preview** to check both choices. Test them on the public panel in `#support`.
+
+A panel holds up to **25 options**, including disabled ones. Only enabled options appear. With **Buttons**, each enabled choice gets a separate button. If two labels match, bored uses option names to tell the buttons apart.
 
 ## Panel configuration sections
 
-| Section | Purpose |
+| Section | Use it for |
 | --- | --- |
-| **Ticket Settings** | Panel display name and maximum open tickets per user |
-| **Panel Message** | Shared embed script or Components V2 container, target channel, and button/dropdown mode |
-| **Ticket Options** | List, add, enable, disable, and customize ticket choices |
-| **Log Channel** | Optional channel override for where this panel's transcripts are recorded |
+| **Panel message** | [Edit the public message](/ticketing/customization#panel-message), choose a channel, preview or send it. |
+| **Ticket options** | Choose buttons or a dropdown, add options or turn one off. |
+| **Support roles** | Rename the panel, choose who can open and answer tickets or change the default channel name. |
+| **Ticket logs** | [Send close logs to a separate team](/ticketing/logs#choose-a-log-channel). |
 
 ## Option editor
 
-| Section | Purpose |
+Choose **Edit** beside **Ticket options**, then select **General support**. Here the team uses private threads in `#support` and gets a reminder after 15 minutes.
+
+![zorex edits General support. Thread Mode, ratings, a 15-minute reply alert and a two-hour inactivity reminder are on.](/discord-panel.png)
+
+| Section | Use it for |
 | --- | --- |
-| **Ticket Settings** | Option name, support roles, ping support toggle, allow opener close, channel naming format |
-| **Button** | Button label, emoji, and button style (green, blurple, gray, red) |
-| **Category** | Destination category where channels are opened |
-| **Claiming** | Allow claiming, and toggle **Claim Lock** |
-| **Welcome Message** | Initial greeting embed and close/claim action buttons inside the ticket |
-| **Forms** | Modal questions asked before the ticket opens |
+| **Ticket Settings** | Support roles, required roles, notifications, opening limits, close permissions, close DMs, channel names and hours. |
+| **Appearance** | Button label, emoji, color and dropdown description. |
+| **Category** | Where to create channels. This setting disappears in Thread Mode. |
+| **Claiming** | Manual claims, automatic claims and Claim Lock. |
+| **Welcome Message** | [Edit the greeting and controls](/ticketing/customization#welcome-messages) inside a ticket. |
+| **Forms** | [Ask questions](/ticketing/customization#forms) before the ticket opens. |
+
+Set **Open tickets per user** in each option’s **Ticket Settings**. Disabling an option hides it from the panel and keeps its settings.
+
+### Auto-claim on reply
+
+Under **Ticket options**, choose an option and open **Claiming**. Turn on **Claiming** and **Auto-claim on reply**. Auto-claim starts off for each option.
+
+The first staff reply claims the ticket. Saved replies count once Discord delivers them. Previews, commands, bots and the opener’s messages don’t count.
+
+Staff need permission to reply and either a support role for that option, the ticket admin role or **Manage Server**.
+
+Use `/ticket unclaim` to release the ticket. The next staff reply can claim it again. To keep claims manual, turn off **Auto-claim on reply**.
+
+For **Claim Lock** in a channel, give bored **Manage Roles** and move its role above the claimer and support roles. Private threads keep their existing permissions.
+
+### Support hours
+
+Leave **Support hours** blank to accept tickets at any time. This schedule covers weekdays and Saturday mornings.
+
+```text
+mon-fri 09:00-17:00; sat 10:00-14:00
+```
+
+Days can be `mon`, `mon-fri`, `weekdays`, `weekends`, `daily`, or a comma-separated list. A range can cross midnight, such as `fri 22:00-02:00`. Set **Time zone** to a name such as `Europe/London`.
+
+Under **Outside hours**, choose **Add note** to open the ticket and post the next opening time. Choose **Refuse new** to stop new tickets until then.
+
+### Ratings
+
+Press **Turn On Ratings** to ask the opener for a score and an optional comment by DM. [See the rating request and updated staff log](/ticketing/logs#ratings).
+
+### Thread Mode
+
+Thread Mode opens a **private thread** under a regular text channel. Discord forum posts are visible to everyone who can view the forum, so a forum channel can't host private tickets.
+
+In the option editor, press **Set Thread Channel** and choose a regular text channel. Then press **Turn On Thread Mode**. The change applies to new tickets. Turning it off keeps your choice for next time.
+
+Give bored **View Channel**, **Read Message History**, **Create Private Threads**, **Send Messages in Threads** and **Manage Threads** in the parent channel. The opener and participating staff need **View Channel** and **Send Messages in Threads**.
+
+bored invites the opener and up to 100 distinct support members. If the option has no support roles, bored uses the ticket admin role. Anyone with **Manage Threads** and access to the parent can see every private thread there. Claiming leaves access alone.
+
+bored reopens idle threads if the ticket is open and the thread is unlocked. Closing a ticket removes the opener and guests, posts staff controls, then locks and archives the thread.
+
+Reopening restores access for guests who can still see the parent channel. Notes, transcripts, ratings and logs work the same way as in channel tickets.
+
+### Staff reply alerts
+
+Press **Set Reply Alert** and enter a delay from `2m` to `30d`, or `off` to disable it. If the opener is still waiting after that delay, bored alerts the claimer. For unclaimed tickets, it alerts the option's support roles or the ticket admin role.
+
+Each message from the opener restarts the timer. A staff reply, including a delivered saved reply, stops it. Reopening clears pending alerts.
+
+Choose **Alert Once** for one reminder or **Repeat Alerts** to keep reminding staff at that interval.
+
+### Inactivity reminders
+
+Press **Set Inactivity Reminder** and enter a delay from `2m` to `30d`, or `off` to disable it. bored posts one reminder in the ticket without pinging anyone. Each new message from the opener starts a fresh timer.
 
 ## Forms shortcut
 
-Jump directly to the form builder for a panel:
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/ticket forms [panel:<panel name>]
-```
-
-  </Tab>
-  <Tab>
+Run the following command to pick an option on the Support panel and [add questions](/ticketing/customization#forms).
 
 ```text
 /ticket forms panel:Support
 ```
-
-  </Tab>
-</Tabs>

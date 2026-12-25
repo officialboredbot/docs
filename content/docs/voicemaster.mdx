@@ -1,324 +1,136 @@
 ---
 title: VoiceMaster
-description: Create temporary voice channels that members can manage themselves.
+description: Let members create their own voice channels and choose who can join.
 section: Server Configuration
 icon: speaker-wave
 ---
 
-import { Steps, Step } from "fumadocs-ui/components/steps";
-import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
-VoiceMaster automatically creates disposable, customizable temporary voice channels (Join to Create) when a member connects to the designated generator channel. Channel owners can manage their room via slash commands or the interactive interface panel in `#interface`.
+Connect to **Join to Create**. bored moves you into your own voice channel and deletes it when the last person leaves. Open the channel’s text chat or `#interface` to find the controls.
 
-<Callout type="info" title="Owner controls">
-Most day-to-day VoiceMaster management commands only work for the **current room owner**. If the owner disconnects, another active member in that channel can claim ownership with `/voicemaster claim`.
-</Callout>
+<PreviewSteps labels={["Controls", "Channel info"]}>
+<div>
+
+![The VoiceMaster panel with the Join to Create channel and two rows of controls.](/discord-voice.png)
+
+</div>
+<div>
+
+Choose **Info** to check who can join and how many spots are left. Only you see the reply.
+
+![The private Info reply shows zorex’s locked voice channel with three of five spots taken and a bitrate of 64 kbps.](/discord-voice-info.png)
+
+</div>
+</PreviewSteps>
 
 ## First-time setup
 
-<Steps>
-  <Step title="Run `/voicemaster setup`">
-    Launch the interactive setup wizard to generate the voice category layout.
+With **Manage Server**, run `/voicemaster setup`. Administrators can also choose `/setup system:voicemaster`.
 
-```text
-/voicemaster setup
-```
-  </Step>
-  <Step title="Choose your layout">
-    Select whether you want a public Join to Create channel, a private Join to Create channel, or both. bored automatically creates the required categories, interface channel, and generator channels.
-  </Step>
-  <Step title="Manage rooms">
-    Empty temporary voice channels are automatically pruned and deleted when all members leave.
-  </Step>
-</Steps>
+- **Public and private** creates two entry channels. Members who join **Private Join to Create** start with a locked voice channel.
+- **Public only** creates one entry channel. Choose **Public Voice Channels** or **Voicemaster** as the category for new voice channels.
 
-## Join to Create routing
-
-### Public Join to Create channel
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/voicemaster channel set channel:<voice channel>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster channel set channel:#Public Join to Create
-```
-
-  </Tab>
-</Tabs>
-
-### Private Join to Create channel
-
-<Tabs items={["Syntax", "Example", "Clear"]}>
-  <Tab>
-
-```text
-/voicemaster channel private [channel:<voice channel>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster channel private channel:#Private Join to Create
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster channel private
-```
-
-  </Tab>
-</Tabs>
-
-## Naming & defaults
-
-### Default channel configuration
-
-<Tabs items={["Name", "Bitrate", "Region", "Default Role", "Join Role"]}>
-  <Tab>
-
-```text
-/voicemaster default name name:<template>
-```
-
-Variables supported: `{user.display_name}`, `{user.name}`, `{user.id}`, `{guild.name}`. Default: `{user.display_name}'s vc`.
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster default bitrate bitrate:128
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster default region region:us-east
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster default role role:@Voice Access
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster join role role:@In Voice
-```
-
-  </Tab>
-</Tabs>
-
-## Announcements
-
-bored can broadcast an alert whenever a member creates a new temporary voice room.
-
-### Add announcement channel
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/voicemaster announce add channel:<channel> [message:<text>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster announce add channel:#voice-log message:{user.mention} created {channel.mention}
-```
-
-  </Tab>
-</Tabs>
-
-### Manage announcements
-
-<Tabs items={["List", "Remove", "Reset", "Test"]}>
-  <Tab>
-
-```text
-/voicemaster announce list
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster announce remove channel:#voice-log
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster announce reset
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster announce test
-```
-
-  </Tab>
-</Tabs>
+Join the new channel to try it. If bored can’t move you, check **Manage Channels** and **Move Members**. For locks and visibility, check **Manage Roles** too.
 
 ## Channel owner controls
 
-These commands can be run by the owner of an active temporary voice channel.
+To invite a friend, choose **Lock**, then run `/voicemaster permit member:@vanity`. You can also use `/voicemaster lock` and `/voicemaster unlock`. Members with explicit access can still join a locked channel.
 
-### Basic channel controls
+<Accordions>
+<Accordion title="Hide the channel or remove someone">
 
-<Tabs items={["Rename", "User Limit", "Bitrate", "Status"]}>
-  <Tab>
+- `/voicemaster ghost` hides the channel. **Reveal** or `/voicemaster unghost` brings it back without changing the lock.
+- **Disconnect** removes someone once. Use `/voicemaster reject member:@vanity` to disconnect them and block them from rejoining.
+- `/voicemaster permit member:@vanity` lets them see and join the channel again.
 
-```text
-/voicemaster rename name:<new name>
-```
+</Accordion>
+<Accordion title="Change the name, status or member limit">
 
-Has a 10-minute cooldown per room.
+- `/voicemaster rename name:Game night` changes the name once every 10 minutes.
+- `/voicemaster status status:One spot left` sets the voice channel status.
+- `/voicemaster limit limit:5` caps the channel at five. Choose **Increase** or **Decrease** for one spot at a time. Use `0` to remove the limit.
 
-  </Tab>
-  <Tab>
+</Accordion>
+<Accordion title="Adjust audio or change the region">
 
-```text
-/voicemaster limit limit:5
-```
+- `/voicemaster bitrate bitrate:64` sets the audio bitrate in kbps, up to the server’s limit.
+- `/voicemaster region region:us-east` changes only this voice channel. Choose `auto` to let Discord pick.
+- `/voicemaster music setting:on` turns off **Speak** for `@everyone`. Use `off` to restore the default.
 
-  </Tab>
-  <Tab>
+</Accordion>
+<Accordion title="Hand over the controls">
 
-```text
-/voicemaster bitrate bitrate:96
-```
+Run `/voicemaster transfer member:@vanity` while you’re both connected. If the owner leaves first, anyone still connected can choose **Claim** or run `/voicemaster claim`.
 
-  </Tab>
-  <Tab>
+</Accordion>
+<Accordion title="Move a member or assign a role">
 
-```text
-/voicemaster status status:Chilling & Gaming
-```
+With **Move Members**, use `/voicemaster drag member:@vanity` to bring someone over from another voice channel.
 
-  </Tab>
-</Tabs>
+With **Manage Roles**, the owner can use `/voicemaster role role:@In Voice` to assign a temporary role to people in this voice channel.
 
-### Privacy & Access
+</Accordion>
+</Accordions>
 
-<Tabs items={["Lock", "Unlock", "Ghost", "Unghost", "Permit", "Reject"]}>
-  <Tab>
+## Join to Create routing
 
-```text
-/voicemaster lock
-```
+To reuse existing voice channels, choose a different one for each entry point.
 
-Prevents unauthorized users from connecting.
+- `/voicemaster channel public channel:#Join to Create` creates unlocked channels.
+- `/voicemaster channel private channel:#Private Join to Create` creates locked channels. Leave out `channel` to clear the private entry point.
 
-  </Tab>
-  <Tab>
+<Accordions>
+<Accordion title="Choose where new voice channels appear">
 
-```text
-/voicemaster unlock
-```
+Use `/voicemaster category public category:Public Voice Channels` and `/voicemaster category private category:Private Voice Channels`. With both categories set, **Lock** moves the channel to the private category and **Unlock** moves it back. Run `/voicemaster category private` without a category to clear that setting.
 
-Opens the room to all server members.
+</Accordion>
+</Accordions>
 
-  </Tab>
-  <Tab>
+## Naming & defaults
 
-```text
-/voicemaster ghost
-```
+New channels use `{user.display_name}'s vc` by default. Try `/voicemaster default name name:Gaming with {user.display_name}` for **Gaming with zorex**.
 
-Hides the channel from members without access.
+<Accordions>
+<Accordion title="Name variables">
 
-  </Tab>
-  <Tab>
+Use up to 100 characters. Pick from `{user.display_name}`, `{user.name}`, `{user.global_name}`, `{user.id}`, `{user}`, `{guild.name}`, `{guild.id}` and `{guild.member_count}`.
 
-```text
-/voicemaster unghost
-```
+</Accordion>
+<Accordion title="Audio defaults">
 
-Makes the channel visible again.
+Set the bitrate with `/voicemaster default bitrate bitrate:64` and the region with `/voicemaster default region region:us-east`. Both apply to new voice channels.
 
-  </Tab>
-  <Tab>
+</Accordion>
+<Accordion title="Temporary roles">
 
-```text
-/voicemaster permit member:@member
-```
+- `/voicemaster join role role:@In Voice` gives members a role while they’re in any VoiceMaster channel.
+- `/voicemaster default role role:@Voice Access` sets the role for new channels. That role can see and join the channels, even when locked.
 
-Grants a specific user permission to join your locked room.
+Use a dedicated role below your highest role and bored’s. VoiceMaster skips roles with staff permissions. Members lose temporary roles when they leave.
 
-  </Tab>
-  <Tab>
+</Accordion>
+</Accordions>
 
-```text
-/voicemaster reject member:@member
-```
+## Announcements
 
-Disconnects and bans a specific user from your temporary room.
+Run `/voicemaster announce add channel:#voice-log`. Leave the message blank for the default, or enter `{user.mention} opened {channel.mention}`. This also announces private channels.
 
-  </Tab>
-</Tabs>
+<Accordions>
+<Accordion title="Test or remove an announcement">
 
-### Ownership controls
+Join a voice channel, then run `/voicemaster announce test`. This posts to the configured channels. Use `/voicemaster announce list` to check the destinations first.
 
-<Tabs items={["Claim", "Transfer"]}>
-  <Tab>
+Remove one with `/voicemaster announce remove channel:#voice-log` or clear them all with `/voicemaster announce reset`.
 
-```text
-/voicemaster claim
-```
-
-Claim ownership if the original channel creator disconnected.
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster transfer member:@member
-```
-
-Transfer channel ownership to another active participant.
-
-  </Tab>
-</Tabs>
+</Accordion>
+</Accordions>
 
 ## Reset & interface recovery
 
-<Tabs items={["Reset", "Resend interface"]}>
-  <Tab>
+If the panel is missing, run `/voicemaster sendinterface` to replace it in `#interface`. If the server panel was disabled, turn it back on with `/voicemaster default interface setting:on`.
 
-```text
-/voicemaster reset
-```
-
-Clears all VoiceMaster settings and category bindings.
-
-  </Tab>
-  <Tab>
-
-```text
-/voicemaster sendinterface
-```
-
-Reposts the interactive button interface message in `#interface`.
-
-  </Tab>
-</Tabs>
+<Callout type="warn" title="Before you reset">
+`/voicemaster reset` removes the interface and the configured Join to Create channels, including any you reused. It also clears VoiceMaster settings and stops tracking existing voice channels.
+</Callout>

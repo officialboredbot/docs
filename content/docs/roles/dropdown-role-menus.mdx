@@ -1,28 +1,56 @@
 ---
 title: Dropdown Role Menus
-description: Let members assign themselves roles from persistent dropdown menus on bored messages.
+description: Let members pick roles from a dropdown.
 section: Server Configuration
 icon: queue-list
 ---
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Dropdown Role Menus attach persistent select dropdowns to messages sent by bored. Members can pick multiple interests, notification pings, or choose one option from an exclusive set.
+In **Multiple** mode, selecting a role you already have removes it. Here, vanity swaps **Announcements** for **Events**.
 
-<Callout type="warning" title="Bot messages only">
-Role menus can only be attached to messages sent by **bored** (such as custom embed posts).
-</Callout>
+<PreviewSteps labels={["Menu", "Options", "Result"]}>
+
+![The Server notifications post shows the closed menu in #roles.](/discord-role-menu.png)
+
+![The open menu lists Announcements, Events and Movie night with a description for each.](/discord-role-menu-open.png)
+
+![bored privately confirms that vanity gained @Events and lost @Announcements.](/discord-role-menu-result.png)
+
+</PreviewSteps>
 
 ## Modes
 
-* **Multiple (`multiple`)**: Members can toggle multiple roles simultaneously. Selecting an assigned role unassigns it.
-* **Exclusive (`exclusive`)**: Members can only hold one role from the menu at a time. Selecting a new option strips the previous one.
+* **Multiple** (`multiple`) toggles each selected role. Roles you leave unselected stay as they were.
+* **Exclusive** (`exclusive`) lets you keep one role from the menu. Picking a new one replaces the previous one.
 
 ## Create a menu
 
-Creating a menu attaches the first role and initializes the dropdown component on the target message.
+You need **Manage Server** and **Manage Roles**. Create `@Announcements`, `@Events` and `@Movie night` below bored’s highest role.
 
-<Tabs items={["Syntax", "Example"]}>
+Choose a message bored sent without role buttons, or post this one with **Manage Messages**. Use **Copy Message Link** and paste your link in the commands below.
+
+<Tabs items={["First role", "Post in #roles", "Syntax"]}>
+  <Tab>
+
+```text
+/autorole rolemenu create message_link:https://discord.com/channels/1/2/3 role:@Announcements mode:multiple placeholder:Choose your notifications description:Server news and updates emoji:📣
+```
+
+  </Tab>
+  <Tab>
+
+Run `/embed create name:notifications` and paste this into **Message or Script**.
+
+```text
+{component}$v{container}$v{text: ### Server notifications}$v{text: Choose what you want to hear about. Select a role again to turn it off.}
+```
+
+```text
+/embed send channel_or_name:#roles embed_name:notifications
+```
+
+  </Tab>
   <Tab>
 
 ```text
@@ -30,20 +58,21 @@ Creating a menu attaches the first role and initializes the dropdown component o
 ```
 
   </Tab>
-  <Tab>
-
-```text
-/autorole rolemenu create message_link:https://discord.com/channels/1/2/3 role:@Announcements mode:multiple placeholder:Choose your notification roles
-```
-
-  </Tab>
 </Tabs>
 
 ## Add options to an existing menu
 
-Add additional role choices to an already initialized dropdown:
+Use `menu:1` for the first dropdown on this message. Leave `label` blank to show the role name.
 
-<Tabs items={["Syntax", "Example"]}>
+<Tabs items={["Example", "Syntax"]}>
+  <Tab>
+
+```text
+/autorole rolemenu add message_link:https://discord.com/channels/1/2/3 menu:1 role:@Events description:Game nights and community events emoji:🎉
+/autorole rolemenu add message_link:https://discord.com/channels/1/2/3 menu:1 role:@Movie night description:Film polls and watch parties emoji:🎬
+```
+
+  </Tab>
   <Tab>
 
 ```text
@@ -51,18 +80,11 @@ Add additional role choices to an already initialized dropdown:
 ```
 
   </Tab>
-  <Tab>
-
-```text
-/autorole rolemenu add message_link:https://discord.com/channels/1/2/3 menu:1 role:@Events label:Event Alerts description:Get pinged for server giveaways & events emoji:🎉
-```
-
-  </Tab>
 </Tabs>
 
 ## Edit menu settings
 
-Modify placeholder text, toggle between exclusive/multiple mode, or change max allowed selections:
+Change the prompt, the mode or how many roles members can select in one go.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -83,7 +105,7 @@ Modify placeholder text, toggle between exclusive/multiple mode, or change max a
 
 ## View & inspect menus
 
-Inspect the menu hierarchy, option indexes, and active configurations on a message:
+Check the menu and option numbers before removing a role.
 
 ```text
 /autorole rolemenu view message_link:https://discord.com/channels/1/2/3
@@ -98,7 +120,7 @@ Inspect the menu hierarchy, option indexes, and active configurations on a messa
 /autorole rolemenu remove message_link:https://discord.com/channels/1/2/3 menu:1 role_position:2
 ```
 
-Removes the 2nd role option from menu #1.
+This removes **Events**, the second option in the example.
 
   </Tab>
   <Tab>

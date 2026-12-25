@@ -1,6 +1,6 @@
 ---
 title: Auto Responders
-description: Create automatic replies and trigger-based role actions for matching messages.
+description: Reply or change roles when a message matches a trigger.
 section: Server Configuration
 icon: arrow-path-rounded-square
 ---
@@ -8,36 +8,45 @@ icon: arrow-path-rounded-square
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Auto Responders let bored watch for message triggers and automatically send a saved reply, assign roles, strip roles, or combine those actions together.
-
-By default, triggers use **strict match** (the full message must match exactly).
+An autoresponder can reply to a message, add or remove roles, or do both.
 
 ## Add an autoresponder
+
+By default, the whole message must match. Turn on `not_strict` to match a phrase anywhere in the message. An exact match wins, then the longest trigger allowed in that channel. For example, `good morning` takes priority over `morning`.
+
+For GIF replies, give bored **Attach Files** in the channel. If the upload fails, bored can send the link.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
 
 ```text
-/autoresponder add trigger:<text> response:<text or embed> [not_strict:<on or off>] [self_destruct:<seconds>] [delete_trigger:<on or off>] [reply:<on or off>] [ignore_command_check:<on or off>]
+/autoresponder add trigger:<text> [not_strict:<on or off>] [self_destruct:<seconds>] [delete_trigger:<on or off>] [reply:<on or off>] [ignore_command_check:<on or off>]
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/autoresponder add trigger:welc response:Welcome to the server! reply:on self_destruct:10
+/autoresponder add trigger:rules reply:on self_destruct:10
+Message or Script: You can find the server rules in #rules.
 ```
 
   </Tab>
 </Tabs>
 
+With `reply:on`, the answer links back to the member’s message. Here, bored deletes its reply after ten seconds.
+
+![vanity types rules. bored replies directly to vanity with the location of the server rules.](/discord-respond-result.png)
+
 ### Trigger options
 
-* **Loose match (`not_strict`)**: Matches anywhere inside a message rather than requiring the message to match the trigger word alone.
-* **Auto delete response (`self_destruct`)**: Deletes the bot's reply automatically after `6` to `60` seconds.
-* **Delete original trigger (`delete_trigger`)**: Deletes the member's message that tripped the autoresponder.
-* **Reply format (`reply`)**: Sends the response as a direct message reply instead of a standalone channel post.
-* **Ignore command check (`ignore_command_check`)**: Allows the trigger to fire even if the message begins with a bot command prefix.
+| Option | Effect |
+| --- | --- |
+| `not_strict:on` | Match part of a message. |
+| `self_destruct` | Delete the reply after 6 to 60 seconds. |
+| `delete_trigger:on` | Delete the member's original message. |
+| `reply:on` | Reply directly to the message in the same channel. |
+| `ignore_command_check:on` | Allow triggers in messages that start with a command prefix. |
 
 ## View triggers
 
@@ -57,6 +66,20 @@ By default, triggers use **strict match** (the full message must match exactly).
 
   </Tab>
 </Tabs>
+
+## Manage from one menu
+
+Open a menu that lists every trigger in the server:
+
+```text
+/autoresponder manage
+```
+
+* Pick a trigger from the dropdown, then press **View** to see its full response or **Remove** to delete it. Removing asks you to press **Confirm**.
+* Press **Add**, enter the trigger, then write the response in **Message or Script**. You can use `--reply` and `--not_strict` at the end of the response.
+* Only you can use the menu, and only you see its replies. It uses the same permission checks as the commands.
+
+![zorex selects a saved trigger that replies to the word rules.](/discord-respond.png)
 
 ## Remove or reset triggers
 
@@ -85,7 +108,7 @@ Restrict an autoresponder so it only triggers in specific channels or for member
   <Tab>
 
 ```text
-/autoresponder exclusive toggle trigger:welc [channel:#general] [role:@Member]
+/autoresponder exclusive toggle trigger:welc [channel:#chat] [role:@Member]
 ```
 
   </Tab>

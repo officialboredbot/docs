@@ -1,0 +1,69 @@
+---
+title: Close logs and transcripts
+description: Send transcripts to staff and collect ratings after a ticket closes.
+section: Server Configuration
+icon: document-text
+---
+
+When a ticket closes, bored sends staff a log with the transcript, response time and the names of everyone who helped.
+
+![The first staff log for ticket 0042 shows vanity, zorex, the reason, a four-minute first reply and the transcript button.](/discord-ticket-close-plain.png)
+
+## Choose a log channel
+
+Open `/ticket config` and choose **Ticket Settings**. Edit **Ticket logs** to select a staff channel such as `#ticket-logs`.
+
+To use a different channel for one panel, open **Manage Ticket Panels**, then **Manage Panels**. Pick the panel and edit **Ticket logs**. Clear the channel to use the server default.
+
+<Callout title="Keep transcripts private">
+Anyone with the link can read the conversation. Share it only with people who should have access. bored skips the staff log if the channel disappears or if `@everyone` or the configured member role can view it.
+</Callout>
+
+## Read a close log
+
+In `Ticket #0042 | Closed`, **Panel** shows the option the member chose, such as **General support**. **Category** shows where the ticket was before it closed. You can also see who opened, claimed and closed the ticket. Discord shows both times in your time zone.
+
+**Reason** appears when someone gives one. If the member leaves a rating, bored adds it to the same log.
+
+- **First reply** measures the time until a staff member answers. A claim alone doesn't count. **No staff reply** means the ticket closed before anyone answered. Older tickets without reply tracking leave this line out.
+- **Open for** measures time from the original opening to the latest close.
+- **View transcript** opens the conversation. [Private staff notes](/ticketing/commands#private-staff-notes) stay out of it.
+
+To correct a reason, use [`/ticket reason`](/ticketing/commands#update-close-reason). Use `42` for ticket `#0042`, even if someone renamed the channel.
+
+## What the opener receives
+
+![The DM names the server and ticket number and includes a View transcript button. The staff reason stays private.](/discord-ticket-dm.png)
+
+To turn this DM off, open the option in **Ticket options**, choose **Ticket Settings** and turn off **DM transcripts to the opener**. The option's setting takes priority over the server default.
+
+The opener gets the same transcript link. Staff notes, the close reason and rating details stay off the DM card. Anything written in the ticket itself can appear in the transcript.
+
+## Ratings
+
+Turn on **Ratings** for an option to send a separate request after the first close. This setting works independently of the transcript DM.
+
+The opener has seven days to choose a score. They can add a comment and credit the person who claimed or closed the ticket. Only the first submission counts.
+
+The rating appears on the original staff log. Staff can see averages in [ticket stats](/ticketing/commands#ticket-stats-and-lists).
+
+<PreviewSteps labels={["Member DM", "Staff log"]}>
+
+![vanity can choose a score from 1 to 5 for ticket 0042.](/discord-ticket-rating.png)
+
+![The original log now shows a five out of five rating for zorex and vanity's comment.](/discord-ticket-close.png)
+
+</PreviewSteps>
+
+## Reopening and deleting
+
+When you reopen a ticket and close it again, bored updates the existing log and DM with a new transcript link. Use **View transcript** on the latest version. A link copied before the ticket closed again can stop working.
+
+Deleting the ticket channel leaves the saved transcript available. Keep the original files if you need a permanent copy of an attachment. Large uploads and files that couldn't be archived may depend on the original Discord message.
+
+## If the log is missing
+
+1. Check **Ticket logs** on the panel first. A panel can send its logs somewhere other than the server default.
+2. Make sure bored has **View Channel**, **Read Message History** and **Send Messages** there. Check that regular members can't see the channel.
+3. For a rating or reason change, check the **original** log. Changing the destination doesn't move previous messages.
+4. If staff got the log but the opener didn't get a DM, check the option's DM setting and whether the opener accepts DMs from the server.
