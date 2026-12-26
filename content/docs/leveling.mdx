@@ -45,7 +45,13 @@ For raw counts, open the [message leaderboard](/message-tracking#leaderboard). F
 
 In `/levels config`, choose **Edit** beside **XP multiplier**, **Level-up messages** or **Leaderboard**. Use **Preview level-up message** to check the message privately.
 
+<PreviewSteps labels={["Settings", "Enable XP"]}>
+
 ![At 1.5x, each eligible message earns 22 to 37 XP before role bonuses. zorex checks reward roles and the level-up channel.](/discord-levels-config.png)
+
+![bored confirms that message leveling is on.](/discord-levels-enable-result.png)
+
+</PreviewSteps>
 
 ## XP rate & multipliers
 
@@ -70,9 +76,17 @@ Set how fast everyone earns XP:
   </Tab>
 </Tabs>
 
+<PreviewSteps labels={["Multiplier", "Confirmation"]}>
+
+![The XP multiplier form is set to 1.5.](/discord-levels-edit-rate.png)
+
+![bored confirms a 1.5 multiplier after /levels setrate.](/discord-levels-setrate-result.png)
+
+</PreviewSteps>
+
 ### Role XP multipliers
 
-Grant bonus XP multipliers to specific roles (e.g. Server Boosters, VIPs, or Patrons).
+Set a separate rate for a role. For example, give boosters double XP.
 
 <Tabs items={["Add/Set", "List", "Remove", "Reset"]}>
   <Tab>
@@ -81,7 +95,11 @@ Grant bonus XP multipliers to specific roles (e.g. Server Boosters, VIPs, or Pat
 /levels multiplier role role:<role> rate:<multiplier>
 ```
 
-Example: `/levels multiplier role role:@Booster rate:2.0`
+```text
+/levels multiplier role role:@Booster rate:2.0
+```
+
+![Members with the Booster role earn double XP.](/discord-levels-multiplier-role-result.png)
 
   </Tab>
   <Tab>
@@ -177,6 +195,8 @@ Control whether members accumulate all previous reward roles or only keep their 
   </Tab>
 </Tabs>
 
+![bored confirms that level rewards no longer stack.](/discord-levels-stackroles-result.png)
+
 ### Sync reward roles
 
 Re-evaluate and backfill reward roles for all server members:
@@ -262,8 +282,10 @@ Prevent XP gain in spam or bot channels:
 Use `/levels leaderboard` for a snapshot. To change the title, you need **Manage Server**. Choose a name up to 100 characters long.
 
 ```text
-/levels leaderboardrename text:Chat leaders
+/levels leaderboardrename text:Chat champions
 ```
+
+![The new leaderboard title is Chat champions.](/discord-levels-edit-title.png)
 
 ### Live updating crownboard
 

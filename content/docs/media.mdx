@@ -5,11 +5,39 @@ section: Miscellaneous
 icon: photo
 ---
 
-Attach a file in `attachment` or paste a public link in `url`. For captions and filters, you can also choose a member's avatar with `member`.
+## Edit a message attachment
+
+Right-click a message or press and hold it on mobile, then open **Apps**. If the server has bored, you don’t need to add it to your account.
+
+**Caption Media** adds up to 500 characters above or below the image. Choose a white or black background.
+
+<PreviewSteps labels={["Caption Media", "Result"]}>
+
+![The caption “bro said five minutes” goes at the bottom on a black background.](/discord-media-menu-caption.png)
+
+![A cat stares at the camera with “bro said five minutes” below the photo.](/discord-media-menu-caption-result.png)
+
+</PreviewSteps>
+
+**Edit Media** shows the effects that work with the file. If the message has several attachments, pick one by name.
+
+<PreviewSteps labels={["Photo", "Result", "Video", "Two files"]}>
+
+![Speech bubble is selected in Edit Media.](/discord-media-menu-photo.png)
+
+![A speech bubble points at the cat in the photo.](/discord-media-menu-speechbubble-result.png)
+
+![The video menu offers Reverse, Half speed, Double speed and Save the first frame.](/discord-media-menu-clip.png)
+
+![The second attachment, cat.mp4, is selected for Double speed.](/discord-media-menu-files.png)
+
+</PreviewSteps>
+
+bored posts the result in the same channel. Only you see it if the attachment is a spoiler or you can’t send messages or attach files there.
 
 ## Captions and meme templates
 
-Attach a photo to `/media caption`. Enter `you said one more game` in the form and choose **Submit**.
+Use `/media caption` with an attachment, a public link or a member’s avatar. Type the caption in the form and press **Submit**.
 
 <PreviewSteps labels={["Caption", "Result"]}>
 
@@ -46,32 +74,51 @@ For a smaller GIF, attach the clip to `/media gif` and try these settings.
 
 ## Visual filters and distortion
 
-<PreviewSteps labels={["Pixelate", "Grayscale"]}>
+Choose a filter to see how it changes the same photo.
+
+<PreviewSteps labels={["Pixelate", "Grayscale", "Blur", "Deep fry"]}>
+
 <div>
 
-Attach a photo to `/media pixelate strength:20`. Choose a block size from 2 to 64. Larger numbers hide more detail.
+`/media pixelate strength:20` groups pixels into blocks. Choose a size from 2 to 64.
 
-![The same cat photo with 20-pixel blocks.](/discord-media-pixelate.png)
+![The cat photo reduced to 20-pixel blocks.](/discord-media-pixelate.png)
 
 </div>
+
 <div>
 
-Attach the photo to `/media grayscale` to remove the color.
+`/media grayscale` removes the color.
 
 ![The cat photo in black and white.](/discord-media-grayscale.png)
 
 </div>
+
+<div>
+
+`/media blur strength:5` softens the image. Choose a strength from 1 to 20.
+
+![The same photo with the edges softened.](/discord-media-blur.png)
+
+</div>
+
+<div>
+
+`/media deepfry` boosts contrast and saturation.
+
+![The cat photo with stronger colors and contrast.](/discord-media-deepfry.png)
+
+</div>
+
 </PreviewSteps>
 
 Try these on an avatar or replace `member` with an attachment or link.
 
 | Command | What it does |
 | --- | --- |
-| `/media blur member:@vanity strength:5` | Blur the image. Choose a strength from 1 to 20. |
 | `/media bloom member:@zorex radius:10` | Add a glow. Adjust `brightness` and `sharpness` to change the effect. |
 | `/media invert member:@vanity` | Invert the colors. |
 | `/media magik member:@zorex` | Warp the image. |
-| `/media deepfry member:@vanity` | Exaggerate the colors and contrast. |
 
 ## Quote a message
 

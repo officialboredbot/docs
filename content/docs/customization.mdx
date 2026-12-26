@@ -13,7 +13,7 @@ Only the **server owner** and **AntiNuke admins** can make changes. The avatar, 
 
 ## Update avatar
 
-Paste an image link or upload a file.
+Use `/customize avatar` with a direct image link or upload a file.
 
 <Tabs items={["Syntax", "Example", "Upload"]}>
   <Tab>
@@ -26,7 +26,7 @@ Paste an image link or upload a file.
   <Tab>
 
 ```text
-/customize avatar url:https://cdn.example.com/avatar.png
+/customize avatar url:https://docs.bored.rest/logo/bored.png
 ```
 
   </Tab>
@@ -39,9 +39,11 @@ Paste an image link or upload a file.
   </Tab>
 </Tabs>
 
+![bored confirms the server avatar change and links to the new image.](/discord-customize-avatar.png)
+
 ## Update banner
 
-Upload a banner or paste a direct link to the image.
+Use `/customize banner` with an image link or upload a banner.
 
 <Tabs items={["Syntax", "Example", "Upload"]}>
   <Tab>
@@ -54,7 +56,7 @@ Upload a banner or paste a direct link to the image.
   <Tab>
 
 ```text
-/customize banner url:https://cdn.example.com/banner.png
+/customize banner url:https://docs.bored.rest/logo/banner.webp
 ```
 
   </Tab>
@@ -66,6 +68,8 @@ Upload a banner or paste a direct link to the image.
 
   </Tab>
 </Tabs>
+
+![bored links to the new server banner and suggests reloading Discord if the old one still appears.](/discord-customize-banner.png)
 
 ## Update bio
 
@@ -128,8 +132,10 @@ The last command resets only the name style. It keeps your nickname and profile 
 
 ## Reset
 
-This restores bored's default avatar, banner, bio, nickname and name style in your server. Wait for the avatar, banner and bio cooldowns to finish first. A reset starts all three six-hour cooldowns again.
+This restores bored's default avatar, banner, bio, nickname and name style in your server. Wait for the avatar, banner and bio cooldowns to finish first. Resetting the profile restarts all three.
 
 ```text
 /customize reset
 ```
+
+![bored confirms that the server profile is back to its defaults.](/discord-customize-reset.png)

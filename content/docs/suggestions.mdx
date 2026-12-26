@@ -42,7 +42,15 @@ Members’ ideas appear in `#suggestions` as soon as they submit the form. If yo
 
 In `/suggest config`, choose **Edit** beside **Channel**, **Staff review** or **Vote emojis**. Select the current **On** or **Off** button to change **Submissions**, **Voting** or **Discussion threads**.
 
+<PreviewSteps labels={["Settings", "Staff review", "Pause submissions"]}>
+
 ![Staff review suggestions in #idea-review. Approved ideas go to #suggestions with voting and a discussion thread.](/discord-suggest-config.png)
+
+![Choose a text channel for staff to review suggestions.](/discord-suggest-edit-staff.png)
+
+![Submissions is set to Off.](/discord-suggest-edit-submissions.png)
+
+</PreviewSteps>
 
 | Goal | Command |
 | --- | --- |
@@ -114,7 +122,13 @@ Members vote with ✅ or ❌ by default. Each member gets one vote per suggestio
 /suggest emoji upvote:👍 downvote:👎
 ```
 
+<PreviewSteps labels={["Vote emojis", "Threads"]}>
+
 ![The Vote emojis form uses thumbs up for an upvote and thumbs down for a downvote.](/discord-suggest-edit-votes.png)
+
+![Discussion threads are on for new suggestions.](/discord-suggest-edit-threads.png)
+
+</PreviewSteps>
 
 Run `/suggest votes enabled:Off` to stop adding reactions and counting votes. Existing reactions stay on the posts. Staff can still review and reply. Use `enabled:On` to resume voting.
 

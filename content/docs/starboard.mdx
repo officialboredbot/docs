@@ -66,7 +66,7 @@ Run `/starboard config` to see which emoji posts to each channel. Choose **Edit*
 
 ## Threshold
 
-Set the number of unique reactions required before bored reposts a message.
+Choose how many people need to react with the same emoji before bored reposts a message.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -86,6 +86,8 @@ Set the number of unique reactions required before bored reposts a message.
 </Tabs>
 
 The threshold must be at least `1`. Each emoji has its own count. A member who reacts with two watched emojis counts once toward each.
+
+![The threshold is three reactions per emoji.](/discord-starboard-edit-threshold.png)
 
 ## Emojis
 
@@ -145,7 +147,7 @@ This shows each emoji and its destination. `No channel` means reposts are paused
 
 ### Embed color
 
-Customize the accent bar color on starboard embeds.
+Use a hex color for the strip on the left of each post.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -163,6 +165,8 @@ Customize the accent bar color on starboard embeds.
 
   </Tab>
 </Tabs>
+
+![The post color is set to #ff3b30.](/discord-starboard-edit-color.png)
 
 ### Jump URL
 
@@ -252,7 +256,7 @@ When `publiconly` is on, bored only reposts messages from channels visible to `@
 
 ## Self star
 
-Control whether message authors can star their own messages.
+Turn **Self stars** off to leave the author’s own reaction out of the count.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -270,6 +274,8 @@ Control whether message authors can star their own messages.
 
   </Tab>
 </Tabs>
+
+![Self stars is off, so the author’s reaction does not count.](/discord-starboard-edit-self-stars.png)
 
 ## Ignore targets
 

@@ -9,7 +9,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 Connect to **Join to Create**. bored moves you into your own voice channel and deletes it when the last person leaves. Open the channel’s text chat or `#interface` to find the controls.
 
-<PreviewSteps labels={["Controls", "Channel info"]}>
+<PreviewSteps labels={["Controls", "Channel info", "Rename"]}>
 <div>
 
 ![The VoiceMaster panel with the Join to Create channel and two rows of controls.](/discord-voice.png)
@@ -22,6 +22,14 @@ Choose **Info** to check who can join and how many spots are left. Only you see 
 ![The private Info reply shows zorex’s locked voice channel with three of five spots taken and a bitrate of 64 kbps.](/discord-voice-info.png)
 
 </div>
+<div>
+
+Choose **Rename**, enter the channel name and press **Submit**.
+
+![The channel owner enters “movie night” in Rename Voice Channel.](/discord-voice-rename.png)
+
+</div>
+
 </PreviewSteps>
 
 ## First-time setup
@@ -55,7 +63,7 @@ To invite a friend, choose **Lock**, then run `/voicemaster permit member:@vanit
 </Accordion>
 <Accordion title="Change the name, status or member limit">
 
-- `/voicemaster rename name:Game night` changes the name once every 10 minutes.
+- Choose **Rename** or run `/voicemaster rename name:movie night`. You can change the name once every 10 minutes.
 - `/voicemaster status status:One spot left` sets the voice channel status.
 - `/voicemaster limit limit:5` caps the channel at five. Choose **Increase** or **Decrease** for one spot at a time. Use `0` to remove the limit.
 
