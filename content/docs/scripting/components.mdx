@@ -1,14 +1,14 @@
 ---
 title: Components
-description: Build Discord Components V2 messages with bored's component script format or raw JSON.
+description: Put buttons, photos and text in the same Discord message with Components V2.
 section: Resources
 icon: cube-transparent
 ---
 
-Use Components V2 when you want to put a button beside text, group photos or split a message into sections.
+Start with `{component}` and separate each part with `$v`. Run `/customize createembed` and paste the whole script into **Message or Script**.
 
 <Callout type="warning" title="Choose one format">
-Start with `{component}`. Put your text inside `{text: ...}` blocks. Adding plain text or `{embed}` to the same script will stop it from sending.
+Keep the text inside `{text: ...}` or `{section: ...}`. Mixing plain text or `{embed}` with components stops the message from sending.
 </Callout>
 
 ## Build an announcement
@@ -21,7 +21,7 @@ To put a block outside its container, choose **Remove container and keep blocks*
 
 ## Structure
 
-For movie night, post a link to the voice channel in chat. Run `/customize createembed` in the text channel and paste this into **Message or Script**. Replace `cinema` with the name or ID of your voice channel.
+To invite people to a stream, replace `cinema` with the name or ID of your voice channel.
 
 ```text
 {component}$v{container}$v{text: ### Movie night}$v{text: {user.mention} is streaming **Shrek 2**. We're still on the DVD menu.}$v{button: link && Open voice channel && cinema}
@@ -29,11 +29,11 @@ For movie night, post a link to the voice channel in chat. Run `/customize creat
 
 ![zorex posts a movie night announcement with a button that opens the cinema voice channel.](/discord-component.png)
 
-`{container}` groups the heading, text and button. `$v` separates each part. Here, `{user.mention}` shows who ran the command. Component messages display mentions without sending a ping.
+`{container}` keeps the heading, text and button together. `{user.mention}` shows who ran the command without pinging them.
 
 ## Containers
 
-Each `{container}` starts a new Discord container. Containers can use an accent color and can be marked as spoilers.
+Start a new group with `{container}`. Add a hex color for a stripe on the left or `spoiler` to hide the group until someone clicks it.
 
 ```text
 {container}
@@ -55,41 +55,35 @@ Use `none` when you want a spoiler container without an accent color. Starting a
 | `separator` | Adds spacing with an optional divider. | `{separator: large}` |
 | `button` | Adds a link button or stored-embed button. | `{button: green && Rules && embed:rules}` |
 
-The shorthand script currently supports the parameters listed above. Discord has additional component types, but bored does not expose select menus or file uploads through this shorthand.
+For a dropdown that gives members roles, use [role menus](/roles/dropdown-role-menus). The short script format doesn’t support menus or file uploads.
 
 ## Text displays
 
-Text displays support Discord markdown and bored variables.
+Use Discord markdown for headings, bold text and small print. You have **4,000 characters** across all text in the message, including the values bored fills in.
 
 ```text
-{component}$v{container}$v{text: ## Welcome to {guild.name}}$v{text: You are member **{guild.count}**.}
+{component}$v{container}$v{text: ### {guild.name} hit {guild.count_formatted} members}$v{text: how many of you are just here for the emojis}
 ```
 
-bored rejects the script when the rendered component layout exceeds a combined content length of **4,000 characters**.
+![The heading shows 3,402 members in bored above a question about the server emojis.](/discord-component-text.png)
 
 ## Show when a message was sent
 
-For a label like *Sent 5 minutes ago*, put `{date.utc_timestamp}` inside a Discord timestamp. Discord updates the label for each reader.
+Put `{date.utc_timestamp}` inside a Discord timestamp. Use `:R` for a countdown or elapsed time and `:f` for the date and time in each reader’s time zone.
 
 ```text
-{component}$v{container}$v{text: -# Sent <t:{date.utc_timestamp}:R>}
+{component}$v{container}$v{text: **Queue closed**}$v{text: -# Last updated <t:{date.utc_timestamp}:R>}
 ```
 
-Replace `:R` with `:f` for a local date and time.
+![The queue is closed. Discord shows that the message was last updated five minutes ago.](/discord-component-time.png)
 
 ## Sections
 
-A section places one text display beside either a thumbnail or a button.
+Put a thumbnail or a button to the right of the text. This button opens a [saved embed](#stored-embed-buttons) named `rules`.
 
-<Tabs items={["Thumbnail syntax", "Thumbnail example", "Button example"]}>
-  <Tab>
+<PreviewSteps labels={["Thumbnail", "Button"]}>
 
-```text
-{section: text && thumbnail URL && thumbnail description && spoiler}
-```
-
-  </Tab>
-  <Tab>
+<div>
 
 ```text
 {component}$v{container}$v{section: Welcome to {guild.name}, {user.mention}! && {user.display_avatar} && Profile picture && false}
@@ -97,8 +91,9 @@ A section places one text display beside either a thumbnail or a button.
 
 ![The welcome message places zorex's avatar beside the greeting.](/discord-component-thumbnail.png)
 
-  </Tab>
-  <Tab>
+</div>
+
+<div>
 
 ```text
 {component}$v{container}$v{section: Read the rules before chatting. && button && green && Open rules && embed:rules}
@@ -106,112 +101,73 @@ A section places one text display beside either a thumbnail or a button.
 
 ![A green Open rules button sits beside the reminder to read the rules.](/discord-component-section-button.png)
 
-  </Tab>
-</Tabs>
+</div>
 
-The thumbnail description and spoiler value are optional. The thumbnail must use a valid `http` or `https` URL.
+</PreviewSteps>
 
-For a button accessory, put the literal `button` after the section text, then use the same style, label, target, emoji, and enabled or disabled values accepted by a normal component button. Section buttons count toward the same unique interaction-target rules as action-row buttons.
+For a thumbnail, separate the text, image URL, description and spoiler setting with `&&`. Only the text and an `https://` or `http://` image URL are required.
+
+For a button, put `button` after the text, then the style, label and target. You can add an emoji and a state (`enabled` or `disabled`) at the end.
 
 ## Media galleries
 
-Consecutive `{media}` entries are grouped into one gallery. A gallery can contain up to **10** items; bored starts another gallery when more consecutive media entries are provided.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-{media: URL && description && spoiler}
-```
-
-  </Tab>
-  <Tab>
+Put `{media}` blocks next to each other to group up to **10 images**. If your server has an icon and a banner, try this pair.
 
 ```text
 {component}$v{container}$v{media: {guild.icon} && Server icon}$v{media: {guild.banner} && Server banner}
 ```
 
-  </Tab>
-</Tabs>
+![The server icon and banner appear side by side in one gallery.](/discord-component-gallery.png)
 
-The description and spoiler value are optional. Starting a button, text display, section, separator, or new container closes the current gallery.
+For your own images, use `{media: URL && description && spoiler}`. Only the URL is required. A different block or an eleventh image starts a new group.
 
 ## Separators
 
-Separators add vertical spacing between components.
+Use `{separator}` for a thin line between sections. Add `large` for more space, or `hidden` to keep the gap without the line.
 
 ```text
-{separator}
-{separator: small}
-{separator: large}
-{separator: hidden}
+{component}$v{container}$v{text: **Round 1**
+vanity vs. arz}$v{separator}$v{text: **Round 2**
+zorex vs. mime}
 ```
 
-`small` is the default spacing. Use `hidden`, `false`, or `off` to keep the spacing without drawing a divider.
+![A thin divider separates the two matchups for round one and round two.](/discord-component-rounds.png)
+
+`small` is the default spacing. `false` and `off` also hide the line.
 
 ## Buttons
 
-Consecutive buttons share action rows. Each row can contain up to **5** buttons; bored starts another row after the fifth button.
+Up to **five buttons** fit on one row. The sixth starts a new row.
 
 ### Link buttons
 
-The URL-first form is the shortest way to create a link button.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+For a website, put the URL before the label. For a Discord channel, use `link`, the label and the channel name or ID.
 
 ```text
-{button: URL && label && emoji && enabled or disabled}
+{component}$v{container}$v{text: **Need a hand?**}$v{button: https://docs.bored.rest && Documentation}$v{button: link && Support && support}
 ```
 
-  </Tab>
-  <Tab>
+![Documentation opens the docs and Support jumps to the support channel. Both buttons show the link icon.](/discord-component-links.png)
 
-```text
-{button: https://bored.rest && Open bored && enabled}
-```
+For `#support`, type `support` without the `#`. A channel mention also works. If two channels share a name, use the ID.
 
-  </Tab>
-</Tabs>
-
-The emoji and state are optional. Button labels can contain up to **80 characters**, and link URLs can contain up to **512 characters**.
-
-For a channel link, use a channel ID, a Discord mention or the exact channel name. For `#rules`, type `rules` without the `#`. Use the ID if two channels have the same name.
-
-```text
-{button: link && Read the rules && rules && enabled}
-```
+Labels can be up to **80 characters** and URLs up to **512**. To add an emoji or turn a button off, use `{button: URL && label && emoji && disabled}`.
 
 ### Stored-embed buttons
 
-Non-link buttons can open a stored embed when clicked.
-
-<Tabs items={["Public response", "Private response"]}>
-  <Tab>
+Use `embed:rules` to send the saved embed named `rules` in the channel. With `ephemeral:rules`, only the person who clicks sees it. `public:` and `private:` also work.
 
 ```text
-{button: green && Rules && embed:rules && enabled}
+{component}$v{container}$v{text: **Playing tonight?**}$v{button: green && Match rules && ephemeral:rules}$v{button: gray && Post schedule && embed:schedule}
 ```
 
-  </Tab>
-  <Tab>
+![Match rules opens a private reply. Post schedule sends the saved schedule to the channel.](/discord-component-stored.png)
+
+Choose `blurple`, `green`, `gray` (or `grey`) or `red`. Buttons in the same message need different targets, including buttons beside text.
 
 ```text
-{button: blurple && Help && ephemeral:help && enabled}
+{button: red && Sign-ups closed && embed:signups && disabled}
 ```
-
-  </Tab>
-</Tabs>
-
-`embed:<name>` sends the stored embed publicly. `ephemeral:<name>` sends it privately to the member who clicked. The aliases `public:<name>` and `private:<name>` are accepted too.
-
-Button styles are `blurple`, `green`, `gray` or `grey`, `red`, and `link`. An optional emoji goes after the target and before the enabled or disabled state.
-
-```text
-{button: red && Disabled action && embed:archive && disabled}
-```
-
-Buttons on the same message must have unique interaction targets. bored rejects the script when two buttons produce the same custom ID.
 
 ## Multiple containers
 
@@ -223,7 +179,7 @@ Repeat `{container}` to create another visual group in the same message.
 
 ![The first container welcomes members to bored. The second groups the Website and Support buttons.](/discord-component-containers.png)
 
-Discord allows up to **40 total components** in a Components V2 message. Containers can hold text displays, sections, media galleries, separators, and button action rows.
+Discord counts containers and their contents toward the **40 components** allowed per message.
 
 ## Raw JSON
 
@@ -257,8 +213,6 @@ When bored detects Components V2 JSON, it discards legacy `content` and `embeds`
 
 Components V2 messages won’t ping users, roles, `@everyone`, `@here` or the person you reply to. This also applies to imported JSON with `allowed_mentions`.
 
-The builder supports containers, text, sections with a thumbnail or button, galleries of up to 10 items, separators and button rows.
-
 If the builder can’t preserve a layout, it won’t import it. File components need the original uploads, so you can’t use them in standalone scripts or builder imports.
 
 ## Full example
@@ -269,4 +223,4 @@ For a support card, replace `support` and `changelogs` with your channel names. 
 {component}$v{container}$v{text: ### {guild.name} support}$v{text: If a command fails, include the command name and a screenshot in your ticket.}$v{button: link && Support && support}$v{button: link && Changelogs && changelogs}
 ```
 
-To let members pick roles from a dropdown, use [role menus](/roles/dropdown-role-menus).
+![The bored support card asks for a command and screenshot, with buttons for Support and Changelogs.](/discord-component-support.png)

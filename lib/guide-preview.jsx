@@ -143,6 +143,7 @@ function PreviewDialog({ anchorId, src, alt, onClose, steps }) {
   const viewport = useRef(null);
   const image = useRef(null);
   const drag = useRef(null);
+  const swipe = useRef(null);
   const [scale, setScale] = useState(1);
   const [size, setSize] = useState(null);
 
@@ -178,6 +179,18 @@ function PreviewDialog({ anchorId, src, alt, onClose, steps }) {
     drag.current = null;
     viewport.current.scrollTo(0, 0);
     steps.open(next);
+  }
+
+  function endSwipe(event) {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start || !steps || scale !== 1 || event.touches.length) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > 2 * Math.abs(dy)) {
+      move(dx < 0 ? 1 : -1);
+    }
   }
 
   function shortcut(event) {
@@ -216,7 +229,21 @@ function PreviewDialog({ anchorId, src, alt, onClose, steps }) {
         {anchorId && <ExampleLink key={anchorId} anchorId={anchorId} />}
         <button aria-label="Close preview" title="Close (Esc)" onClick={onClose} autoFocus><FiX /></button>
       </div>
-      <div ref={viewport} className="preview-window" tabIndex={0} role="region" aria-label="Image">
+      <div
+        ref={viewport}
+        className="preview-window"
+        tabIndex={0}
+        role="region"
+        aria-label="Image"
+        data-fit={scale === 1 || undefined}
+        onTouchStart={event => {
+          const touch = event.touches[0];
+          swipe.current = steps && scale === 1 && event.touches.length === 1
+            ? { x: touch.clientX, y: touch.clientY } : null;
+        }}
+        onTouchCancel={() => { swipe.current = null; }}
+        onTouchEnd={endSwipe}
+      >
         <div className="preview-canvas" style={{ ...size, "--zoom": scale }}>
           <img
             key={src}

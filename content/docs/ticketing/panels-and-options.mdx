@@ -83,15 +83,35 @@ For **Claim Lock** in a channel, give bored **Manage Roles** and move its role a
 
 ### Support hours
 
-Leave **Support hours** blank to accept tickets at any time. This schedule covers weekdays and Saturday mornings.
+In **Ticket Settings**, edit **Support hours** and **Time zone**. This team answers tickets on weekdays from 9 am to 5 pm and on Saturdays from 10 am to 2 pm, London time.
+
+<PreviewSteps labels={["Weekly schedule", "Time zone"]}>
+
+<div>
 
 ```text
 mon-fri 09:00-17:00; sat 10:00-14:00
 ```
 
-Days can be `mon`, `mon-fri`, `weekdays`, `weekends`, `daily`, or a comma-separated list. A range can cross midnight, such as `fri 22:00-02:00`. Set **Time zone** to a name such as `Europe/London`.
+![Support hours cover weekdays and a shorter shift on Saturday.](/discord-ticket-hours.png)
 
-Under **Outside hours**, choose **Add note** to open the ticket and post the next opening time. Choose **Refuse new** to stop new tickets until then.
+</div>
+
+<div>
+
+```text
+Europe/London
+```
+
+![The Support Time Zone form uses Europe/London.](/discord-ticket-time-zone.png)
+
+</div>
+
+</PreviewSteps>
+
+Use `weekdays`, `weekends`, `daily` or a list like `mon,wed,fri`. A shift can cross midnight, as in `fri 22:00-02:00`. Enter `off` in **Weekly schedule** to accept tickets at any time.
+
+Under **Outside hours**, choose **Add a note** to open the ticket and show when staff return. **Refuse new tickets** keeps the option closed until then.
 
 ### Ratings
 
@@ -113,19 +133,27 @@ Reopening restores access for guests who can still see the parent channel. Notes
 
 ### Staff reply alerts
 
-Press **Set Reply Alert** and enter a delay from `2m` to `30d`, or `off` to disable it. If the opener is still waiting after that delay, bored alerts the claimer. For unclaimed tickets, it alerts the option's support roles or the ticket admin role.
+Choose **Set Reply Alert** and enter `15m` to alert staff if the opener waits 15 minutes for a reply.
 
-Each message from the opener restarts the timer. A staff reply, including a delivered saved reply, stops it. Reopening clears pending alerts.
+![The Staff Reply Alert form has a 15-minute delay.](/discord-ticket-reply-delay.png)
 
-Choose **Alert Once** for one reminder or **Repeat Alerts** to keep reminding staff at that interval.
+bored alerts the person who claimed the ticket. For unclaimed tickets it alerts the option’s support roles, or the ticket admin role if you haven’t set any.
+
+- Each message from the opener restarts the timer. A staff reply, including a saved reply, stops it.
+- Choose **Alert Once** for one reminder or **Repeat Alerts** to keep reminding staff at that interval.
+- Reopening a ticket clears pending alerts.
 
 ### Inactivity reminders
 
-Press **Set Inactivity Reminder** and enter a delay from `2m` to `30d`, or `off` to disable it. bored posts one reminder in the ticket without pinging anyone. Each new message from the opener starts a fresh timer.
+Choose **Set Inactivity Reminder** and enter `2h` for a reminder in the ticket after two hours. It appears once and doesn’t ping anyone. A new message from the opener starts a fresh timer.
+
+![The Inactivity Reminder form has a two-hour delay.](/discord-ticket-inactivity.png)
+
+Both timers accept delays from `2m` to `30d`. Enter `off` in either form to turn off that timer.
 
 ## Forms shortcut
 
-Run the following command to pick an option on the Support panel and [add questions](/ticketing/customization#forms).
+Pick an option on the Support panel to [add questions](/ticketing/customization#forms).
 
 ```text
 /ticket forms panel:Support

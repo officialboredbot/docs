@@ -11,8 +11,6 @@ import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
 Use `/filter` to block links, invites, spam or specific words. You can apply a rule to the whole server or just the channels you choose.
 
-`filter links` and `filter invites` default to **on** across all channels.
-
 ## How it works
 
 - **Discord AutoMod** can block links, invites, words and regex matches before a message appears in chat.
@@ -48,75 +46,41 @@ bored adds blocked phrases to Discord's AutoMod keyword rule. Discord stops matc
 
 ### Add or remove keywords
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/filter add word:<keyword>
-/filter remove word:<keyword>
-```
-
-  </Tab>
-  <Tab>
+Block `free nitro` in new messages. Use `/filter remove word:free nitro` to allow the phrase again.
 
 ```text
 /filter add word:free nitro
-/filter remove word:free nitro
 ```
-
-  </Tab>
-</Tabs>
 
 ### List and reset keywords
 
 ```text
 /filter list
-/filter reset
 ```
 
 ![The word filter blocks the phrases fake nitro and free nitro.](/discord-filter-list.png)
 
+`/filter reset` clears the entire word list.
+
 ### Word whitelist
 
-The word filter skips words on this list.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/filter whitelist [word:<word>] [view_list:<true or false>]
-```
-
-  </Tab>
-  <Tab>
+Add words or phrases that the word filter should skip. Run the same command again to remove a word.
 
 ```text
 /filter whitelist word:bored.rest
+/filter whitelist word:docs.bored.rest
+/filter whitelist view_list:true
 ```
 
-  </Tab>
-</Tabs>
+![The word filter allows bored.rest and docs.bored.rest.](/discord-filter-allowed.png)
 
 ### Regex patterns
 
-Add a regular expression to match a pattern in Discord AutoMod.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/filter regex [pattern:<regex>] [view_list:<true or false>]
-```
-
-  </Tab>
-  <Tab>
+This pattern matches “free nitro” with any capitalization and one or more spaces between the words.
 
 ```text
 /filter regex pattern:(?i)free\s+nitro
 ```
-
-  </Tab>
-</Tabs>
 
 ## Link & invite filters
 
@@ -125,11 +89,11 @@ Add a regular expression to match a pattern in Discord AutoMod.
 To keep invites out of every channel except `#partners`, turn on the server filter first. Then add an exception for that channel.
 
 ```text
-/filter invites set setting:on all_channels:on
+/filter invites set setting:on all_channels:true
 /filter invites set setting:off channel:#partners
 ```
 
-Use `/filter invites set setting:on channel:#partners` to remove the exception. The other channels keep their settings. Use `/filter invites set setting:off all_channels:on` only when you want to turn off invite filtering across the server.
+Use `/filter invites set setting:on channel:#partners` to remove the exception. The other channels keep their settings. Use `/filter invites set setting:off all_channels:true` only when you want to turn off invite filtering across the server.
 
 ### Links filter
 
@@ -325,37 +289,26 @@ This filter deletes a message as soon as someone edits it.
 
 ## Exemptions
 
-Choose the roles, channels, categories or members each filter should skip.
+Choose who can bypass the word filter. To exclude a channel or category instead, use `channel` or `category`. Run a toggle again to remove the exception.
 
 ```text
-/filter exempt toggle [channel:<channel>] [role:<role>] [member:<user>]
+/filter exempt toggle role:@Moderators
+/filter exempt toggle member:@vanity
 /filter exempt list
 ```
 
+![The word filter skips the Moderators role and vanity.](/discord-filter-exemptions.png)
+
 ## Snipe safety
 
-Hide deleted invites, links or blocked words from `/snipe` and `/reaction editsnipe`.
-
-<Tabs items={["Syntax", "Example", "List"]}>
-  <Tab>
+Hide links and invites from `/snipe` and `/reaction editsnipe`. This leaves messages in chat alone.
 
 ```text
-/filter snipe [kind:<invites|links|word|images|files>] [view_list:<true or false>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
+/filter snipe kind:links
 /filter snipe kind:invites
-```
-
-  </Tab>
-  <Tab>
-
-```text
 /filter snipe view_list:true
 ```
 
-  </Tab>
-</Tabs>
+![The snipe filters hide invites and links.](/discord-filter-snipe.png)
+
+Run the command with the same `kind` again to show it. You can also filter `word`, `images`, `files` and `music`.

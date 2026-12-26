@@ -1,166 +1,101 @@
 ---
 title: Pagination
-description: Turn an existing bored embed into a persistent, reaction-controlled set of pages.
+description: Turn a message into pages that members can flip through with reactions.
 section: Resources
 icon: arrows-right-left
 ---
 
-Put the schedule on the first page and the rules on the second. Members can flip between them with reactions. Going back from the first page opens the last one.
+Keep a tournament schedule, match rules and finals in one message. Members use the arrow reactions to turn pages. Going back from the first page opens the last one.
 
-You need **Manage Messages** to configure pagination. bored needs permissions to add and manage reactions in the target channel.
+<PreviewSteps labels={["Schedule", "Match rules", "Finals"]}>
+
+![The first page shows Saturday’s check-in time and the first match, with two arrow reactions below.](/discord-pagination-schedule.png)
+
+![The second page shows the match rules with left and right arrow reactions below.](/discord-pagination-rules.png)
+
+![The Finals embed shows Page 3 of 3 in the footer.](/discord-pagination-finals.png)
+
+</PreviewSteps>
 
 ## Set up pagination
 
+You need **Manage Messages**. bored needs permission to add and manage reactions in the channel.
+
 <Steps>
-  <Step title="Send the base embed">
+  <Step title="Post the schedule">
     Run `/customize createembed` and paste this into **Message or Script**.
 
 ```text
 {embed}$v{title: 2v2 schedule}$v{description: Check in by 7 PM UTC on Saturday. First match at 7:30.}
 ```
   </Step>
-  <Step title="Enable pagination">
-    Right-click the message bored sent and choose **Copy Message Link**. On mobile, press and hold the message.
-
-    <Tabs items={["Syntax", "Example"]}>
-      <Tab>
+  <Step title="Copy the message link">
+    Right-click the message bored sent or press and hold it on mobile. Select **Copy Message Link** and paste it into `message_link`.
 
 ```text
 /pagination set message_link:<message_link>
 ```
 
-      </Tab>
-      <Tab>
-
-```text
-/pagination set message_link:https://discord.com/channels/123456789012345678/234567890123456789/345678901234567890
-```
-
-      </Tab>
-    </Tabs>
-
-    bored registers the current message content as page 1 and attaches navigation reactions.
+    The schedule becomes page 1. bored adds the two arrow reactions.
   </Step>
-  <Step title="Add pages">
-    Pick the message link, then paste your embed script or Discord JSON in **Message or Script**.
-
-    <Tabs items={["Syntax", "Example"]}>
-      <Tab>
+  <Step title="Add the match rules">
+    Use the same link for each new page.
 
 ```text
 /pagination add message_link:<message_link>
 ```
 
-      </Tab>
-      <Tab>
+    Paste the rules into **Message or Script** and submit the form.
 
 ```text
-/pagination add message_link:https://discord.com/channels/123456789012345678/234567890123456789/345678901234567890
-Message or Script: {embed}$v{title: Match rules}$v{description: Best of three. Both teams must confirm the score before the next round.}
+{embed}$v{title: Match rules}$v{description: Best of three. Both teams must confirm the score before the next round.}
 ```
-
-      </Tab>
-    </Tabs>
-
-    Repeat for any number of subsequent pages.
   </Step>
 </Steps>
 
-![The second page shows the match rules with left and right arrow reactions below.](/discord-pagination-rules.png)
-
 ## Page variables
 
-bored updates these numbers each time someone turns a page.
-
-| Variable | Value |
-| --- | --- |
-| `{page.current}` | Current page number being displayed. |
-| `{page.total}` | Total number of saved pages in the collection. |
+Run `/pagination add` again for the finals. Put `{page.current}` and `{page.total}` in the footer to show **Page 3 of 3**. bored updates both numbers as members turn pages.
 
 ```text
 {embed}$v{title: Finals}$v{description: The final is best of five.}$v{footer: Page {page.current} of {page.total}}
 ```
 
-![The Finals embed shows Page 3 of 3 in the footer.](/discord-pagination-finals.png)
-
-All standard [Scripting Variables](/scripting/variables) are also supported.
+[See the finals page](#example-pagination-finals) or add [other variables](/scripting/variables).
 
 ## Restrict access
 
-Choose a member or role in the `member` field to limit who can turn pages. Leave `member` blank to let everyone turn pages again.
-
-<Tabs items={["Restrict to role", "Restrict to user", "Clear restriction"]}>
-  <Tab>
+Choose who can turn the pages. Set `member` to a role or a member. Leave it blank to let everyone turn pages again.
 
 ```text
 /pagination restrict message:<message_link> member:@VIP
-```
-
-  </Tab>
-  <Tab>
-
-```text
 /pagination restrict message:<message_link> member:@vanity
-```
-
-  </Tab>
-  <Tab>
-
-```text
 /pagination restrict message:<message_link>
 ```
 
-  </Tab>
-</Tabs>
-
 ## Manage pages
 
-<Tabs items={["Update page", "Remove page", "Restore reactions"]}>
-  <Tab>
+To edit the rules, use page `2`. To remove the finals, use page `3`. If someone clears the arrow reactions, restore them with `/pagination restorereactions`.
 
 ```text
-/pagination update message_link:<message_link> id:<number>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/pagination remove message_link:<message_link> id:<number>
-```
-
-  </Tab>
-  <Tab>
-
-```text
+/pagination update message_link:<message_link> id:2
+/pagination remove message_link:<message_link> id:3
 /pagination restorereactions message_link:<message_link>
 ```
 
-  </Tab>
-</Tabs>
-
 ## Overview and cleanup
 
-<Tabs items={["List", "Delete message pagination", "Reset all"]}>
-  <Tab>
+Find the original message with `/pagination list`. Select its ID to jump to it.
 
 ```text
 /pagination list
 ```
 
-  </Tab>
-  <Tab>
+![The tournament message in #chat is on page 2 of 3. Its ID links back to the message.](/discord-pagination-list.png)
+
+`/pagination delete` removes pagination from one message. `/pagination reset` clears pagination across the server.
 
 ```text
 /pagination delete message_link:<message_link>
-```
-
-  </Tab>
-  <Tab>
-
-```text
 /pagination reset
 ```
-
-  </Tab>
-</Tabs>
