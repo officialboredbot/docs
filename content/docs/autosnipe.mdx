@@ -1,17 +1,17 @@
 ---
 title: Autosnipe
-description: Log deleted messages, edits and removed reactions in the channels you choose.
+description: Show deleted messages, edits and removed reactions in the channel where they happened.
 section: Miscellaneous
 icon: archive-box-arrow-down
 ---
 
-When someone deletes or edits a message or removes a reaction, bored can post a copy in a log channel. For a one-time lookup, use the [manual commands](#manual-snipe-commands).
+With **Manage Messages**, you can have bored repost a deleted message, show an edit or flag a removed reaction in the same channel. For a one-time lookup, use the [manual commands](#manual-snipe-commands).
 
 Choose **one channel per event type** in each server. Picking a new channel replaces the old one. bored skips anything you exclude with [`/filter snipe`](/filter#snipe-safety).
 
 ## Enable an event type
 
-For example, `/autosnipe delete channel:#logs setting:on` sends deleted messages to `#logs`.
+If you enable deleted messages in `#chat`, bored reposts messages deleted in `#chat`. Messages deleted elsewhere stay out of it.
 
 <Tabs items={["Deleted", "Edited", "Reaction", "Example"]}>
   <Tab>
@@ -38,15 +38,17 @@ For example, `/autosnipe delete channel:#logs setting:on` sends deleted messages
   <Tab>
 
 ```text
-/autosnipe delete channel:#logs setting:on
+/autosnipe delete channel:#chat setting:on
 ```
 
   </Tab>
 </Tabs>
 
+![bored automatically reposts a deleted message from vanity in #chat.](/discord-autosnipe-automatic.png)
+
 ## Enable all events
 
-Send all three kinds of updates to the same channel.
+Use `/autosnipe all` to watch for all three events in one channel.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -67,7 +69,7 @@ Send all three kinds of updates to the same channel.
 
 ## View configuration
 
-Check which channel gets each type of update.
+Check which channel bored watches for each event.
 
 <Tabs items={["Config", "List"]}>
   <Tab>
@@ -86,11 +88,11 @@ Check which channel gets each type of update.
   </Tab>
 </Tabs>
 
-![Deleted and edited messages go to #logs. Removed reactions go to #reactions.](/discord-autosnipe-config.png)
+![bored watches for deletions and edits in #logs and removed reactions in #reactions.](/discord-autosnipe-config.png)
 
 ## Manual snipe commands
 
-Use `/snipe` for a deleted message, `/reaction editsnipe` for an edit or `/reaction reactionsnipe` for a removed reaction.
+Run the command in the channel where it happened. Messages and edits stay available for up to two hours. Removed reactions expire after five minutes.
 
 <Tabs items={["Deleted", "Edited", "Reactions", "Clear"]}>
   <Tab>
@@ -123,11 +125,23 @@ Use `/snipe` for a deleted message, `/reaction editsnipe` for an edit or `/react
   </Tab>
 </Tabs>
 
-![vanity edited “hell” to “hello”.](/discord-autosnipe-edit.png)
+Leave `index` blank for the latest result. To see the previous deleted message, run `/snipe index:2`.
+
+<PreviewSteps labels={["Deleted", "Edited", "Reaction"]}>
+
+![The second most recent deleted message is vanity asking when game night starts.](/discord-autosnipe-deleted.png)
+
+![vanity corrected "hell" to "hello".](/discord-autosnipe-edit.png)
+
+![vanity removed a star reaction. The jump link opens the original message.](/discord-autosnipe-reaction.png)
+
+</PreviewSteps>
+
+You need **Manage Messages** to clear the results with `/reaction clearsnipe`.
 
 ## Reset autosnipe
 
-Choose a channel to stop logging there, or leave it blank to reset the whole server.
+Choose a channel to stop automatic replies there. Leave it blank to turn off Autosnipe across the server.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>

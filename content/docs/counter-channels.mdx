@@ -52,22 +52,35 @@ Discord limits how often a channel can be renamed. A change can take several min
 
 ## Supported metrics
 
-Available metrics for `metric`:
-- `members` - Total guild members
+Choose what you want the channel name to show.
+
+- `members` - Everyone in the server, including bots
 - `users_only` - Human members only
 - `bots_only` - Bot accounts only
 - `pending_members` - Members pending membership screening
-- `all_channels` - Total guild channels
+- `all_channels` - All server channels
 - `text_channels` - Text channels
 - `voice_channels` - Voice channels
 - `categories` - Category channels
 - `announcement_channels` - Announcement channels
 - `staging_channels` - Stage channels
 - `boosts` - Current server boost count
-- `booster_count` - Distinct server booster member count
-- `<timestamp>` - Unix epoch timestamp (renders a live countdown)
+- `booster_count` - Members boosting the server, counted once each
+- `<timestamp>` - Unix timestamp in seconds for a countdown
 
 Both `/counter add` and `/counter role` support `voice`, `text`, `category`, `announce` and `stage` channels.
+
+## Count down to an event
+
+Put the event time in `metric` as a Unix timestamp in seconds. This example counts down to January 1, 2027 at midnight UTC.
+
+```text
+/counter add metric:1798761600 channel_type:voice
+```
+
+![The countdown voice channel shows 2 days and 4 hours left.](/discord-counter-countdown.png)
+
+Once the event starts, the name changes to `Countdown: Ended`.
 
 ## Remove a counter
 
@@ -88,7 +101,9 @@ Both `/counter add` and `/counter role` support `voice`, `text`, `category`, `an
   </Tab>
 </Tabs>
 
-Removing a counter stops name updates and keeps the channel.
+bored stops updating the name and leaves the channel in place.
+
+![bored stops counting members in #members-1200.](/discord-counter-remove.png)
 
 ## List active counters
 

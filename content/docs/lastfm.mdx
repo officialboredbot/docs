@@ -5,6 +5,8 @@ section: Miscellaneous
 icon: lastfm
 ---
 
+Last.fm tracks what you play in your music apps. To play a song for everyone in a voice channel, use [Music](/music).
+
 ## Link your account
 
 1. Connect your music app to [Last.fm](https://www.last.fm/settings/applications). For Spotify, turn on **Spotify Scrobbling**.
@@ -21,11 +23,11 @@ icon: lastfm
 
 </PreviewSteps>
 
-Use `/fm now member:@vanity` to check a friend’s track. If they’ve stopped listening, bored shows the last song they played.
+Use `/fm now member:@vanity` to check a friend's track. If they've stopped listening, bored shows the last song they played.
 
 ### Recent tracks
 
-`/fm recent` lists your latest plays, also called scrobbles. Add `member` to check someone else’s history.
+`/fm recent` lists your latest plays, also called scrobbles. Add `member` to check someone else's history.
 
 ![Recent tracks from Travis Scott, Kendrick Lamar, Frank Ocean, SZA, The Weeknd and Brent Faiyaz.](/discord-fm-recent.png)
 
@@ -49,9 +51,15 @@ Run `/fm settings mode` and choose **Compact** to keep the cover or **Minimal** 
 
 Artwork links must point to a PNG, JPEG, GIF or WebP. Discord attachment links expire, so bored won't save them.
 
+## What is everyone listening to?
+
+Run `/fm server playing` to see the latest track from each linked account in the server. **Now playing** means the song is still on. **Last played** shows when they last listened.
+
+![zorex is listening to ASTROTHUNDER. vanity last played PRIDE. seven minutes ago.](/discord-fm-playing.png)
+
 ## Server rankings
 
-`/fm server whoknows` ranks listeners of the artist you’re playing. You can also look up an artist, album or track by name.
+`/fm server whoknows` ranks listeners of the artist you're playing. You can also look up an artist, album or track by name.
 
 ```text
 /fm server whoknows artist:Kendrick Lamar
@@ -59,7 +67,20 @@ Artwork links must point to a PNG, JPEG, GIF or WebP. Discord attachment links e
 /fm server wktrack track:Kendrick Lamar - PRIDE.
 ```
 
+<PreviewSteps labels={["One artist", "All plays"]}>
+<div>
+
 ![vanity leads the server with 1,327 Kendrick Lamar plays.](/discord-fm-whoknows.png)
+
+</div>
+<div>
+
+Use `/fm server scoreboard` to rank members by total scrobbles across all artists.
+
+![vanity has 24,518 scrobbles and zorex has 21,106.](/discord-fm-scoreboard.png)
+
+</div>
+</PreviewSteps>
 
 If your play counts look out of date, run `/fm update` to refresh your library.
 
@@ -68,8 +89,6 @@ If your play counts look out of date, run `/fm update` to refresh your library.
 | `/fm server crown` | The member with the most plays of an artist and who held the crown before them. |
 | `/fm charts crowns` | The server's top artists and their crown holders. |
 | `/fm charts mostcrowns` | Members with the most crowns. |
-| `/fm server scoreboard` | Members ranked by total scrobbles. |
-| `/fm server playing` | Who's listening right now. |
 | `/fm charts recommendation` | An artist to try based on the server's listening history. |
 
 Use `/fm server globalwhoknows`, `/fm server globalwkalbum`, `/fm server globalwktrack` or `/fm server globalboard` to compare plays across servers.
@@ -82,7 +101,7 @@ Use `/fm server globalwhoknows`, `/fm server globalwkalbum`, `/fm server globalw
 /fm toptracks period:overall
 ```
 
-![Kendrick Lamar, Travis Scott and Frank Ocean lead zorexsh’s top artists for the week.](/discord-fm-week.png)
+![Kendrick Lamar, Travis Scott and Frank Ocean lead zorexsh's top artists for the week.](/discord-fm-week.png)
 
 | Command | What you'll see |
 | --- | --- |

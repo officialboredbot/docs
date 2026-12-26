@@ -7,20 +7,19 @@ icon: bell-alert
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Open `/feeds manage` and choose **Add**. Pick a platform, enter an account and choose a channel. If you paste a profile link, you can skip the platform picker.
+Open `/feeds manage` and choose **Add**. Paste a profile link and pick a channel. If you only have a username, choose the platform first.
 
 You need **Manage Channels**. Give bored **View Channel**, **Send Messages** and **Embed Links** where you want it to post.
 
 ![The New feed form with platform icons, an account field and a channel picker.](/discord-feeds-add.png)
 
-To follow a YouTube channel in `#uploads` and preview its latest video, run these commands in order.
+You can also follow an account directly with `/feeds add`.
 
 ```text
 /feeds add platform:YouTube account:@NASAGoddard channel:#uploads
-/feeds test feed:NASAGoddard
 ```
 
-Pick the account and channel from the `feed` suggestions. The preview is private and sends no pings.
+New posts go to `#uploads`. To check the latest one without pinging anyone, pick the feed in [`/feeds test`](#test-a-feed).
 
 ## Supported platforms
 
@@ -40,7 +39,7 @@ Pick the account and channel from the `feed` suggestions. The preview is private
 
 </div>
 
-Feeds start with new posts. Check times can vary during outages.
+Checks may take longer during an outage.
 
 Each card links to the creator and the original post. Reposts credit both accounts. If several posts arrive together, bored sends up to three at a time, oldest first. It picks up the rest on the next check while the platform still lists them.
 
@@ -81,21 +80,41 @@ Enter a username, handle, subreddit or profile link. Leave `channel` blank to us
 
 ## Manage feeds
 
-Pick an account in `/feeds manage` to see where it posts, who it pings and when bored last checked it. **Preview** shows you the latest post. **Options** lets you change the card color and choose which updates to send.
+Run `/feeds list` to see which accounts post in each channel. To change one, open `/feeds manage` and select the account. If you follow it in more than one channel, check the channel below its name.
 
-Choose **Message** to edit the saved text. Clear the field to restore the default card. If someone else edits the feed first, reopen the menu to see their changes.
+<PreviewSteps labels={["Feed list", "Choose a feed", "Settings"]}>
 
-![Example of a YouTube feed that posts to #uploads and notifies the Uploads role.](/discord-feeds.png)
+![YouTube and TikTok post in #chat. Twitch posts in #cmd.](/discord-feed-list.png)
+
+![The feed picker lists the account, channel and enabled options for each feed.](/discord-feed-manage.png)
+
+![The TikTok feed for @zorex sends live alerts and stories to #chat.](/discord-feeds.png)
+
+</PreviewSteps>
 
 | Command | What it does |
 | --- | --- |
 | `/feeds manage` | Pick a feed to preview, edit, move or remove. Press **Add** to follow another account. |
-| `/feeds list` | Every feed in the server. A feed bored can't reach, or can't post in, gets a warning line. |
+| `/feeds list` | List accounts, channels and any delivery issues. |
 | `/feeds move feed channel` | Send future updates to another channel. |
 | `/feeds ping feed [role]` | Notify a role when the feed posts. Leave the role empty to turn it off. |
 | `/feeds remove feed` | Stop a feed. Pick it from the list as you type. |
 | `/feeds test feed` | Preview the latest post or stream without pinging anyone. Offline channels show a sample stream. |
 | `/feeds clear` | Remove every feed in the server. bored asks first. |
+
+### Test a feed
+
+Run `/feeds test` or choose **Preview** in `/feeds manage`. Only you can see the result. If a streamer is offline, bored shows a sample alert.
+
+<PreviewSteps labels={["Latest post", "Offline stream", "Filtered posts"]}>
+
+![A private preview of a post from @vanity on X.](/discord-feed-test-post.png)
+
+![A sample Twitch notification for vanity while the channel is offline.](/discord-feed-twitch-offline.png)
+
+![No recent posts match the channel or feed settings.](/discord-feed-test-filtered.png)
+
+</PreviewSteps>
 
 ### Move a feed
 
@@ -112,9 +131,7 @@ Press **Ping role** in `/feeds manage` and choose a role. Submit the form with n
 /feeds ping feed:<feed> role:@Uploads
 ```
 
-If you follow an account in several channels, choose the entry with the right channel in the feed picker.
-
-Role notifications work with default cards and plain messages. A custom script controls its own mentions. Use `/feeds test` to see the message without sending a notification.
+Role notifications work with default cards and plain messages. A custom script controls its own mentions.
 
 ## Custom messages
 
@@ -193,17 +210,21 @@ After 90 seconds offline, bored updates the same card with the end time, duratio
 /feeds options feed:<feed> [option:<option>] [state:<on or off>] [value:<color>]
 ```
 
-Run `/feeds options` and pick a feed to see its settings. Select the account name to open its profile.
+Pick an account in `/feeds options`. For a custom script, **Default card role** and **Default card color** only apply if bored has to send the default card.
 
-<PreviewSteps labels={["YouTube", "TikTok"]}>
+<PreviewSteps labels={["YouTube", "TikTok", "X"]}>
 
 ![YouTube feed settings and the channel that receives new posts.](/discord-feed-options-youtube.png)
 
-![TikTok feed settings and the linked account.](/discord-feed-options-tiktok.png)
+![Live streams and stories are on for @zorex in #chat.](/discord-feed-options-tiktok.png)
+
+![The X feed uses a custom script. Retweets are on and the fallback card pings @Updates.](/discord-feed-options-x.png)
 
 </PreviewSteps>
 
-Choose an option without a `state` to toggle it. To change several settings at once, open **Options** in `/feeds manage`.
+Leave `state` blank to toggle a setting. To change several at once, choose **Options** in `/feeds manage`.
+
+![The options form for @zorex with live streams and stories selected.](/discord-feed-form-options.png)
 
 ### Every platform
 
@@ -307,7 +328,17 @@ bored skips NSFW posts outside age-restricted channels.
 
 ## If a feed stops posting
 
-Run `/feeds list` to see the last error. Use `/feeds test` to check the message.
+Run `/feeds list` to find the affected account. Open `/feeds manage` to check the channel or edit the message.
+
+<PreviewSteps labels={["Feed list", "Channel permissions", "Custom message"]}>
+
+![The list shows a YouTube permission issue and a temporary outage for TikTok stories.](/discord-feed-list-failed.png)
+
+![bored needs View Channel, Send Messages and Embed Links in #chat.](/discord-feed-manage-outage.png)
+
+![The TikTok feed needs a change under Message.](/discord-feed-manage-broken.png)
+
+</PreviewSteps>
 
 * **Missing permissions**. Restore bored’s access to the channel. New posts resume, but bored skips posts from the gap.
 * **Platform outage**. bored keeps the feed and checks again at longer intervals, up to an hour apart.

@@ -2,7 +2,7 @@
   "name": "bored-docs",
   "version": "0.1.0",
   "license": "MIT",
-  "repository": "github:officialboredbot/bored-docs",
+  "repository": "github:officialboredbot/docs",
   "homepage": "https://docs.bored.rest/",
   "scripts": {
     "dev": "bunx next dev -p 3003",

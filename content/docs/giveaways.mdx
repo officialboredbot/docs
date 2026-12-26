@@ -9,7 +9,7 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 Members react with 🎉 to enter. When time runs out, bored checks the requirements and announces the winners.
 
-Staff members need `Manage Channels` to manage giveaways. Awarding winner roles requires the bot and runner to have `Manage Roles`.
+You need **Manage Channels** to run giveaways. To give winners a role, you and bored both need **Manage Roles**.
 
 ## Start a giveaway
 
@@ -44,28 +44,24 @@ When you start or edit a giveaway, write the description in the form. Submit it 
 
 <Accordions>
   <Accordion title="Description">
-    Adds additional copy above the giveaway status block. Plain text and bored embed scripting are supported.
-
-```text
-description:<text>
-```
+    Write the description in the form that opens after you run the command. You can use plain text or a bored embed script.
   </Accordion>
   <Accordion title="Hosts">
-    Sets visible hosts in the giveaway embed instead of only the command runner.
+    Mention the members you want to show as hosts.
 
 ```text
 hosts:<@members>
 ```
   </Accordion>
   <Accordion title="Required roles">
-    Requires entrants to possess at least one of the listed roles.
+    Members need at least one of these roles to enter.
 
 ```text
 requiredroles:<@roles>
 ```
   </Accordion>
   <Accordion title="Winner roles">
-    Automatically awards the listed roles to winners upon completion. Requires `Manage Roles`.
+    bored gives these roles to the winners when the giveaway ends.
 
 ```text
 roles:<@roles>
@@ -84,42 +80,42 @@ bonus_target:<@role|@vanity> bonus_entries:<count>
 
   </Accordion>
   <Accordion title="Voice requirement">
-    Requires entrants to be actively connected to a voice channel.
+    Members must be in a voice channel when bored checks the entries.
 
 ```text
 voice:on
 ```
   </Accordion>
   <Accordion title="Chat levels">
-    Requires bored's message leveling data. Set `minlevel` and `maxlevel` to constrain entry to a specific level window.
+    Set the lowest and highest chat levels that can enter. bored checks each member's message level.
 
 ```text
 minlevel:<level> maxlevel:<level>
 ```
   </Accordion>
   <Accordion title="Invites and messages">
-    Requires invite tracking or message tracking activity thresholds before entry is valid.
+    Set how many invites or messages each member needs to enter.
 
 ```text
 invites:<count> messages:<count>
 ```
   </Accordion>
   <Accordion title="Voice level">
-    Requires bored's voice leveling data to meet or exceed a specific voice level.
+    Set the lowest voice level that can enter.
 
 ```text
 voicelevel:<level>
 ```
   </Accordion>
   <Accordion title="Account age and server stay">
-    Requires a minimum Discord account age or minimum time in this server (specified in days).
+    Use `age` for days since the member created their Discord account and `stay` for days in your server.
 
 ```text
 age:<days> stay:<days>
 ```
   </Accordion>
   <Accordion title="Appearance and media">
-    Sets a custom embed color, thumbnail, or main banner image via URL or direct attachment upload.
+    Choose a color and paste links for the thumbnail and banner. You can also upload files with `thumbnail_attachment` and `image_attachment`.
 
 ```text
 color:<hex> thumbnail:<url> image:<url>
@@ -150,6 +146,8 @@ Omit the `channel` parameter to clear the default giveaway channel.
 
 ## Manage giveaways
 
+In `message_id`, type part of the prize or channel name to find the post. End and cancel show active giveaways. Reroll shows ended ones.
+
 <Tabs items={["End", "Cancel", "Reroll"]}>
   <Tab>
 
@@ -176,7 +174,7 @@ Omit the `channel` parameter to clear the default giveaway channel.
 
 ## Edit a giveaway
 
-Modify properties of an active giveaway message without restarting it.
+Use the ID of the giveaway post to change the prize, deadline or requirements while it runs.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -222,7 +220,9 @@ Restrict specific members or roles from entering giveaways across the server.
   </Tab>
 </Tabs>
 
-Running `/giveaway blacklist` on an already blacklisted member or role will unblacklist them.
+Run `/giveaway blacklist` again with the same member or role to remove them from the list.
+
+![The giveaway blacklist includes the Staff role and one member, vanity.](/discord-giveaway-blacklists.png)
 
 ## Overview and cleanup
 
@@ -243,4 +243,6 @@ Running `/giveaway blacklist` on an already blacklisted member or role will unbl
   </Tab>
 </Tabs>
 
-`/giveaway clear` removes ended or cancelled giveaways from the stored registry.
+![Discord Nitro is still open. The custom role giveaway has ended.](/discord-giveaway-list.png)
+
+`/giveaway clear` asks you to confirm before it removes ended and cancelled giveaways from the list. Active giveaways stay on the list.

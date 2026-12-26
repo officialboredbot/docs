@@ -5,7 +5,7 @@ section: Server Configuration
 icon: identification
 ---
 
-If your invite is `discord.gg/boredbot`, you can give members a role for putting `/boredbot` in their custom status. The companion bot **bored vanity** checks the status and manages the role.
+If your invite is `discord.gg/boredbot`, **bored vanity** can give members a role for putting `/boredbot` in their custom status.
 
 ## Add bored vanity
 
@@ -25,14 +25,21 @@ By default, both `/boredbot` and `join discord.gg/boredbot` match. Use `/vanity 
 
 ## Manage reward roles
 
-With **Manage Roles**, add a reward role. Run the first command again for each additional role.
+With **Manage Roles**, add one role at a time. Here, members who share the invite get both roles.
 
 ```text
 /vanity role add role:@Vanity
+/vanity role add role:@Pic-Perms
 /vanity role list
 ```
 
+![The reward list shows @Vanity and @Pic-Perms with their role IDs.](/discord-vanity-role-list.png)
+
 To stop awarding a role, run `/vanity role remove role:@Vanity`. Removing it from the list doesn't delete the role.
+
+## Minimum account age
+
+With **Manage Server**, run `/vanity accountage days:7` to require a Discord account that's at least a week old. A member who joined your server today can still qualify. Set `days:0` to clear the requirement.
 
 ## Offline member status handling
 
@@ -49,10 +56,14 @@ Choose a text channel, then write the message members will see when they earn th
 
 ![The message in #vanity-rewards thanks vanity for sharing the invite.](/discord-vanity-award.png)
 
-Preview the message with `/vanity view message`. To stop notifications, run `/vanity message clear:True`.
+bored vanity sends at most one award message per member every two hours. Preview it with `/vanity view message`. To stop notifications, run `/vanity message clear:True`.
 
 ## View settings & disable
 
-Run `/vanity view substring` to check the invite text, strict matching and offline setting. Use `/vanity award channel` with no options to check the notification channel.
+Run `/vanity view substring` to check the invite text, matching mode, offline setting and minimum account age.
+
+![The status can include /boredbot anywhere. Members keep their roles offline and need an account at least seven days old.](/discord-vanity-settings.png)
+
+Use `/vanity award channel` with no options to check the notification channel.
 
 To stop all new awards, run `/vanity role list` and remove each role with `/vanity role remove`.

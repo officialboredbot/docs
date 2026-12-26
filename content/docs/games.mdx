@@ -5,11 +5,11 @@ section: Miscellaneous
 icon: gamepad
 ---
 
-[Add bored to your account](/user-app) for free. You can play `/tictactoe` and `/rps` in DMs, group chats and servers. If you use private replies, choose **Send challenge** so the other player can see the invite.
+[Add bored to your account](/user-app) for free. You can play `/tictactoe` and `/rps` in DMs, group chats and servers.
 
 ## Quick games
 
-<PreviewSteps labels={["Tic-tac-toe", "Rock paper scissors"]}>
+<PreviewSteps labels={["Tic-tac-toe", "Rock paper scissors", "Match result"]}>
 <div>
 
 Run `/tictactoe opponent:@vanity`. You start as **X**. Tap an empty square and take turns until someone gets three in a row. The board closes after two minutes of inactivity.
@@ -24,12 +24,29 @@ Run `/rps opponent:@vanity`. Each player locks in a pick. Both picks stay hidden
 ![zorex and vanity start rock paper scissors at 0-0 with three buttons for their picks.](/discord-rps.png)
 
 </div>
+<div>
+
+Paper beats rock. That gives zorex a second point and ends the match. Run `/rps opponent:@vanity` again for a rematch.
+
+![zorex wins 2-0. The final round shows that paper beats rock.](/discord-rps-result.png)
+
+</div>
 </PreviewSteps>
+
+## If only you can see the invite
+
+With [private replies](/user-app#choose-who-sees-replies) on, choose **Send challenge** to post the game for everyone in the chat. Choose **Cancel** to skip the game.
+
+![Only zorex can see the prompt to challenge vanity, with Send challenge and Cancel buttons.](/discord-account-challenge.png)
+
+If the channel blocks **Use External Apps**, try a DM instead.
 
 ## Server games
 
-Type `/games` to browse server games. To start **Black Tea**, run `/games blacktea play` and react with ☕ to join. You need at least two players.
+Type `/games` in the command picker to browse server games. To start **Black Tea**, run `/games blacktea play` and react with ☕ to join. You need at least two players.
 
 ![Black Tea signups close in 30 seconds. Four coffee cup reactions appear below the rules.](/discord-blacktea.png)
+
+On your turn, type a word with the three letters together in the same order. For `CAT`, both `catch` and `scatter` work. You can't reuse your own words. Miss a turn and you lose a life. The last player with a life wins.
 
 For a game that stays in one channel, [set up counting](/counting).

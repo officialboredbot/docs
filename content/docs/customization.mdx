@@ -8,7 +8,7 @@ icon: paint-brush
 Changes you make with `/customize` apply only to your server.
 
 <Callout type="warning" title="Access and cooldowns">
-Customization is available to the **server owner** and **antinuke admins**. Avatar, banner, bio, and reset each have a **6 hour** cooldown. `/customize name` has a **5 minute** cooldown.
+Only the **server owner** and **AntiNuke admins** can make changes. The avatar, banner and bio each have a six-hour cooldown. The nickname and name style each have a five-minute cooldown.
 </Callout>
 
 ## Update avatar
@@ -41,7 +41,7 @@ Paste an image link or upload a file.
 
 ## Update banner
 
-Set bored's server banner for the current server using a banner image URL or file upload.
+Upload a banner or paste a direct link to the image.
 
 <Tabs items={["Syntax", "Example", "Upload"]}>
   <Tab>
@@ -69,7 +69,7 @@ Set bored's server banner for the current server using a banner image URL or fil
 
 ## Update bio
 
-Set bored's server bio text. The final bio must stay within `190` characters after any automatic link is added. If the bio does not already include `bored.rest` or `discord.gg/boredbot`, bored appends `https://bored.rest` automatically.
+Your bio can be up to 190 characters, including links. If you leave out both `bored.rest` and `discord.gg/boredbot`, bored adds `https://bored.rest` on a new line.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -88,9 +88,11 @@ Set bored's server bio text. The final bio must stay within `190` characters aft
   </Tab>
 </Tabs>
 
+![bored saves the support server invite in its bio.](/discord-customize-bio.png)
+
 ## Update nickname
 
-Set bored's nickname in the current server.
+Choose a nickname up to 32 characters long. For example, use `star` to change the name above each reply.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -103,13 +105,13 @@ Set bored's nickname in the current server.
   <Tab>
 
 ```text
-/customize name nickname:bored
+/customize name nickname:star
 ```
 
   </Tab>
 </Tabs>
 
-This only changes the server nickname. It uses the shorter **5 minute** cooldown.
+![The reply now shows star as the bot name in this server.](/discord-customize-nickname.png)
 
 ## Name style
 
@@ -126,7 +128,7 @@ The last command resets only the name style. It keeps your nickname and profile 
 
 ## Reset
 
-Reset bored's server avatar, banner, bio, and nickname back to the default profile for your server.
+This restores bored's default avatar, banner, bio, nickname and name style in your server. Wait for the avatar, banner and bio cooldowns to finish first. A reset starts all three six-hour cooldowns again.
 
 ```text
 /customize reset

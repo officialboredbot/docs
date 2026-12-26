@@ -5,7 +5,6 @@ section: Server Configuration
 icon: calculator
 ---
 
-import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 
@@ -15,11 +14,14 @@ Members take turns counting up by one. By default, a wrong number or a second tu
 
 <Steps>
   <Step title="Choose a counting channel">
-    Select the channel where members should count.
+    You need **Manage Server**. Give bored **View Channel**, **Send Messages**, **Add Reactions** and **Embed Links** in the counting channel.
 
 ```text
 /games counting channel channel:#counting
 ```
+
+![bored sets #counting as the game channel and asks for 1.](/discord-counting-channel.png)
+
   </Step>
   <Step title="Review the settings">
     Check the channel, current count, high score and rules.
@@ -64,7 +66,7 @@ Moving the game with `/games counting channel channel:#new-channel` keeps the co
 
 ### Reset count
 
-Reset the active count back to `0` without affecting the server's all-time high score or historical stats.
+Start over at `0`. Your server keeps its record and stats.
 
 ```text
 /games counting reset
@@ -72,7 +74,7 @@ Reset the active count back to `0` without affecting the server's all-time high 
 
 ## Settings & rules
 
-View and adjust counting game rules using `/games counting config`.
+Run `/games counting config` on its own to check the rules. Add a setting to change it.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -103,14 +105,21 @@ Members with **Manage Server** can change each rule with `on` or `off`.
 | `/games counting ignore` | `on` | Ordinary chat doesn't count as a mistake. This is the same as `strict:off`. |
 | `/games counting deletemessages` | `off` | bored deletes wrong counts, disallowed repeat turns and ordinary chat. This requires **Manage Messages**. |
 
-For a channel that keeps only correct counts and never resets on mistakes, use these settings.
+If you turn off resets, bored tells members which number to send next. Here, zorex just sent `42` and tried to take another turn.
 
 ```text
 /games counting canlose state:off
+```
+
+![zorex sends 43 right after counting 42. bored asks another member to send 43.](/discord-counting-repeat.png)
+
+To keep only correct counts in the channel, turn on message deletion too.
+
+```text
 /games counting deletemessages state:on
 ```
 
-The next number and whose turn it is stay the same after a mistake. Ignoring chat protects the streak even when bored deletes that chat. Bot commands are skipped.
+With both settings, bored deletes the mistake and waits for the same number. Ignored chat won't reset the count, even when bored deletes it. bored skips bot commands.
 
 ## Reactions
 
@@ -133,15 +142,17 @@ Choose which emojis bored adds to correct and incorrect counts.
   </Tab>
 </Tabs>
 
-* **Correct count reaction**: Defaults to `✅`. Multiples of `100` celebrate with `💯`, and beating the all-time server record celebrates with `🎉`.
-* **Fail reaction**: Defaults to `❌` when someone makes a mistake.
-* **Toggle reactions**: Disable or enable bot reactions completely by setting `enabled:off` or `enabled:on`.
+By default, bored reacts with `✅` for a correct count and `❌` for a mistake. Set `enabled:off` to turn off reactions.
+
+Every hundredth count gets `💯`. Once the record reaches 25, other new records get `🎉`.
+
+Here's what happens with resets on.
 
 ![zorex skips 43. bored marks 44 incorrect, keeps the record of 42 and restarts at 1.](/discord-counting-reset.png)
 
 ## Fail role
 
-The fail role goes to the last person who broke a rule or sent the wrong number. Each time that happens, bored moves the role to that member.
+When a mistake resets the count, bored moves the fail role to the member who made it. With `canlose` off, the role stays put.
 
 <Tabs items={["Syntax", "Example", "Clear"]}>
   <Tab>
@@ -175,7 +186,7 @@ Move bored's highest role above the fail role so it can add and remove it.
 
 ### Server statistics
 
-Check the current number, what comes next, the server record and how many times the count has reset.
+Check the count, server record, last player and number of resets.
 
 ```text
 /games counting stats
@@ -185,8 +196,10 @@ Check the current number, what comes next, the server record and how many times 
 
 ### Server leaderboard
 
-View the top counters in the server ranked by total successful counts and accuracy.
+See up to 50 members ranked by correct counts. If two members tie, the one with fewer mistakes ranks higher.
 
 ```text
 /games counting leaderboard
 ```
+
+![vanity leads with 17 counts. arz and zorex both have 14, but arz has fewer mistakes.](/discord-counting-leaderboard.png)

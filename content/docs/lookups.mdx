@@ -7,7 +7,7 @@ icon: magnifying-glass
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Run `/userinfo` for your own profile. To check someone else, choose them in `user`. **Created** shows when they joined Discord. In a server, **Joined** shows when they joined it.
+Run `/userinfo` for your profile or pick a member to see theirs. **Created** is when they joined Discord. **Joined** is when they joined your server.
 
 <PreviewSteps labels={["Look up zorex", "Look up vanity"]}>
   <div>
@@ -70,6 +70,8 @@ Use `/lookup watch username:vanity` to get one DM the next time bored sees that 
 
 ## Social profiles
 
+### Roblox
+
 For a Roblox profile or avatar, enter a username, user ID or profile link in `username`. For a community, enter the group ID or link in `group`.
 
 ```text
@@ -85,9 +87,11 @@ Choose **Outfit** to see what someone is wearing. **Communities** and **Past nam
 
 Use `/roblox groups` to see all the public communities a player belongs to, with their role in each. `/roblox group` looks up one community.
 
-For Instagram, TikTok, X and Twitch, enter a username or a profile link. On Instagram, `~` means the count is rounded.
+### Instagram, TikTok and X
 
-<PreviewSteps labels={["Instagram", "TikTok", "X", "Twitch"]}>
+Enter a username or paste a profile link. Instagram marks rounded counts with `~`.
+
+<PreviewSteps labels={["Instagram", "TikTok", "X"]}>
 
   <div>
 
@@ -119,15 +123,21 @@ For Instagram, TikTok, X and Twitch, enter a username or a profile link. On Inst
 
   </div>
 
-  <div>
+</PreviewSteps>
+
+### Twitch
+
+Enter a channel name or Twitch link to see what’s live or when the last stream started.
 
 ```text
 /twitch user:rocketleague
 ```
 
-![Rocket League is live on Twitch. The card shows the game, viewers and a Watch live button.](/discord-twitch-lookup.png)
+<PreviewSteps labels={["Live", "Offline"]}>
 
-  </div>
+![Rocket League is live with the grand final. The card shows the current viewer count and a Watch live button.](/discord-twitch-lookup.png)
+
+![Rocket League last streamed 17 hours ago. View on Twitch opens the channel.](/discord-twitch-offline-lookup.png)
 
 </PreviewSteps>
 
