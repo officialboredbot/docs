@@ -23,7 +23,13 @@ In **Message or Script**, paste the text below and press **Submit**.
 Thanks for boosting {guild.name}, {user.mention}! We’re at {guild.boost_count} boosts.
 ```
 
+<PreviewSteps labels={["Form", "Posted message"]}>
+
+![The boost form uses the server name, the booster mention and the boost count.](/discord-boost-add.png)
+
 ![bored thanks zorex in #boosts and shows the new total of 14 boosts.](/discord-boost-result.png)
+
+</PreviewSteps>
 
 If zorex boosts the server, `{user.mention}` mentions zorex and `{guild.boost_count}` shows the new total. For a name without a mention, use `{user.name}`. Browse [all variables](/scripting/variables) for more options.
 
@@ -39,6 +45,8 @@ Run `/settings boosts manage` and select `#boosts`. Choose **Preview** for a pri
 ![vanity checks the boost message in #boosts. It stays in chat and uses silent delivery.](/discord-boost.png)
 
 To read the saved text or script privately, use `/settings boosts view channel:#boosts`. Use `/settings boosts list` to see the channels you can access.
+
+![The saved message for #boosts shows its variables and silent delivery setting.](/discord-boost-saved.png)
 
 **Test posts in the channel.** It uses your profile and the current boost count. It sends no pings or notifications and keeps the saved deletion timer.
 

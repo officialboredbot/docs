@@ -27,6 +27,8 @@ This example locks text channels after eight joins in ten seconds. Everyone stay
 /antiraid massjoin setting:on threshold:8 lock_channels:On punish:Off
 ```
 
+![The Mass joins form locks text channels after eight joins in ten seconds and keeps new members.](/discord-antiraid-edit-mass-joins.png)
+
 - `threshold` counts distinct accounts over 10 seconds. Choose 1 to 100.
 - `lock_channels:On` denies **Send Messages** for `@everyone` in text channels. Give bored **Manage Roles**. Other role overrides can still allow someone to speak.
 - `punish:On` starts a 10-minute kick or ban window, beginning with the account that reaches the limit. Earlier arrivals stay. Choose `action:kick` or `action:ban` explicitly.
@@ -94,6 +96,8 @@ If a channel can’t be restored, check bored’s **Manage Roles** permission th
 ## Post-raid cleanup
 
 Review `/joins duration:1h` first. With **Ban Members**, use `/antiraid raid time:10m action:kick reason:raid cleanup` to review a removal count. Check the time range before you approve.
+
+![bored asks zorex to approve or deny kicking eight members who joined in the past ten minutes.](/discord-antiraid-cleanup.png)
 
 <Callout type="warn" title="The time range includes regular members">
 Cleanup targets everyone bored can remove who joined in that period, including people who passed the checks. Choose **Deny** if you only want to remove specific accounts.

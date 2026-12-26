@@ -16,8 +16,8 @@ You need **Manage Channels**. Give bored **View Channel**, **Send Messages** and
 To follow a YouTube channel in `#uploads` and preview its latest video, run these commands in order.
 
 ```text
-/feeds add platform:YouTube account:@MrBeast channel:#uploads
-/feeds test feed:MrBeast
+/feeds add platform:YouTube account:@NASAGoddard channel:#uploads
+/feeds test feed:NASAGoddard
 ```
 
 Pick the account and channel from the `feed` suggestions. The preview is private and sends no pings.
@@ -61,13 +61,23 @@ You can follow **100** accounts across these platforms. The last column shows ea
   <Tab>
 
 ```text
-/feeds add platform:YouTube account:@MrBeast channel:#uploads
+/feeds add platform:YouTube account:@NASAGoddard channel:#uploads
 ```
 
   </Tab>
 </Tabs>
 
 Enter a username, handle, subreddit or profile link. Leave `channel` blank to use the current channel.
+
+<PreviewSteps labels={["YouTube", "Instagram", "Reddit"]}>
+
+![A new NASA Goddard video in #uploads with a thumbnail and a Watch video button.](/discord-feed-youtube.png)
+
+![A landscape photo from @vanity with its original caption.](/discord-feed-instagram.png)
+
+![A post from r/Minecraft with the title, author and link to the thread.](/discord-feed-reddit.png)
+
+</PreviewSteps>
 
 ## Manage feeds
 
@@ -169,6 +179,14 @@ Twitch and Kick feeds post one card when a stream starts. TikTok feeds do the sa
 
 After 90 seconds offline, bored updates the same card with the end time, duration and **View channel** button. The duration uses the first offline check. If the stream comes back during those 90 seconds, the card stays live. Custom scripts keep their own layout.
 
+<PreviewSteps labels={["Live", "Ended"]}>
+
+![A live Rocket League stream with a viewer count and the Watch live button.](/discord-feed-twitch-live.png)
+
+![The same alert after the stream ends, with its duration and a link to the channel.](/discord-feed-twitch-ended.png)
+
+</PreviewSteps>
+
 ## Feed options
 
 ```text
@@ -246,6 +264,8 @@ Bluesky posts labeled as adult content only go to age-restricted channels. Feeds
 ## Pinterest
 
 Open `/feeds pinterest manage` to follow a public account or board. Each server can follow up to **45** accounts and boards. bored checks for new pins every five minutes.
+
+![A mountain photo pinned by vanity.](/discord-feed-pinterest.png)
 
 ```text
 /feeds pinterest add channel:#pins account:pinterest

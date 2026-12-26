@@ -21,7 +21,13 @@ In **Message or Script**, paste the following text and press **Submit**.
 {user.display_name} left {guild.name}. We're at {guild.count_formatted} members.
 ```
 
+<PreviewSteps labels={["Form", "Posted message"]}>
+
+![The goodbye form uses the display name, server name and formatted member count.](/discord-leave-add.png)
+
 ![bored posts "vanity left bored. We're at 3,402 members." in #goodbye.](/discord-leave-result.png)
+
+</PreviewSteps>
 
 `{user.display_name}` shows the name people saw in chat. `{guild.count_formatted}` adds commas to the member count. Use `{guild.count}` for plain digits. You can also use [other variables](/scripting/variables), an [embed](/scripting/embeds) or a [Components V2 script](/scripting/components). Give bored **Embed Links** for embeds.
 
@@ -36,6 +42,8 @@ Run `/welcome leave manage` and select `#goodbye`. Choose **Preview** to see a p
 ![zorex opens the goodbye menu for #goodbye. The message stays in chat and role pings are off.](/discord-leave.png)
 
 To check the saved text or script privately, use `/welcome leave view channel:#goodbye`. Use `/welcome leave list` to see the channels you can access.
+
+![zorex privately checks the saved goodbye in #goodbye. It stays in chat with role pings off.](/discord-leave-saved.png)
 
 **Test posts a real goodbye.** Choose a current member for the example and specify one channel. Leaving `channel` blank sends the test to every saved goodbye channel.
 

@@ -47,6 +47,8 @@ Choose up to **3 emojis** to track. Each reaction adds one to the message author
   </Tab>
 </Tabs>
 
+![bored tracks ⭐, 🔥 and 💯 reactions.](/discord-reactstats-tracked.png)
+
 ## Check member counts and leaderboard
 
 <Tabs items={["Member stats", "Leaderboard"]}>
@@ -79,6 +81,8 @@ With **Manage Server**, use `/reactstats message` to set plain text, an [embed s
 /reactstats message message:{embed}$v{title: {user.name} | {emoji}}$v{description: {count} received}$v{footer: Rank {rank} of {tracked}}
 ```
 
+![The custom embed shows 47 stars for vanity and rank 2 of 38 in the footer.](/discord-reactstats-embed.png)
+
 | Variable | Value |
 | --- | --- |
 | `{user.mention}` | Member whose stats you're viewing |
@@ -105,14 +109,16 @@ The stats variables also accept a `reactstats.` or `emojistats.` prefix, as in `
   <Tab>
 
 ```text
-/reactstats ignore [action:<add|remove|list|reset>] [channel:<channel>]
+/reactstats ignore action:add channel:#cmd
+/reactstats ignore action:remove channel:#cmd
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/reactstats whitelist [action:<add|remove|list|reset>] [channel:<channel>]
+/reactstats whitelist action:add channel:#chat
+/reactstats whitelist action:remove channel:#chat
 ```
 
   </Tab>

@@ -70,8 +70,10 @@ You can chain more than one embed in the same message by repeating `{embed}$v...
 
 ```text
 {embed}$v{title: Movie night}$v{description: Friday at 8 PM UTC in the cinema voice channel.}
-{embed}$v{title: Pick the film}$v{description: Reply with one suggestion. The most reactions wins.}
+{embed}$v{title: Pick the film}$v{description: Reply with one suggestion. The film with the most reactions wins.}
 ```
+
+![Two embeds in one message announce movie night and ask members to suggest a film.](/discord-embed-double.png)
 
 The visual builder exposes this limit as one primary embed plus up to nine additional image embeds. This lets one classic message display up to 10 large images while keeping the title, description, fields, and other rich content on the first embed.
 
@@ -198,3 +200,5 @@ Here's a sign-up post for a doubles tournament. Replace `signups` with the chann
 ```text
 {embed}$v{title: 2v2 sign-ups}$v{description: Drop your team name and tag your duo. Looking for a teammate? Post solo and we'll pair you up.}$v{field: Check-in && Saturday, 7 PM UTC && inline}$v{field: First match && 7:30 PM UTC && inline}$v{footer: Hosted by {user.display_name} && {user.display_avatar}}$v{button: channel link && Sign up && signups}
 ```
+
+![The 2v2 sign-up post shows check-in and first match times side by side, with a Sign up button below.](/discord-embed-signups.png)

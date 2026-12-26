@@ -31,6 +31,14 @@ With **Manage Server**, run `/voicemaster setup`. Administrators can also choose
 - **Public and private** creates two entry channels. Members who join **Private Join to Create** start with a locked voice channel.
 - **Public only** creates one entry channel. Choose **Public Voice Channels** or **Voicemaster** as the category for new voice channels.
 
+<PreviewSteps labels={["Channel types", "Public category"]}>
+
+![VoiceMaster asks whether members can create public and private channels or only public ones.](/discord-voice-public.png)
+
+![After choosing Public only, zorex can use Public Voice Channels or Voicemaster as the category.](/discord-voice-category.png)
+
+</PreviewSteps>
+
 Join the new channel to try it. If bored can’t move you, check **Manage Channels** and **Move Members**. For locks and visibility, check **Manage Roles** too.
 
 ## Channel owner controls
@@ -116,6 +124,8 @@ Use a dedicated role below your highest role and bored’s. VoiceMaster skips ro
 ## Announcements
 
 Run `/voicemaster announce add channel:#voice-log`. Leave the message blank for the default, or enter `{user.mention} opened {channel.mention}`. This also announces private channels.
+
+![bored mentions zorex and links to the new Gaming with zorex voice channel.](/discord-voice-announcement.png)
 
 <Accordions>
 <Accordion title="Test or remove an announcement">

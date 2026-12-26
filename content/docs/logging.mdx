@@ -47,6 +47,16 @@ For a separate text channel per event, use `/logs setup`. Administrators can als
 | `voice` | Joins, disconnects and moves between voice channels |
 | `moderation` | Discord audit log entries such as kicks, bans, timeouts and AutoMod actions |
 
+<PreviewSteps labels={["Bulk delete", "Channel rename", "Voice move"]}>
+
+![The log reports 14 messages deleted in #chat and includes a bulk-delete.txt file.](/discord-log-bulk-delete.png)
+
+![The channel log shows that #videos was renamed to #clips.](/discord-log-channel-edit.png)
+
+![The voice log shows zorex moving from lobby to duos.](/discord-log-voice-move.png)
+
+</PreviewSteps>
+
 Give bored **View Audit Log** for moderation events. To change where bored sends the moderation logs you set up with `/setup`, use [`/settings modlog`](/moderation#modlog-channel).
 
 ## Choose a destination
@@ -103,6 +113,8 @@ Use a channel hidden from `@everyone` and your server’s base role. This also a
 
 If vanity reacts to a message, staff see the member, the emoji and a link to the message. bored leaves out the message text and doesn’t ping vanity. When someone clears reactions, Discord leaves out who cleared them.
 
+![The log shows vanity’s thumbs-up reaction and a link to the message in #chat.](/discord-reaction-log.png)
+
 ### If a log is missing
 
 - Check `/logs config`. **Hidden** means you can’t view the destination. **Not set** means the event needs a destination.
@@ -139,6 +151,8 @@ Choose one member, channel or category per command. Run the same command again t
 /logs ignore toggle member:@zorex
 /logs ignore list
 ```
+
+![Logging skips the #counting channel and messages from zorex.](/discord-logs-ignore.png)
 
 ## Reset logging
 

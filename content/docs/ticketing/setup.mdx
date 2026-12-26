@@ -17,6 +17,18 @@ Press **Setup**.
 2. **Setup Logging**. Pick a private channel like `#ticket-logs`. Give bored **View Channel**, **Send Messages** and **Read Message History** there.
 3. **Send Ticket Panel**. Pick `#support`. bored posts the panel as soon as you select the channel. It needs **View Channel**, **Send Messages** and **Embed Links**.
 
+<PreviewSteps labels={["Roles", "Logs", "Panel", "Confirmation"]}>
+
+![zorex chooses which roles can manage tickets from this panel.](/discord-ticket-setup-roles.png)
+
+![Setup Logging asks for a private channel for logs and transcripts.](/discord-ticket-setup-logs.png)
+
+![Send Ticket Panel shows #ticket-logs above the public channel picker.](/discord-ticket-setup-panel.png)
+
+![bored links to the new panel in #support and confirms that logs go to #ticket-logs.](/discord-ticket-setup-ready.png)
+
+</PreviewSteps>
+
 Administrators can also start with `/setup system:ticket`. Once the panel is live, use [`/ticket config`](#open-the-configurator) to change it.
 
 ![The public panel has a single Create a ticket button.](/discord-ticket-panel.png)
@@ -58,6 +70,8 @@ You’ll need to confirm before deleting a panel. Close its open tickets first.
 **Closed ticket category** moves closed channels out of the active queue. **Closed channel name** accepts a pattern such as `closed-{ticket.number}`, which gives ticket 42 the name `closed-0042`.
 
 Turn on **Delete channels 10 minutes after closing** to remove closed channels automatically. Leave it off to keep them. **Reopen** cancels pending deletion and restores access. **Delete** removes the channel immediately.
+
+![Staff can reopen the ticket or delete it before the ten-minute timer ends.](/discord-ticket-closed-controls.png)
 
 Private threads stay under their original parent. [Thread Mode](/ticketing/panels-and-options#thread-mode) locks and archives them on close.
 

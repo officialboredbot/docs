@@ -92,15 +92,19 @@ A section places one text display beside either a thumbnail or a button.
   <Tab>
 
 ```text
-{section: Welcome to {guild.name}, {user.mention}! && {user.display_avatar} && Profile picture && false}
+{component}$v{container}$v{section: Welcome to {guild.name}, {user.mention}! && {user.display_avatar} && Profile picture && false}
 ```
+
+![The welcome message places zorex's avatar beside the greeting.](/discord-component-thumbnail.png)
 
   </Tab>
   <Tab>
 
 ```text
-{section: Read the rules before chatting. && button && green && Open rules && embed:rules}
+{component}$v{container}$v{section: Read the rules before chatting. && button && green && Open rules && embed:rules}
 ```
+
+![A green Open rules button sits beside the reminder to read the rules.](/discord-component-section-button.png)
 
   </Tab>
 </Tabs>
@@ -216,6 +220,8 @@ Repeat `{container}` to create another visual group in the same message.
 ```text
 {component}$v{container}$v{text: ## Welcome to {guild.name}}$v{text: Pick your roles in #roles.}$v{container}$v{text: ## Links}$v{button: https://bored.rest && Website}$v{button: https://discord.com/invite/UePr2KBcFY && Support}
 ```
+
+![The first container welcomes members to bored. The second groups the Website and Support buttons.](/discord-component-containers.png)
 
 Discord allows up to **40 total components** in a Components V2 message. Containers can hold text displays, sections, media galleries, separators, and button action rows.
 

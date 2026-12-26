@@ -25,13 +25,20 @@ Each channel can have one sticky message. Setting a new one replaces the old one
 
 ```text
 /messages stickymessage add channel:#rules
-Message or Script: Questions about the rules? Open a ticket in #support.
+```
+
+**Message or Script**
+
+```text
+Questions about the rules? Open a ticket in #support.
 ```
 
   </Tab>
 </Tabs>
 
 Leave `channel` blank to use the current text channel. Write your message in **Message or Script**. You can use [variables](/scripting/variables), [embed scripts](/scripting/embeds) or [Components V2 scripts](/scripting/components).
+
+![The sticky message form for #rules directs questions to #support.](/discord-sticky-message-form.png)
 
 After zorex posts an update in `#rules`, bored moves the reminder below it.
 
@@ -86,6 +93,8 @@ Pick a channel to **Preview** its sticky privately. **Edit** opens the saved mes
 
   </Tab>
 </Tabs>
+
+![The sticky in #rules ignores bot posts. The one in #cmd includes them.](/discord-sticky-list.png)
 
 ## Permissions
 

@@ -209,9 +209,13 @@ Message or Script: Congrats {user.mention} on reaching level {level.new_rank} in
 
 Both `{level}` and `{level.new_rank}` show the new level in your message.
 
+![The level-up message congratulates vanity on reaching level 4.](/discord-levels-announcement.png)
+
 ### Dispatch destination
 
 In `/levels config`, choose **Edit** beside **Level-up messages**, pick **One channel** and select `#level-up`.
+
+![The level-up menu offers direct messages, the current channel, no alerts or one specific channel.](/discord-levels-message-options.png)
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -268,6 +272,8 @@ A crownboard keeps the top ten in one message. With **Manage Channels**, choose 
 ```text
 /levels crownboard channel:#levels
 ```
+
+![After leveling up, vanity leads the live crownboard with 785 XP. The four members have 2,378 XP combined.](/discord-levels-crownboard.png)
 
 bored refreshes the post every **10 minutes**. Check the original post after someone earns XP. Running the setup command again creates another post.
 

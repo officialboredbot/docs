@@ -41,7 +41,13 @@ To include a profile picture, try this [welcome embed](/scripting/embeds#welcome
 
 Run `/welcome manage` and select a channel. Choose **Preview** to see the greeting privately using your profile. Choose **Edit** to change the text, deletion timer or notifications.
 
+<PreviewSteps labels={["Saved welcome", "Edit"]}>
+
 ![zorex selects #welcome. The message disappears after 30 seconds, role pings are off and the menu offers Add, Preview, Edit and Remove.](/discord-welcome.png)
+
+![The edit form shows the welcome text, a 30-second deletion timer and notifications.](/discord-welcome-manage-edit.png)
+
+</PreviewSteps>
 
 Each channel has one saved welcome. **Add** lets you choose another channel. **Remove** asks you to confirm before deleting the selected welcome. If someone else edits it while your form is open, reopen the menu for the latest version.
 
@@ -56,6 +62,8 @@ With [Invite Tracking](/invite-tracking) on, add `{inviter}` or `{invite_code}` 
 ![The saved welcome script for the bored support server.](/discord-welcome-script.png)
 
 Use `/welcome list` to see all your welcome channels.
+
+![The server sends a text welcome in #welcome and a silent embed in #chat.](/discord-list-welcome.png)
 
 **Test posts in the channel.** To see the message with vanity’s profile, run the following command.
 

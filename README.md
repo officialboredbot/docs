@@ -31,8 +31,9 @@ Use the current Discord slash command name and the option labels from the comman
 For forms, show what to paste in the form separately from the command.
 Use `@bored help` when explaining how to mention the bot.
 
-Place a preview next to the command or form it illustrates. Save sharp, double-resolution
-PNGs in `public/` and use Markdown images with alt text describing the result.
+Place a preview next to the command or form it illustrates. Capture Discord at 80%
+zoom on a 2× display. The viewer accounts for both when sizing the image.
+See [Discord examples](CONTRIBUTING.md#discord-examples) for screenshots and mock data.
 Previews open in a keyboard-accessible viewer with zoom and fit controls.
 Use sample activity, check the rendered result against the bot and omit private messages.
 

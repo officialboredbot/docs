@@ -50,6 +50,8 @@ For just the image, try `/avatar` or `/banner`. Choose a user or leave it blank 
 | `/ping`, `/uptime`, `/about`, `/invite` | Check on bored, or get a link to add it. |
 | `/dictionary word` and `/urban word` | Dictionary and Urban Dictionary definitions. |
 
+![vanity’s avatar with a link to the full image.](/discord-lookup-avatar.png)
+
 ## Text, audio and AI
 
 Attach an image to `/ocr` to read its text. Use `/ocrtr` to translate the text in an image. `/transcribe` accepts audio and video. Long results continue in numbered cards.
@@ -79,9 +81,55 @@ For a Roblox profile or avatar, enter a username, user ID or profile link in `us
 
 Choose **Outfit** to see what someone is wearing. **Communities** and **Past names** appear when Roblox shares those details. **Open profile** takes you to the account on Roblox.
 
+![Linkmon99’s Roblox profile, current game, outfit and communities.](/discord-roblox-lookup.png)
+
 Use `/roblox groups` to see all the public communities a player belongs to, with their role in each. `/roblox group` looks up one community.
 
-Try `/instagram user:mrbeast`, `/twitter user:NASA` or `/twitch user:kaicenat`. Each needs a username or profile link. A `~` means Instagram rounded the count. If the numbers came from an earlier lookup, the card says so.
+For Instagram, TikTok, X and Twitch, enter a username or a profile link. On Instagram, `~` means the count is rounded.
+
+<PreviewSteps labels={["Instagram", "TikTok", "X", "Twitch"]}>
+
+  <div>
+
+```text
+/instagram user:discord
+```
+
+![The verified @discord profile with its followers, following and post count.](/discord-instagram-lookup.png)
+
+  </div>
+
+  <div>
+
+```text
+/tiktok user:discord
+```
+
+![Discord’s TikTok profile with its follower count, likes and videos.](/discord-tiktok-lookup.png)
+
+  </div>
+
+  <div>
+
+```text
+/twitter user:NASA
+```
+
+![NASA’s X profile with its banner, avatar, website and join date.](/discord-twitter-lookup.png)
+
+  </div>
+
+  <div>
+
+```text
+/twitch user:rocketleague
+```
+
+![Rocket League is live on Twitch. The card shows the game, viewers and a Watch live button.](/discord-twitch-lookup.png)
+
+  </div>
+
+</PreviewSteps>
 
 ## Snapchat
 
@@ -112,21 +160,59 @@ Use a Java Edition name. Select the name to open NameMC or **Skin** to open the 
   <div>
 
 ```text
-/minecraft server address:play.example.com
+/minecraft server address:mc.hypixel.net
 ```
 
-Replace `play.example.com` with a Java Edition server address. Include the port if the server uses one, like `play.example.com:25566`. The card shows the player count, version and server message when available.
+Use a Java Edition server address. If the server uses a custom port, add it after the address.
 
-![zorex checks a Minecraft server. The example has 42 of 80 players online and shows the address below the server message.](/discord-minecraft-server.png)
+![A Hypixel server lookup showing the online player count, server message and Java Edition address.](/discord-minecraft-server.png)
 
 Run `/minecraft randomserver` to find an online server.
 
   </div>
 </PreviewSteps>
 
+## Steam, GitHub and weather
+
+<PreviewSteps labels={["Steam", "GitHub", "Weather"]}>
+
+  <div>
+
+```text
+/steam game title:Portal
+```
+
+![Portal on Steam with its cover, developer, release date and supported platforms.](/discord-steam-game.png)
+
+  </div>
+
+  <div>
+
+```text
+/github repo repo:discord/discord-api-docs
+```
+
+![Stars, forks and open issues on Discord’s API documentation repository.](/discord-github-repo.png)
+
+  </div>
+
+  <div>
+
+```text
+/misc weather city:Tokyo
+```
+
+![Clear skies in Tokyo with the temperature, humidity and wind speed.](/discord-weather.png)
+
+  </div>
+
+</PreviewSteps>
+
 ## Reverse image search
 
 Attach your own image to `/reverseimage` or paste a public image link. Choose **Google Lens** or **TinEye** in the private reply. Opening the search gives that site access to your image.
+
+![The private reply lets you open the uploaded image in Google Lens or TinEye.](/discord-image-search.png)
 
 ## Server lookups
 
@@ -148,7 +234,17 @@ Run `/serverinfo` to check who owns the server, how many members it has and how 
 | `/banlist` | Banned users. |
 | `/timezone list` | Saved timezones for members of the server. |
 
-![zorex checks how many members joined the bored server today and over the last week.](/discord-membercount.png)
+<PreviewSteps labels={["Member count", "Joins", "Role", "Channel"]}>
+
+![How many members joined the bored server today and over the last week.](/discord-membercount.png)
+
+![Recent joins with account ages and join times.](/discord-recent-joins.png)
+
+![The Moderator role, its six members and five permissions.](/discord-moderator-role.png)
+
+![The topic, category and slowmode for #chat.](/discord-channel-info.png)
+
+</PreviewSteps>
 
 ## Reminders
 

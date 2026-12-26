@@ -91,6 +91,8 @@ Message or Script: {embed}$v{title: Trap Channel}$v{description: Sending a messa
 
 Customize the warning notice shown in `#honeypot`. Messages support plain text, bored's embed script format, or [Components V2 container scripts](/scripting/components).
 
+![The notice uses variables for the punishment and the number of accounts caught.](/discord-honeypot-edit-notice.png)
+
 Whenever an account triggers the honeypot, the notice message automatically refreshes with the updated `{honeypot.caught}` count.
 
 <Tabs items={["View notice", "Reset notice"]}>
@@ -121,6 +123,8 @@ Reset the notice message back to the default layout.
 ```
 
 This shows whether Honeypot is enabled, the trap channel, the alert channel, the punishment list, the notice status, and the current caught count.
+
+![Honeypot has caught one account. The settings show a timeout and alerts in #mod-logs.](/discord-honeypot-settings.png)
 
 ## Disable
 

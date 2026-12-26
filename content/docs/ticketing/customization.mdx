@@ -17,6 +17,8 @@ For a classic embed, paste this into the form.
 {embed}$v{title: Need help with {guild.name}?}$v{description: Open a private ticket for help with roles, channels or commands.}
 ```
 
+![The panel asks "Need help with bored?" and offers a Create a ticket button.](/discord-ticket-custom-panel.png)
+
 Saving the message updates the public panel immediately. **Preview** shows you the saved message privately with its controls disabled. Use **Send Panel** to [replace the panel or move it to another channel](/ticketing/panels-and-options#resend-a-panel).
 
 Choose **Edit** beside **Ticket options**. Select an option and open **Appearance** to change its label, emoji or color. Edit **Option display** to [switch to a dropdown](/ticketing/panels-and-options#build-a-multi-option-panel).
@@ -28,6 +30,8 @@ The welcome appears **inside the ticket**. Choose **Edit** beside **Ticket optio
 ```text
 {component}$v{container}$v{text: ### {panel.name} | Ticket #{ticket.number.padded}}$v{text: {user}, which role are you missing? Tell us where you tried to get it.}
 ```
+
+![The welcome for General support ticket 0042 asks vanity which role is missing.](/discord-ticket-custom-welcome.png)
 
 Use **Edit Components** to customize **Close** and **Claim**. With a Components V2 script, bored adds the buttons to the last container. You can also save plain text or a classic embed. Saving the welcome updates open tickets for this option.
 
@@ -46,7 +50,13 @@ Run `/ticket forms panel:Support` and choose **General support**. Press **New Qu
 
 Save both questions. If **Ask questions** is off, press **Off** to turn it on. Members see the form after choosing this option.
 
+<PreviewSteps labels={["Staff view", "Member form"]}>
+
+![The form editor shows both questions with their answer styles and Ask questions enabled.](/discord-ticket-forms.png)
+
 ![The General support form asks vanity which command they tried and what happened.](/discord-ticket-form.png)
+
+</PreviewSteps>
 
 Answers appear in a separate card below the welcome, in the same message. If they’re too long, bored attaches `ticket-answers.txt` to that message.
 
@@ -55,6 +65,8 @@ Answers appear in a separate card below the welcome, in the same message. If the
 Each option supports **five questions** with up to **1,000 characters** per text answer.
 
 For multiple choice, set the answer type to **Select** and press **Add Option**. Pick **Single Select** for one answer or **Multi Select** for several. If the form has just one select question, members answer it in a private menu.
+
+![The required question "Where did it happen?" lets members choose Discord or Website.](/discord-ticket-question-select.png)
 
 ## Variables
 

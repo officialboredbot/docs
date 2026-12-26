@@ -25,7 +25,13 @@ Leave out `channel` to use the saved destination. bored posts the replacement be
 
 This example puts **Get help** and **Report a member** in a single dropdown.
 
+<PreviewSteps labels={["Dropdown", "Button settings"]}>
+
 ![The public panel offers Get help for command issues and Report a member for private reports to moderators.](/discord-ticket-menu.png)
+
+![The Appearance form shows the Get help label, ticket emoji and gray button color.](/discord-ticket-button-appearance.png)
+
+</PreviewSteps>
 
 1. In **Support**, choose **Edit** beside **Ticket options**. Select the first option, then **Ticket Settings**. Set **Option name** to **General support** and **Support roles** to `@Support`.
 2. Under **Appearance**, use `Get help` as the label. Add `Commands, setup or server settings` as its dropdown description.
@@ -64,6 +70,8 @@ Set **Open tickets per user** in each option’s **Ticket Settings**. Disabling 
 ### Auto-claim on reply
 
 Under **Ticket options**, choose an option and open **Claiming**. Turn on **Claiming** and **Auto-claim on reply**. Auto-claim starts off for each option.
+
+![General support has both Claiming and Auto-claim on reply enabled.](/discord-ticket-option-claim.png)
 
 The first staff reply claims the ticket. Saved replies count once Discord delivers them. Previews, commands, bots and the opener’s messages don’t count.
 

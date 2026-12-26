@@ -20,6 +20,17 @@ welcome to **{guild.name}**, {user.mention}
 
 Use `{guild.count_formatted}` for `3,402` or `{guild.count}` for `3402`. If bored can't tell who sent the invite, `{inviter.mention}` shows `n/a`. Leave out the second line if you don't track invites.
 
+## Show account and join dates
+
+In `/customize createembed`, paste this into **Message or Script**. `:D` shows the date in your time zone. `:R` shows how long ago you joined.
+
+```text
+{embed}$v{author: {user.display_name} && {user.display_avatar}}$v{description: Account created <t:{user.created_at_timestamp}:D>
+Joined **{guild.name}** <t:{user.joined_at_timestamp}:R>}
+```
+
+![vanity created their account on September 24, 2024 and joined bored 19 days ago.](/discord-variables-dates.png)
+
 ## Variable reference
 
 `{guild}` is short for `{guild.name}`. `{channel}` gives the channel name. In a VoiceMaster announcement, that's the new voice channel.

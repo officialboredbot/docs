@@ -7,10 +7,11 @@ import { FiCheck, FiLink, FiChevronLeft, FiChevronRight, FiMaximize, FiMinus, Fi
 
 const StepsContext = createContext(null);
 
-// The Discord renderer captures two image pixels per CSS pixel. Leave
-// ordinary documentation images, such as the board and editor, untouched.
+// Discord previews use a 2x display at 80% zoom. Match the client at 100%.
+const discordScale = 2 * 0.8;
+
 function displayWidth(src, pixels) {
-  return /\/(?:discord-|activity-)/.test(src) ? pixels / 2 : pixels;
+  return /\/(?:discord-|activity-)/.test(src) ? Math.round(pixels / discordScale) : pixels;
 }
 
 export function PreviewSteps({ labels, children }) {

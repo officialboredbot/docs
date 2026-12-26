@@ -30,13 +30,15 @@ Open `/streak config` with **Manage Server**. Turn on **Track messages**, then s
 
 ## Restores and grace period
 
-One credit restores the most recent missed day. Set **Starting restores** and **Restore window** in `/streak config` or use these commands.
+Run `/streak restore` to spend one credit on your most recent missed day. Set **Starting restores** and **Restore window** in `/streak config` or use these commands.
 
 | Command | What it does |
 | --- | --- |
 | `/streak restores amount:2` | Start members with two credits. You can set this from 0 to 100. |
 | `/streak restorewindow days:3` | Give members three days to restore a streak. The window can be 1 to 30 days. |
 | `/streak grantrestore member:@vanity amount:1` | Give vanity one extra credit. |
+
+![vanity uses a restore to get back to a 12-day streak.](/discord-streak-restored.png)
 
 ## Reward roles
 
@@ -48,3 +50,5 @@ With **Manage Roles**, run `/streak add role:@Regular streak:7` to give members 
 | `/streak update role:@Regular streak:14` | Move the **Regular** reward from 7 days to 14. |
 | `/streak remove streak:14` | Remove the 14-day reward. |
 | `/streak sync` | Check everyone’s roles and remove rewards for expired streaks. |
+
+![Regular unlocks after 7 days and Unstoppable after 30 days.](/discord-streak-roles.png)

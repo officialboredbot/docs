@@ -52,25 +52,31 @@ Once tracking is on, `/wordstats leaderboard word:bored` shows who says "bored" 
   </Tab>
 </Tabs>
 
+![zorex said "bored" 42 times, followed by vanity with 31.](/discord-wordstats-top.png)
+
 ## Channel filtering
 
-Use `ignore` to skip text channels or categories. Use `whitelist` to choose where to count words.
+Use `ignore` to skip a text channel or `whitelist` to choose where to count words.
 
 <Tabs items={["Ignore", "Whitelist"]}>
   <Tab>
 
 ```text
-/wordstats ignore [action:<add|remove|list|reset>] [channel:<channel>]
+/wordstats ignore action:add channel:#cmd
+/wordstats ignore action:remove channel:#cmd
 ```
 
   </Tab>
   <Tab>
 
 ```text
-/wordstats whitelist [action:<add|remove|list|reset>] [channel:<channel>]
+/wordstats whitelist action:add channel:#chat
+/wordstats whitelist action:remove channel:#chat
 ```
 
   </Tab>
 </Tabs>
 
-Once you add a channel to the whitelist, bored counts words only in the channels on that list.
+If `#chat` is the only channel on the whitelist, bored counts words only there.
+
+![bored confirms that word tracking is allowed in #chat.](/discord-wordstats-whitelist.png)
