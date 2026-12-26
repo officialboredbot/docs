@@ -5,15 +5,24 @@ section: Miscellaneous
 icon: music
 ---
 
-Join a voice channel, then run `/music play` in a text channel like `#cmd`. Enter a song name or link in `query`. To play your own audio file, leave `query` blank and choose `attachment`.
+Join a voice channel and run `/music play` in a text channel like `#cmd`. Enter the artist and song title in `query`. bored tries YouTube Music first for song searches.
 
 ```text
 /music play query:Travis Scott ASTROTHUNDER
 ```
 
-![bored shows ASTROTHUNDER, who queued it, the time left and buttons for the previous and next tracks.](/discord-music-playing.png)
+![ASTROTHUNDER by Travis Scott with the album cover, time left and controls to go back or skip.](/discord-music-playing.png)
 
-You can skip or go back a track while you’re in the same voice channel as bored.
+For a specific version, paste its link into `query`. To play your own file, leave `query` blank and choose `attachment`.
+
+## Choose a source
+
+Start `query` with `youtube:` to search YouTube videos or `soundcloud:` to search SoundCloud.
+
+```text
+/music play query:youtube:Travis Scott ASTROTHUNDER
+/music play query:soundcloud:Travis Scott ASTROTHUNDER
+```
 
 ## Change the queue
 
@@ -23,11 +32,23 @@ Run `/music play` again to add a song to the end of the queue. To hear it next, 
 /music play query:next Kendrick Lamar PRIDE.
 ```
 
-Send `@bored queue` to see the order and who requested each song.
+Send `@bored queue` to see what’s next. Position `1` is the next song.
 
-![zorex checks the queue. PRIDE. is first, Pink + White is second and Good Days is third.](/discord-music-queue.png)
+Move **Good Days** from third to first without interrupting **ASTROTHUNDER**.
 
-Positions start at `1` for the next song. Here, `/music queue move position:3 new_position:1` puts **Good Days** first.
+```text
+/music queue move position:3 new_position:1
+```
+
+<PreviewSteps labels={["Before", "Move", "After"]}>
+
+![PRIDE. is first in the queue, Pink + White is second and Good Days is third.](/discord-music-queue.png)
+
+![bored confirms the move.](/discord-music-move.png)
+
+![Good Days is now first in the queue. ASTROTHUNDER is still playing.](/discord-music-moved.png)
+
+</PreviewSteps>
 
 | Command | What it does |
 | --- | --- |
@@ -38,12 +59,27 @@ Positions start at `1` for the next song. Here, `/music queue move position:3 ne
 
 ## Playback
 
+Join the same voice channel as bored to use the controls. Set the volume to 70% or repeat the current song.
+
+```text
+/music volume volume:70
+/music repeat mode:track
+```
+
+<PreviewSteps labels={["Volume", "Repeat"]}>
+
+![bored sets the volume to 70%.](/discord-music-volume.png)
+
+![Repeat mode is set to track.](/discord-music-repeat.png)
+
+</PreviewSteps>
+
+To repeat the whole queue, choose `queue` for `mode`. Choose `off` to stop repeating.
+
 | Command | What it does |
 | --- | --- |
 | `/music pause` and `/music resume` | Pause and continue the current song. |
 | `/music previous` and `/music skip` | Go back one song or skip ahead. |
-| `/music volume volume:70` | Set playback volume to 70%. |
-| `/music repeat mode:track` | Repeat this song. Choose `queue` for the whole queue or `off` to stop repeating. |
 | `/music disconnect` | Disconnect bored from voice. |
 
 ## Find a song you heard
@@ -54,7 +90,15 @@ Positions start at `1` for the next song. Here, `/music queue move position:3 ne
 
 ## Voice channel status
 
-Use `/music mystatus setting:off` to keep your requests out of this server's voice channel status. They still appear in the queue. Use `on` to show them again if the server allows it.
+Hide your requests from this server’s voice channel status. They’ll still appear in the queue.
+
+```text
+/music mystatus setting:off
+```
+
+![bored confirms that your song requests won’t appear in the voice status.](/discord-music-mystatus.png)
+
+Choose `on` to show your requests again if the server allows it.
 
 With **Manage Server**, use `/music status setting:off` to turn off song titles for the whole server.
 

@@ -57,25 +57,6 @@ Check #events for this week's games!
 
 Intervals accept duration formats like `30m`, `1h`, or `1d`.
 
-## Preview or remove timers
-
-<Tabs items={["Preview message", "Remove timer"]}>
-  <Tab>
-
-```text
-/timer view channel:#announcements
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/timer remove channel:#announcements
-```
-
-  </Tab>
-</Tabs>
-
 ## View active timers
 
 ```text
@@ -84,11 +65,38 @@ Intervals accept duration formats like `30m`, `1h`, or `1d`.
 
 ![Timers post in #reminders every 30 minutes and #announcements every six hours.](/discord-timer-list.png)
 
+## Preview or remove timers
+
+Check the saved message without pinging anyone. Removing a timer stops repeats in that channel only.
+
+<PreviewSteps labels={["Preview", "Remove"]}>
+
+  <div>
+
+```text
+/timer view channel:#announcements
+```
+
+![bored previews the reminder to check #events for this week’s games.](/discord-timer-preview.png)
+
+  </div>
+  <div>
+
+```text
+/timer remove channel:#announcements
+```
+
+![bored removes the repeating message from #announcements.](/discord-timer-removed.png)
+
+  </div>
+
+</PreviewSteps>
+
 ## Activity requirement
 
-Use `/timer activity` to control whether timers wait for conversation. This setting applies to every timer in the server.
+Turn on `/timer activity` to skip reminders in quiet channels. This applies to every timer in the server.
 
-<Tabs items={["Enable activity gate", "Disable activity gate"]}>
+<Tabs items={["On", "Off"]}>
   <Tab>
 
 ```text
@@ -105,6 +113,8 @@ Use `/timer activity` to control whether timers wait for conversation. This sett
   </Tab>
 </Tabs>
 
-With activity checks on, someone must have posted in the last 30 minutes and after the timer was created, changed or last sent. Bots, webhooks and system notices don't count. Give bored **Read Message History** so it can check the channel.
+![bored turns on the channel activity requirement for all timers.](/discord-timer-active.png)
+
+Give bored **Read Message History** so it can check the channel. Someone must have posted in the last 30 minutes and since the timer was created, edited or last sent. Bots, webhooks and system notices don't count.
 
 For example, a timer set to `10m` posts at noon. If nobody speaks, it skips 12:10. When someone writes at 12:14, the next check sends one message. Missed repeats don't pile up.

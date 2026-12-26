@@ -53,19 +53,23 @@ Run `/invites user` to check your own invites, or pick a member. bored adds bonu
 
 ### View invited members
 
-Check who joined through a member’s invites. Use `page` to move through a longer list.
+See who joined, when they joined and whether they’re still in the server. If a join doesn’t count, the list shows why.
 
 ```text
-/invites invited member:@vanity page:1
+/invites invited member:@mime page:1
 ```
+
+![mime invited miyu and arz. miyu still needs the required role.](/discord-invites-invited-members.png)
 
 ### Active invite codes
 
-Check which invite codes a member created that still work.
+With **Manage Server**, check where each invite leads, how often people used it and when it expires. Leave `member` blank to see your own codes.
 
 ```text
-/invites invitecodes [member:<user>]
+/invites invitecodes member:@zorex
 ```
+
+![zorex has two active invites. The #chat invite has 18 uses and never expires. The #media invite expires in two days.](/discord-invites-active-codes.png)
 
 ## Leaderboard
 
@@ -99,23 +103,27 @@ Run `/invites roles sync` to update existing members. To remove the 10-invite re
 
 ## Anti-fake invite requirements
 
-Set the conditions a new member must meet before the invite counts.
+With **Manage Server**, set an account age, a required role or both. bored marks the invite as fake until the new member meets all the requirements.
 
 ### Minimum account age
 
-Mark invites as fake when the new account is less than seven days old.
+Count invites once the account is at least seven days old. Set `days:0` to remove the age limit.
 
 ```text
 /invites requiredage days:7
 ```
 
+![bored sets the minimum account age to seven days.](/discord-invites-age-rule.png)
+
 ### Required roles
 
-Wait until the new member gets a verification role before counting the invite.
+Require `@Verified` before an invite counts. Leave `role` blank to clear the requirement.
 
 ```text
 /invites requiredroles role:@Verified
 ```
+
+![New members need @Verified for their invite to count.](/discord-invites-verified-role.png)
 
 ## Manual adjustments & reset
 

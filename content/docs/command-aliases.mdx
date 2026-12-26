@@ -48,17 +48,29 @@ Put a phrase in double quotes to keep it together as one argument.
 
 ### Role shortcut
 
+Use `pic` to give someone the **Pic-Perms** role. Run the shortcut again to remove it.
+
 ```text
 /alias add shortcut:pic command:role {0} Pic-Perms
 ```
 
-`@bored pic @vanity` gives vanity the **Pic-Perms** role. If vanity already has it, the same shortcut removes it.
+![bored saves pic as a shortcut for toggling the Pic-Perms role.](/discord-alias-role.png)
+
+Try it with `@bored pic @vanity`.
 
 ## Manage aliases
 
-Run `/alias manage` to add, view or remove a server alias. Only you can use the menu. Pick a single word that isn't already a command.
+Run `/alias manage` to view or remove shortcuts. Only you can use the menu.
+
+You can also add a shortcut here. Press **Add**, enter `pic` under **Alias** and `role {0} Pic-Perms` under **Command**. Pick a single word that isn't already a command.
+
+<PreviewSteps labels={["Add a shortcut", "Saved aliases"]}>
+
+![The New alias form pairs pic with the role command and a member placeholder.](/discord-alias-new.png)
 
 ![zorex selects pic in the alias menu. The list shows the commands for clean, m10 and pic.](/discord-alias-manage.png)
+
+</PreviewSteps>
 
 | Command | What it does |
 | --- | --- |

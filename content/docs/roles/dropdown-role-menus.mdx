@@ -60,6 +60,8 @@ Run `/embed create name:notifications` and paste this into **Message or Script**
   </Tab>
 </Tabs>
 
+![bored creates menu 1 with @Announcements as the first option.](/discord-role-menu-create.png)
+
 ## Add options to an existing menu
 
 Use `menu:1` for the first dropdown on this message. Leave `label` blank to show the role name.
@@ -82,18 +84,13 @@ Use `menu:1` for the first dropdown on this message. Leave `label` blank to show
   </Tab>
 </Tabs>
 
+![bored adds @Events to menu 1 as option 2.](/discord-role-menu-add-events.png)
+
 ## Edit menu settings
 
-Change the prompt, the mode or how many roles members can select in one go.
+Use `placeholder` for the prompt and `max_values` for the number of roles members can select at once.
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/autorole rolemenu edit message_link:<URL> menu:<menu index> [mode:<mode>] [max_values:<1-25>] [placeholder:<text>]
-```
-
-  </Tab>
+<Tabs items={["Example", "Syntax"]}>
   <Tab>
 
 ```text
@@ -101,7 +98,16 @@ Change the prompt, the mode or how many roles members can select in one go.
 ```
 
   </Tab>
+  <Tab>
+
+```text
+/autorole rolemenu edit message_link:<URL> menu:<menu index> [mode:<mode>] [max_values:<1-25>] [placeholder:<text>]
+```
+
+  </Tab>
 </Tabs>
+
+![Menu 1 now lets members select up to three roles at once.](/discord-role-menu-edit.png)
 
 ## View & inspect menus
 
@@ -124,6 +130,8 @@ Check the menu and option numbers before removing a role.
 
 This removes **Events**, the second option in the example.
 
+![bored removes @Events from menu 1.](/discord-role-menu-remove-events.png)
+
   </Tab>
   <Tab>
 
@@ -131,7 +139,7 @@ This removes **Events**, the second option in the example.
 /autorole rolemenu delete message_link:https://discord.com/channels/1/2/3 menu:1
 ```
 
-Deletes dropdown row #1 completely.
+Removes menu 1 and all its options.
 
   </Tab>
   <Tab>

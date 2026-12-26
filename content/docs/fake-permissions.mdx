@@ -7,8 +7,6 @@ icon: key
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Give staff access to a command in bored without changing what they can do in Discord.
-
 ## How Fake Permissions work
 
 With `ban_members`, `@Moderator` can ban through bored. The role's **Ban Members** setting in Discord stays the same.
@@ -83,28 +81,34 @@ To keep the ban permission, remove only `kick_members`.
   </Tab>
 </Tabs>
 
+![bored removes kick_members from @Moderator.](/discord-fakepermissions-removed.png)
+
 ## List fake permissions
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+Leave `role` blank to see every role. Choose `@Moderator` to check what’s left after removing `kick_members`.
+
+<PreviewSteps labels={["Before", "After"]}>
+
+  <div>
 
 ```text
-/settings fakepermissions list [role:<role>]
+/settings fakepermissions list
 ```
 
-  </Tab>
-  <Tab>
+![@Moderator can ban and kick through bored. @Helpers can manage messages.](/discord-fakepermissions-list.png)
+
+  </div>
+  <div>
 
 ```text
 /settings fakepermissions list role:@Moderator
 ```
 
-  </Tab>
-</Tabs>
+![@Moderator still has ban_members after losing kick_members.](/discord-fakepermissions-role.png)
 
-Leave `role` blank to see every role with fake permissions. Here's the list before removing `kick_members`.
+  </div>
 
-![@Moderator can ban and kick through bored. @Helpers can manage messages.](/discord-fakepermissions-list.png)
+</PreviewSteps>
 
 ## Reset all fake permissions
 
