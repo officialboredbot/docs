@@ -7,7 +7,7 @@ icon: magnifying-glass
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Run `/userinfo` for your own profile. To check someone else, choose them in `user`. **Created** shows when they joined Discord. In a server, **Joined** shows when they joined it.
+Run `/userinfo` for your profile or pick a member to see theirs. **Created** is when they joined Discord. **Joined** is when they joined your server.
 
 <PreviewSteps labels={["Look up zorex", "Look up vanity"]}>
   <div>
@@ -70,6 +70,8 @@ Use `/lookup watch username:vanity` to get one DM the next time bored sees that 
 
 ## Social profiles
 
+### Roblox
+
 For a Roblox profile or avatar, enter a username, user ID or profile link in `username`. For a community, enter the group ID or link in `group`.
 
 ```text
@@ -85,17 +87,19 @@ Choose **Outfit** to see what someone is wearing. **Communities** and **Past nam
 
 Use `/roblox groups` to see all the public communities a player belongs to, with their role in each. `/roblox group` looks up one community.
 
-For Instagram, TikTok, X and Twitch, enter a username or a profile link. On Instagram, `~` means the count is rounded.
+### Instagram, TikTok and X
 
-<PreviewSteps labels={["Instagram", "TikTok", "X", "Twitch"]}>
+Enter a username or paste a profile link. On Instagram, `~` marks a rounded count.
+
+<PreviewSteps labels={["Instagram", "TikTok", "X"]}>
 
   <div>
 
 ```text
-/instagram user:discord
+/instagram user:kyliejenner
 ```
 
-![The verified @discord profile with its followers, following and post count.](/discord-instagram-lookup.png)
+![Kylie’s Instagram profile with @kyliejenner, about 379 million followers, 159 following and 7,405 posts.](/discord-instagram-lookup.png)
 
   </div>
 
@@ -105,7 +109,7 @@ For Instagram, TikTok, X and Twitch, enter a username or a profile link. On Inst
 /tiktok user:discord
 ```
 
-![Discord’s TikTok profile with its follower count, likes and videos.](/discord-tiktok-lookup.png)
+![Discord’s verified TikTok profile with its bio, followers, likes, videos and join date.](/discord-tiktok-lookup.png)
 
   </div>
 
@@ -115,19 +119,25 @@ For Instagram, TikTok, X and Twitch, enter a username or a profile link. On Inst
 /twitter user:NASA
 ```
 
-![NASA’s X profile with its banner, avatar, website and join date.](/discord-twitter-lookup.png)
+![NASA’s profile on X with its banner, bio, post count and website.](/discord-twitter-lookup.png)
 
   </div>
 
-  <div>
+</PreviewSteps>
+
+### Twitch
+
+Enter a channel name or paste a Twitch link.
 
 ```text
 /twitch user:rocketleague
 ```
 
-![Rocket League is live on Twitch. The card shows the game, viewers and a Watch live button.](/discord-twitch-lookup.png)
+<PreviewSteps labels={["Live", "Offline"]}>
 
-  </div>
+![The Rocket League grand final with the stream’s start time, viewer count and Watch live button.](/discord-twitch-lookup.png)
+
+![Rocket League’s offline profile with the channel banner, last stream and follower count.](/discord-twitch-offline-lookup.png)
 
 </PreviewSteps>
 
@@ -192,7 +202,7 @@ Run `/minecraft randomserver` to find an online server.
 /github repo repo:discord/discord-api-docs
 ```
 
-![Stars, forks and open issues on Discord’s API documentation repository.](/discord-github-repo.png)
+![Discord’s API docs on GitHub with stars, forks, issues and a breakdown of the languages used.](/discord-github-repo.png)
 
   </div>
 
