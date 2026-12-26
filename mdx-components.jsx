@@ -14,7 +14,11 @@ function codeText(children) {
 }
 
 function CodeBlock(props) {
-  const lines = codeText(props.children).trim().split("\n");
+  const text = codeText(props.children).trim();
+  if (!props.title && /^\{(?:component|embed)\}\$v/.test(text)) {
+    return <CommandExamples lines={[text]} script />;
+  }
+  const lines = text.split("\n");
   const commands = !props.title && lines.every((line) => /^\/[\w-]+(?:\s|$)/.test(line));
   if (commands) return <CommandExamples lines={lines} />;
   return <defaultMdxComponents.pre {...props} />;

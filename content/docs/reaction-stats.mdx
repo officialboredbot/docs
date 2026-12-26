@@ -9,68 +9,47 @@ Choose up to **3 emojis** to track. Each reaction adds one to the message author
 
 ## Setup and tracked emojis
 
-<Tabs items={["Enable", "Disable", "Add emoji", "Remove emoji", "List"]}>
-  <Tab>
+Enable tracking, add the emojis you want to count, then check the list.
 
 ```text
 /reactstats enable
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/reactstats disable
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/reactstats add emoji:<emoji>
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/reactstats remove emoji:<emoji>
-```
-
-  </Tab>
-  <Tab>
-
-```text
+/reactstats add emoji:⭐
+/reactstats add emoji:🔥
+/reactstats add emoji:💯
 /reactstats list
 ```
 
-  </Tab>
-</Tabs>
+![bored tracks star, fire and 100 reactions.](/discord-reactstats-tracked.png)
 
-![bored tracks ⭐, 🔥 and 💯 reactions.](/discord-reactstats-tracked.png)
+Run `/reactstats remove emoji:💯` to stop counting one emoji or `/reactstats disable` to turn off tracking.
 
 ## Check member counts and leaderboard
 
-<Tabs items={["Member stats", "Leaderboard"]}>
-  <Tab>
+Choose one of your tracked emojis. Leave `member` blank to see your own count.
+
+<PreviewSteps labels={["Member stats", "Leaderboard"]}>
+
+<div>
 
 ```text
-/reactstats user [member:<user>] [emoji:<string>]
+/reactstats user member:@vanity emoji:⭐
 ```
 
-  </Tab>
-  <Tab>
+![vanity has received 47 stars and needs four more to tie for first.](/discord-reaction-counts.png)
+
+</div>
+
+<div>
 
 ```text
-/reactstats leaderboard [emoji:<string>]
+/reactstats leaderboard emoji:🔥
 ```
 
-  </Tab>
-</Tabs>
+![arz leads with 34 fire reactions. vanity is second with 26.](/discord-reactstats-board.png)
 
-After tracking ⭐ with `/reactstats add emoji:⭐`, run `/reactstats user member:@vanity emoji:⭐` to see how many stars vanity has received.
+</div>
 
-![vanity has received 47 stars, ranks second out of 38 members and needs four more stars to tie for first.](/discord-reaction-counts.png)
+</PreviewSteps>
 
 ## Customize the member reply
 

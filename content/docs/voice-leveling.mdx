@@ -9,15 +9,31 @@ import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
 ## Check your time in voice
 
-Run `/voicelevel stats` to check your rank, time in voice and XP. The voice leaderboard ranks members by time in voice. The stream leaderboard adds camera and screen sharing time and shows both amounts.
+Run `/voicelevel stats` for your own rank, time in voice and XP. Pick a member to check theirs. The leaderboard ranks members by time in voice.
+
+<PreviewSteps labels={["Member stats", "Leaderboard"]}>
+
+<div>
 
 ```text
 /voicelevel stats member:@vanity
-/voicelevel leaderboard
-/voicelevel stream leaderboard
 ```
 
-![zorex checks vanity’s time in voice, sessions, XP and rank.](/discord-voicerank.png)
+![vanity has spent 8 hours and 30 minutes in voice across 14 sessions.](/discord-voicerank.png)
+
+</div>
+
+<div>
+
+```text
+/voicelevel leaderboard
+```
+
+![vanity leads the server with 8 hours and 30 minutes in voice, followed by zorex.](/discord-voicelevel-board.png)
+
+</div>
+
+</PreviewSteps>
 
 For a daily graph, try [`/stats chart voice days:7`](/activity-stats#check-one-metric).
 
@@ -179,37 +195,36 @@ Reset a single member or wipe all voice level data:
 
 ## Screen share & camera tracking
 
-Run `/voicelevel stream stats user:@vanity` to see how long vanity shared their screen and used their camera.
-
-<Tabs items={["Enable", "Disable", "Stats", "Leaderboard"]}>
-  <Tab>
+Turn on tracking to count time spent sharing a screen or using a camera.
 
 ```text
 /voicelevel stream enable
 ```
 
-  </Tab>
-  <Tab>
+The leaderboard adds both times together. In this example, vanity streamed for 2 hours and 34 minutes and used the camera for 47 minutes.
+
+<PreviewSteps labels={["Member stats", "Leaderboard"]}>
+
+<div>
 
 ```text
-/voicelevel stream disable
+/voicelevel stream stats user:@vanity
 ```
 
-  </Tab>
-  <Tab>
+![vanity shared their screen in six sessions and used the camera in three.](/discord-voicelevel-stream-stats.png)
 
-```text
-/voicelevel stream stats [user:<user>]
-```
+</div>
 
-  </Tab>
-  <Tab>
+<div>
 
 ```text
 /voicelevel stream leaderboard
 ```
 
-  </Tab>
-</Tabs>
+![vanity leads with a combined 3 hours and 21 minutes of screen sharing and camera time.](/discord-voicelevel-stream-board.png)
 
-![vanity streamed for 2 hours and 34 minutes and used the camera for 47 minutes, totaling 3 hours and 21 minutes.](/discord-voicelevel-stream-stats.png)
+</div>
+
+</PreviewSteps>
+
+To stop counting both, use `/voicelevel stream disable`.

@@ -5,7 +5,7 @@ section: Resources
 icon: variable
 ---
 
-Variables let you write one message for everyone. In a welcome message, `{user.mention}` tags the person who joined. In a VoiceMaster announcement, it tags the person who created the voice channel.
+bored fills in each variable when it sends the message. In a [welcome message](/messages/welcome-messages), `{user.mention}` tags the new member. In a [VoiceMaster announcement](/voicemaster), it tags the person who opened the voice channel.
 
 ## Show who invited someone
 
@@ -30,6 +30,16 @@ Joined **{guild.name}** <t:{user.joined_at_timestamp}:R>}
 ```
 
 ![vanity created their account on September 24, 2024 and joined bored 19 days ago.](/discord-variables-dates.png)
+
+## Show a level change
+
+Run `/levels message set` and paste this into **Message or Script**. [Leveling](/leveling#level-up-notifications) supplies the old and new levels when a member earns XP.
+
+```text
+{user.mention} went from level **{level.old_rank}** to **{level.new_rank}** in {guild.name}.
+```
+
+![vanity went from level 3 to 4 in bored.](/discord-variables-level.png)
 
 ## Variable reference
 
@@ -164,21 +174,21 @@ Invite variables are only available in systems that know which invite was used.
   </Tab>
   <Tab>
 
-Leveling variables are only available in systems that provide level-up context.
+Use these in [level-up messages](#show-a-level-change).
 
 | Variable | Output |
 | --- | --- |
-| `{level.new_rank}` | Member's new level or rank. |
+| `{level.new_rank}` | New level. `{level}` gives the same number. |
 | `{level.old_rank}` | Member's previous level or rank. |
 | `{level.current_xp}` | Current XP after the update. |
 | `{level.next_xp}` | XP needed for the next level target. |
 | `{level.total_xp}` | Total accumulated XP. |
-| `{level.user_xp}` | Member XP value used in the level message context. |
+| `{level.user_xp}` | Same as `{level.total_xp}`. |
 
   </Tab>
   <Tab>
 
-Boost variables are only available in boost-aware systems.
+Use these in [boost messages](/scripting/embeds#variables-inside-embeds).
 
 | Variable | Output |
 | --- | --- |
@@ -188,7 +198,7 @@ Boost variables are only available in boost-aware systems.
   </Tab>
   <Tab>
 
-Bump reminder variables are only available in bump reminder messages.
+Use these in a [bump reminder](/bump-reminder).
 
 | Variable | Output |
 | --- | --- |
@@ -198,7 +208,7 @@ Bump reminder variables are only available in bump reminder messages.
   </Tab>
   <Tab>
 
-Punishment variables are only available in invoke and punishment message templates such as ban, kick, timeout, jail, warn, and similar DM or response messages.
+Use these in moderation replies or DMs for actions like bans, timeouts and warnings.
 
 | Variable | Output |
 | --- | --- |

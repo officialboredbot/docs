@@ -14,7 +14,7 @@ bored tracks joins and leaves by invite code. Each member can check their invite
 
 <Steps>
   <Step title="Enable tracking">
-    Invite tracking is off by default. Run this command to start counting joins.
+    Turn on tracking to start counting new joins.
 
 ```text
 /invites enable
@@ -33,70 +33,29 @@ bored tracks joins and leaves by invite code. Each member can check their invite
 
 ### Member invite statistics
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/invites user [member:<user>]
-```
-
-  </Tab>
-  <Tab>
+Run `/invites user` to check your own invites, or pick a member. bored adds bonuses to joins and subtracts leaves. It shows fake invites separately.
 
 ```text
 /invites user member:@vanity
 ```
 
-  </Tab>
-</Tabs>
-
-vanity has **16 invites** after 18 joins, 4 leaves and 2 bonus invites from staff.
-
-![zorex checks vanity's invite count. bored shows 16 total invites and lists the two fake invites separately.](/discord-invite-counts.png)
+![vanity has 16 invites after 18 joins, four leaves and two bonus invites.](/discord-invite-counts.png)
 
 ### Identify inviter
-
-Check who invited a member, which invite code they used and where it came from.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/invites inviter [target:<user>]
-```
-
-  </Tab>
-  <Tab>
 
 ```text
 /invites inviter target:@vanity
 ```
 
-  </Tab>
-</Tabs>
-
 ![vanity joined through an invite zorex created in #chat. The code has 18 uses.](/discord-invites-inviter.png)
 
 ### View invited members
 
-See everyone a member invited.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/invites invited [member:<user>] [page:<integer>]
-```
-
-  </Tab>
-  <Tab>
+Check who joined through a member’s invites. Use `page` to move through a longer list.
 
 ```text
 /invites invited member:@vanity page:1
 ```
-
-  </Tab>
-</Tabs>
 
 ### Active invite codes
 
@@ -108,59 +67,27 @@ Check which invite codes a member created that still work.
 
 ## Leaderboard
 
-See who has the most invites.
-
-<Tabs items={["View leaderboard", "Rename leaderboard"]}>
-  <Tab>
-
 ```text
-/invites leaderboard [page:1]
+/invites leaderboard
 ```
 
-  </Tab>
-  <Tab>
+![zorex leads with 25 invites. Each row shows joins, leaves, fake invites and bonuses.](/discord-invites-board.png)
 
-```text
-/invites leaderboardrename title:Summer Recruitment Leaderboard
-```
-
-  </Tab>
-</Tabs>
+With **Manage Server**, rename the leaderboard with `/invites leaderboardrename title:Top inviters`.
 
 ## Milestone reward roles
 
-Choose a role and how many invites a member needs to earn it.
-
-<Tabs items={["Add role", "Remove role", "View roles", "Sync roles"]}>
-  <Tab>
+Give members **Recruiter** at 10 invites and **VIP** at 25. Check both rewards with `/invites roles view`.
 
 ```text
 /invites roles add role:@Recruiter invites:10
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/invites roles remove invites:10
-```
-
-  </Tab>
-  <Tab>
-
-```text
+/invites roles add role:@VIP invites:25
 /invites roles view
 ```
 
-  </Tab>
-  <Tab>
+![The server awards Recruiter at 10 invites and VIP at 25 invites.](/discord-invites-rewards.png)
 
-```text
-/invites roles sync
-```
-
-  </Tab>
-</Tabs>
+Run `/invites roles sync` to update existing members. To remove the 10-invite reward, use `/invites roles remove invites:10`.
 
 ## Anti-fake invite requirements
 
@@ -168,33 +95,18 @@ Set the conditions a new member must meet before the invite counts.
 
 ### Minimum account age
 
-Choose how old an account must be when it joins.
-
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/invites requiredage days:<integer>
-```
-
-  </Tab>
-  <Tab>
+Mark invites as fake when the new account is less than seven days old.
 
 ```text
 /invites requiredage days:7
 ```
-
-  </Tab>
-</Tabs>
-
-bored marks invites from younger accounts as fake.
 
 ### Required roles
 
 Wait until the new member gets a verification role before counting the invite.
 
 ```text
-/invites requiredroles [role:@Verified]
+/invites requiredroles role:@Verified
 ```
 
 ## Manual adjustments & reset

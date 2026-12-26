@@ -27,11 +27,15 @@ For a message made of containers, buttons or media galleries, follow the [Compon
 
 ## Structure
 
-Start with `{embed}`, then separate each part with `$v`. The title below uses the name of the server where bored sends it.
+Run `/customize createembed`. In **Message or Script**, start with `{embed}` and separate each part with `$v`. Try this in a server with an icon.
 
 ```text
-{embed}$v{title: {guild.name} rules}$v{description: Read the rules in #rules before posting.}
+{embed}$v{title: {guild.name} icon}$v{description: [Open full size]({guild.icon})}$v{thumbnail: {guild.icon}}
 ```
+
+![The bored icon sits beside a link to the full-size image.](/discord-embed-icon.png)
+
+`{guild.name}` becomes the server name. `{guild.icon}` provides the same image for the thumbnail and the link.
 
 ### Welcome with a profile picture
 
@@ -66,7 +70,7 @@ Choose **Preview** in `/welcome manage` to see it with your [profile picture](/s
 
 ## Multiple embeds
 
-You can chain more than one embed in the same message by repeating `{embed}$v...` blocks. bored sends up to Discord's limit of **10** embeds per message.
+Start each new embed with `{embed}`. Discord allows up to **10 embeds** in one message.
 
 ```text
 {embed}$v{title: Movie night}$v{description: Friday at 8 PM UTC in the cinema voice channel.}
@@ -183,11 +187,15 @@ If Discord rejects a script as invalid, bored warns with `Invalid code` and a sh
 
 ## Variables inside embeds
 
-Embed scripts can use the same dynamic variables documented on the [Variables](/scripting/variables) page.
+For a [boost message](/messages/boost-messages), run `/settings boosts add channel:#boosts` and paste this in **Message or Script**.
 
 ```text
-{embed}$v{description: {user.mention} boosted **{guild.name}**!}$v{footer: {guild.count_formatted} members}
+{embed}$v{description: {user.mention} boosted **{guild.name}**!}$v{footer: {guild.boost_count} boosts}
 ```
+
+![The message names vanity and shows the server’s 14 boosts in the footer.](/discord-embed-boost.png)
+
+Use `{guild.boost_count}` for boosts and `{guild.count_formatted}` for members. See [all variables](/scripting/variables#variable-reference).
 
 ## JSON support
 

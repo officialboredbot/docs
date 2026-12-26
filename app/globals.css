@@ -370,6 +370,8 @@ html:has(.guide-dialog[open]) {
   overscroll-behavior: contain;
 }
 
+.guide-dialog[data-steps] .preview-window[data-fit] { touch-action: pan-y pinch-zoom; }
+
 .preview-canvas {
   position: relative;
   margin: auto;
@@ -475,6 +477,10 @@ html:has(.guide-dialog[open]) {
   padding-block: .6rem;
   font-family: var(--font-geist-mono);
 }
+
+.guide-command[data-script] { align-items: start; }
+.guide-command .script-separator { color: var(--color-fd-muted-foreground); }
+.guide-command .script-separator::before { content: "\A"; white-space: pre; }
 
 .guide-command button {
   display: grid;
