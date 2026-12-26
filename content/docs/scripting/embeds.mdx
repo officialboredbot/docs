@@ -5,8 +5,6 @@ section: Resources
 icon: code-bracket-square
 ---
 
-import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
-
 ## Build a message
 
 Open the [embed builder](https://bored.rest/embeds) and choose **Event** under **Templates**. For karaoke night, select **No color**, give the event a title and tell people where to request songs. Keep **When** and **Where** inline so they appear side by side when they fit.
@@ -79,111 +77,119 @@ Start each new embed with `{embed}`. Discord allows up to **10 embeds** in one m
 
 ![Two embeds in one message announce movie night and ask members to suggest a film.](/discord-embed-double.png)
 
-The visual builder exposes this limit as one primary embed plus up to nine additional image embeds. This lets one classic message display up to 10 large images while keeping the title, description, fields, and other rich content on the first embed.
+In the builder, add up to nine more images after the first embed. The title, description and fields stay on the first one.
 
-If Discord rejects a script as invalid, bored warns with `Invalid code` and a short fenced API detail instead of sending a broken embed.
+If you see `Invalid code`, check the field named in the error and try again.
 
 ## Advanced parts
 
-<Accordions>
-  <Accordion title="Author">
-    Use the shorthand form when you want to set the whole author in one part.
+Try each example in **Message or Script** with `/customize createembed`.
 
-    <Tabs items={["Syntax", "Example"]}>
-      <Tab>
+<PreviewSteps labels={["Author", "Fields", "Footer", "Buttons"]}>
+
+  <div>
+
+Show the sender’s name and avatar above the message.
+
+```text
+{embed}$v{author: {user.display_name} && {user.display_avatar}}$v{description: one more for duos?}
+```
+
+![vanity’s avatar and name appear above the message.](/discord-embed-author.png)
+
+  </div>
+
+  <div>
+
+Add `inline` to put two fields side by side. Leave it out for a full row.
+
+```text
+{embed}$v{title: Karaoke night}$v{field: When && Friday at 7 PM UTC && inline}$v{field: Where && Music && inline}$v{field: Requests && Reply with a song and artist.}
+```
+
+![When and Where sit side by side. Requests takes the full row below.](/discord-embed-inline-fields.png)
+
+  </div>
+
+  <div>
+
+Add a note and an icon below the message.
+
+```text
+{embed}$v{title: Clips of the week}$v{description: Voting closes on Sunday.}$v{footer: Picks by {user.display_name} && {user.display_avatar}}
+```
+
+![The footer shows zorex’s avatar beside “Picks by zorex”.](/discord-embed-footer.png)
+
+  </div>
+
+  <div>
+
+Use a link button to open a page or a Discord invite.
+
+```text
+{embed}$v{title: Need a hand?}$v{description: Check the docs or ask in the support server.}$v{button: https://docs.bored.rest && Documentation}$v{button: https://discord.gg/boredbot && Support}
+```
+
+![Two link buttons open the documentation and the support server.](/discord-embed-link-buttons.png)
+
+  </div>
+
+</PreviewSteps>
+
+The author accepts a name, an optional icon and an optional link. You can write the parts together or give each its own key.
+
+<Tabs items={["Shorthand", "Separate keys"]}>
+  <Tab>
 
 ```text
 {author: name && icon && url}
-```
-
-      </Tab>
-      <Tab>
-
-```text
-{embed}$v{author: {user.display_name} && {user.display_avatar}}
-```
-
-      </Tab>
-    </Tabs>
-
-    `icon` and `url` are optional. You can also split the author into dedicated keys with `author.name`, `author.icon`, `author.icon_url`, and `author.url`.
-  </Accordion>
-  <Accordion title="Fields">
-    Fields can be written as one shorthand entry or split into separate parts.
-
-    <Tabs items={["Shorthand", "Split keys"]}>
-      <Tab>
-
-```text
 {field: name && value && inline}
-```
-
-      </Tab>
-      <Tab>
-
-```text
-{field.name: Rules}$v{field.value: Read the rules first}$v{field.inline: true}
-```
-
-      </Tab>
-    </Tabs>
-
-    Add `inline` at the end of the shorthand field, or use `field.inline: true`, when you want that field to sit beside the others instead of taking a full row.
-  </Accordion>
-  <Accordion title="Footer">
-    Footers use a short two-part format.
-
-    <Tabs items={["Syntax", "Example"]}>
-      <Tab>
-
-```text
 {footer: text && icon}
 ```
 
-      </Tab>
-      <Tab>
+  </Tab>
+  <Tab>
 
 ```text
-{embed}$v{footer: Joined user ID: {user.id} && {user.display_avatar}}
+{author.name: name}$v{author.icon: icon}$v{author.url: url}
+{field.name: name}$v{field.value: value}$v{field.inline: true}
 ```
 
-      </Tab>
-    </Tabs>
+  </Tab>
+</Tabs>
 
-    The footer icon is optional.
-  </Accordion>
-  <Accordion title="Buttons">
-    bored supports regular link buttons, style-based buttons, and a channel-link shorthand.
+### Button types
 
-    <Tabs items={["Link button", "Style button", "Channel link"]}>
-      <Tab>
+Link buttons can point to a web address or a Discord channel. For a channel, replace `rules` with its name or ID.
 
-```text
-{button: https://discord.com/invite/UePr2KBcFY && Support Server}
-```
-
-      </Tab>
-      <Tab>
-
-```text
-{button: blurple && Open ticket && disabled}
-```
-
-      </Tab>
-      <Tab>
+<Tabs items={["Channel", "Website", "Disabled"]}>
+  <Tab>
 
 ```text
 {button: channel link && Rules && rules}
 ```
 
-      </Tab>
-    </Tabs>
+  </Tab>
+  <Tab>
 
-    Style buttons accept `blurple`, `green`, `grey`, and `red`. Link-style buttons can also include an optional emoji and an enabled or disabled state.
+```text
+{button: https://docs.bored.rest && Documentation}
+```
 
-    You can also target a stored embed with `embed:<name>` for a public button response, or `ephemeral:<name>` for a private click response.
-  </Accordion>
-</Accordions>
+  </Tab>
+  <Tab>
+
+```text
+{button: blurple && Open ticket && disabled}
+```
+
+  </Tab>
+</Tabs>
+
+For a colored button, choose `blurple`, `green`, `grey` or `red`. Link buttons also accept an emoji and an enabled or disabled state.
+
+To reply with a saved embed, use `embed:<name>` for a public reply or `ephemeral:<name>` for a private one.
 
 ## Variables inside embeds
 
@@ -200,6 +206,22 @@ Use `{guild.boost_count}` for boosts and `{guild.count_formatted}` for members. 
 ## JSON support
 
 Paste Discord JSON into the builder's **Import** dialog. You can include `content`, `embed`, `embeds`, `components` and `allowed_mentions`.
+
+Try importing this poll result. The two fields share a row when there’s room.
+
+```json
+{
+  "embeds": [{
+    "title": "What are we watching?",
+    "fields": [
+      {"name": "Interstellar", "value": "18 votes", "inline": true},
+      {"name": "Inception", "value": "12 votes", "inline": true}
+    ]
+  }]
+}
+```
+
+![The movie poll gives Interstellar 18 votes and Inception 12.](/discord-embed-json.png)
 
 ## Full example
 

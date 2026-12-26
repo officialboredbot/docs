@@ -41,7 +41,9 @@ Turn a command off for one channel, a whole category, a role, or a single member
   </Tab>
 </Tabs>
 
-Use the same target to turn `fm` back on. If you disabled it everywhere, use `/enablecommand all`.
+![bored disables fm in #chat.](/discord-access-disabled.png)
+
+To turn `fm` back on, choose the same target. Use `/enablecommand all` if you disabled it everywhere.
 
 ```text
 /enablecommand set command:fm channel:#chat
@@ -55,6 +57,8 @@ If you disabled `fm` in `#chat`, you can still let `@vanity` use it there. Every
 ```text
 /enablecommand set command:fm member:@vanity
 ```
+
+![bored lets @vanity use fm in channels where it’s disabled.](/discord-access-exception.png)
 
 The exception applies to channels where you disabled `fm`. If you set an allowlist, `@vanity` still needs a listed role and an allowed channel.
 
@@ -154,15 +158,6 @@ Use `/ignore add` to stop bored from replying to a member in this server.
   </Tab>
 </Tabs>
 
-## Permissions
-
-| Commands | Who can use them |
-| --- | --- |
-| `/disablecommand`, `/enablecommand` | Manage Channels |
-| `/settings restrictcommand`, `/ignore` | Manage Server |
-
-To let staff manage bored without giving them the real Discord permission, see [Fake Permissions](/fake-permissions).
-
 ## Ignore a channel or category
 
 Turn off commands in `#chat` with `state:on`. Choose a category to apply the change to every channel currently in it.
@@ -172,10 +167,47 @@ Turn off commands in `#chat` with `state:on`. Choose a category to apply the cha
 /ignore list
 ```
 
+Use `/ignore channel channel:#chat state:off` to allow commands again. If you disabled `fm` separately, it stays off.
+
+<PreviewSteps labels={["Ignore list", "Allow commands again"]}>
+
 ![The ignore list shows both @vanity and #chat.](/discord-ignore-list.png)
 
-Use `/ignore channel channel:#chat state:off` to allow commands again. Rules for individual commands still apply.
+![bored stops ignoring commands in #chat and keeps individual command rules.](/discord-access-ignore-off.png)
+
+</PreviewSteps>
 
 ## Clear completed commands
 
-Administrators can run `/autodelete commands duration:3s channel:#chat` to remove a prefix command and its replies three seconds after it finishes. Use `/autodelete commands duration:off channel:#chat` to stop. Other channels keep their own settings. Pinned messages and active controls stay in place.
+Choose how long prefix commands and their replies stay in a channel, from **1 second** to **1 hour**. Pinned messages and active controls stay in place.
+
+<Tabs items={["After 3 seconds", "Turn off"]}>
+  <Tab>
+
+```text
+/autodelete commands duration:3s channel:#chat
+```
+
+  </Tab>
+  <Tab>
+
+```text
+/autodelete commands duration:off channel:#chat
+```
+
+  </Tab>
+</Tabs>
+
+![bored clears prefix commands and replies in #chat after three seconds.](/discord-access-autodelete.png)
+
+bored needs **View Channel**, **Manage Messages** and **Read Message History** in that channel.
+
+## Permissions
+
+| Commands | Who can use them |
+| --- | --- |
+| `/disablecommand`, `/enablecommand` | Manage Channels |
+| `/settings restrictcommand`, `/ignore` | Manage Server |
+| `/autodelete commands` | Administrator |
+
+See [Fake Permissions](/fake-permissions) to give staff access to commands without changing their Discord permissions.

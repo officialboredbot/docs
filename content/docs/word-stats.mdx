@@ -5,56 +5,65 @@ section: Miscellaneous
 icon: chart-bar-square
 ---
 
-Once tracking is on, `/wordstats leaderboard word:bored` shows who says "bored" the most. Capitalization doesn't matter. bored skips commands, and you can choose whether to count messages from bots.
+See who says a word most often. Capitalization doesn’t matter, so `gm` and `GM` count together. bored skips commands and webhook messages.
 
 ## Enable tracking
 
-<Tabs items={["Enable", "Disable", "Include bots"]}>
-  <Tab>
+You need **Manage Server**. Turn on tracking to count new messages. Mention bored to include bot messages too.
+
+<PreviewSteps labels={["Enable tracking", "Include bots"]}>
+
+<div>
 
 ```text
 /wordstats enable
 ```
 
-  </Tab>
-  <Tab>
-
-```text
-/wordstats disable
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/wordstats bots enabled:<on|off>
-```
-
-  </Tab>
-</Tabs>
-
 ![bored confirms that word tracking is on and starts counting new messages.](/discord-wordstats-enable-result.png)
+
+</div>
+
+<div>
+
+```text
+@bored wordstats bots on
+```
+
+![zorex mentions bored to include bot messages in word counts.](/discord-wordstats-count-bots.png)
+
+</div>
+
+</PreviewSteps>
+
+Use `@bored wordstats bots off` to skip bot messages or `/wordstats disable` to stop tracking.
 
 ## Word leaderboard
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
+Check a single word or separate up to ten words with commas. For `gm,gn`, the leaderboard adds each member’s counts for both words.
+
+<PreviewSteps labels={["One word", "Combined total"]}>
+
+<div>
 
 ```text
-/wordstats leaderboard word:<string> [page:<integer>]
+/wordstats leaderboard word:bored
 ```
-
-  </Tab>
-  <Tab>
-
-```text
-/wordstats leaderboard word:bored page:1
-```
-
-  </Tab>
-</Tabs>
 
 ![zorex said "bored" 42 times, followed by vanity with 31.](/discord-wordstats-top.png)
+
+</div>
+
+<div>
+
+```text
+/wordstats leaderboard word:gm,gn
+```
+
+![vanity leads with 85 uses of gm and gn combined. zorex has 73.](/discord-wordstats-greetings.png)
+
+</div>
+
+</PreviewSteps>
 
 ## Channel filtering
 

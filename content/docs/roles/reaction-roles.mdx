@@ -9,18 +9,11 @@ import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
 Members react to a message to get a role. Removing the reaction gives up the role.
 
-Open `/autorole reactionrole manage` and choose **Add**. Paste a message link, enter the emoji and pick the role. To remove a pairing, select it in the menu and confirm **Remove**.
+You need **Manage Server** and **Manage Roles**. Move bored’s highest role above the roles you want it to give out.
 
 ## Add a reaction role
 
-<Tabs items={["Syntax", "Example"]}>
-  <Tab>
-
-```text
-/autorole reactionrole add message_link:<URL> reaction:<emoji> role:<role> [exclusive:<true or false>]
-```
-
-  </Tab>
+<Tabs items={["Example", "Syntax"]}>
   <Tab>
 
 ```text
@@ -28,13 +21,20 @@ Open `/autorole reactionrole manage` and choose **Add**. Paste a message link, e
 ```
 
   </Tab>
+  <Tab>
+
+```text
+/autorole reactionrole add message_link:<URL> reaction:<emoji> role:<role> [exclusive:<true or false>]
+```
+
+  </Tab>
 </Tabs>
 
-bored automatically adds the initial reaction to the message once configured.
+bored adds the first reaction to the message.
 
 ### Exclusive reaction roles
 
-Set `exclusive:true` when members should only hold one role from that reaction group at a time:
+Set `exclusive:true` on both roles so members can only have one at a time.
 
 ```text
 /autorole reactionrole add message_link:https://discord.com/channels/1/2/3 reaction:🌅 role:@Morning exclusive:true
@@ -42,6 +42,8 @@ Set `exclusive:true` when members should only hold one role from that reaction g
 ```
 
 Choosing 🌙 gives the member **Evening** and removes their **Morning** role and 🌅 reaction.
+
+![The 🌙 reaction gives members @Evening and belongs to the exclusive group.](/discord-reaction-role-evening.png)
 
 ## Remove reaction roles
 
@@ -78,7 +80,7 @@ Open a menu that lists every reaction role in the server:
 /autorole reactionrole manage
 ```
 
-Pick one from the dropdown and press **Remove** (then **Confirm**) to delete it, or press **Add** to make a new one. The form asks for the message link, the emoji, and the role, with a role picker so you don't have to mention it. Use `/autorole reactionrole add` when you need `exclusive:on`.
+Choose a role, then press **Remove** and **Confirm**. To add one, press **Add**, paste the message link and choose an emoji and a role. For exclusive roles, use `/autorole reactionrole add`.
 
 <PreviewSteps labels={["Add a role", "Saved role"]}>
 

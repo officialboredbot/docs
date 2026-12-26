@@ -11,7 +11,7 @@ Run `/stats server days:30` to compare a month of chat and voice activity. The b
 
 The overview shows the top member and channel for messages and voice time. Choose **Top members and channels** for the top three in each category.
 
-Anyone who sent a message or spent time in voice counts as active. **Show text** makes names clickable without pinging anyone.
+Anyone who sent a message or spent time in voice counts as active. Reports start when bored begins tracking your server. Older messages don’t count.
 
 ## Check a member
 
@@ -42,9 +42,38 @@ The last two rows count only members who joined long enough ago to qualify.
 
 ## Check a channel
 
-Run `/stats channel` in the channel you want to check, or select one with `/stats channel channel:#chat days:30`. Each square represents one hour of the week in UTC. Brighter squares mean more messages. The right side shows who chatted, how many came back on another day and how much chat happened on weekends.
+Run `/stats channel` for the current channel or choose another one with `/stats channel channel:#general days:30`. Each square covers an hour of the week in UTC. Brighter squares mean more messages.
 
-![The busiest time in general was Saturday at 7 PM UTC. Of 715 chatters, 183 wrote on multiple days.](/activity-channel.png)
+![Saturday at 7 PM UTC was the busiest hour in #general. Of 715 people who chatted, 183 came back on another day.](/activity-channel.png)
+
+### Filter by channel
+
+You can check `#chat` from `#cmd` if you can see both channels. If the report would reveal a hidden channel, only you see the reply. For a private thread, run the command inside the thread.
+
+<PreviewSteps labels={["Whole channel", "One member"]}>
+
+  <div>
+
+```text
+/stats chart messages channel:#chat days:7
+```
+
+![Four people sent 840 messages in #chat over seven days. December 23 was the busiest day with 194 messages.](/discord-stats-channel-chat.png)
+
+  </div>
+  <div>
+
+```text
+/stats chart messages channel:#chat member:@vanity days:7
+```
+
+![vanity sent 219 of those messages across six days. The line shows the running total.](/discord-stats-channel-member.png)
+
+  </div>
+
+</PreviewSteps>
+
+Add `member` to see one person’s share. Here, vanity sent **219** of the **840** messages in `#chat`.
 
 ## Explore the report
 
@@ -84,30 +113,20 @@ The server view ranks members and channels by messages and voice time. Your view
 
 ## Pick a period
 
-Set `days` to a number from `1` to `30`. The default is `14`. Each day starts at midnight UTC. Today's figures run up to the last refresh.
-
-```text
-/stats server days:30
-/stats user member:@vanity days:7
-/stats channel channel:#chat days:14
-```
-
-Leave `member` empty to see your own message and voice ranks. Leave `channel` empty for the current channel. For a private channel or thread, run `/stats channel` inside it. The report stays there, even if the parent channel is public.
+Reports cover **14 days** by default. Set `days` to any number from `1` to `30`. Each day starts at midnight UTC. Today’s figures run up to the last refresh.
 
 ## Check one metric
 
-Use `/stats messages` or `/stats voice` to see the busiest members and channels. Open **Message chart** or **Voice chart** for a larger graph.
-
-The bars show daily totals. The line counts people active each day, or shows a member’s [running total](#member-progress) if you selected someone.
+Use `/stats messages` or `/stats voice` to see the busiest members and channels. Choose **Message chart** or **Voice chart** for a larger graph.
 
 ```text
-/stats messages days:14
-/stats voice days:30
-/stats chart messages days:7 channel:#chat
-/stats chart voice days:30 member:@vanity
+/stats chart messages days:14
+/stats chart voice days:14
 ```
 
-You can combine `member` and `channel` to see one person's activity in one channel. The daily average includes quiet days. Voice time adds up across members. If three people spend an hour together in voice, the channel records three hours.
+The bars show daily totals. The line shows how many people took part each day. For [one member](#member-progress), it shows their running total instead.
+
+Voice time adds up across members. If three people spend an hour together in voice, the channel records three hours.
 
 <PreviewSteps labels={["Messages", "Voice"]}>
 
@@ -130,26 +149,80 @@ For voice, the bars show combined time and the line counts people in voice each 
 
 ## Leaderboards
 
-Run `/stats top overview` for the top three members and channels in both messages and voice. Select a ranking in the menu to see ten entries at a time. Use **First**, **Previous**, **Next** and **Last** to move between pages.
+Start with `/stats top overview` for the top three members and channels. Pick **Members by messages** or **Members by voice time** for the full ranking. Add `channel` to rank members in just one channel.
+
+<PreviewSteps labels={["Overview", "Messages", "Voice"]}>
+
+  <div>
 
 ```text
-/stats top overview
+/stats top overview days:7
+```
+
+![zorex leads with 483 messages and arz leads with 35 hours in voice. The busiest channels are #chat and Studio.](/discord-stats-top-overview.png)
+
+  </div>
+  <div>
+
+```text
+/stats top messages channel:#chat days:7
+```
+
+![In #chat, zorex sent 312 messages and vanity sent 219, or 26.1% of the channel total.](/discord-stats-top-chat.png)
+
+  </div>
+  <div>
+
+```text
+/stats top voice days:7
+```
+
+![vanity and zorex tie for second at 28 hours and 20 minutes each. mime ranks fourth.](/discord-stats-top-voice.png)
+
+  </div>
+
+</PreviewSteps>
+
+Each page shows up to ten entries. Equal scores share a rank. In the voice example, vanity and zorex tie for second, so mime comes fourth.
+
+### Rank channels
+
+Use `/stats top channels` to compare the channels you can see. Each bar shows that channel’s share of the total across all pages.
+
+<PreviewSteps labels={["Messages", "Voice time"]}>
+
+  <div>
+
+```text
+/stats top channels metric:Messages days:7
+```
+
+![Of 1,400 messages across seven channels, 840 were in #chat.](/discord-stats-message-channels.png)
+
+  </div>
+  <div>
+
+```text
 /stats top channels metric:Voice time days:7
-/stats top messages days:7
-/stats top voice days:14
-/stats top emojis days:30 channel:#chat
-/stats activity member:@vanity days:14
 ```
 
 ![Studio led 12 voice channels with 32 hours and 22 minutes over seven days, or 32.2% of the total.](/discord-stats-voice-channels.png)
 
-The bar beside each entry shows its share of the total across all pages. Channel rankings count only channels visible in the report. Equal scores share a rank, so two members tied for first are followed by third place.
+  </div>
 
-**Top emojis** shows the custom emojis people used in chat and how often they used each one. If an emoji is gone, you can still see its ID.
+</PreviewSteps>
 
-![Custom emojis ranked by the number of uses and their share of all custom emoji uses.](/activity-emojis.png)
+### Custom emojis
 
-**Apps in voice** shows the games and apps bored observed during tracked voice sessions. Time spent in an app outside voice doesn't count.
+Run `/stats top emojis days:30 channel:#chat` to see which custom emojis people used most. Remove `channel` to check the whole server.
+
+![Custom emojis ranked by how often people used them and their share of all custom emoji uses.](/activity-emojis.png)
+
+### Apps in voice
+
+Run `/stats activity member:@vanity days:7` to see which apps vanity used while in voice. bored only counts activity it can see during a voice session.
+
+![Minecraft leads vanity’s apps with 3 hours and 45 minutes in voice, followed by VALORANT.](/discord-stats-apps.png)
 
 ### Chat streaks
 
@@ -161,4 +234,10 @@ One message per day counts. Days reset at midnight UTC and only dates in the rep
 
 ## Text reports
 
-If bored can't attach an image, the report opens in text mode. For support queue times and weekly ticket openings, see [ticket stats](/ticketing/commands#ticket-stats-and-lists).
+Choose **Show text** to open member profiles from the list without pinging anyone. If bored can’t attach an image, the report opens in text mode automatically.
+
+![The #chat leaderboard in text mode shows the same four members, their message counts and rounded percentages.](/discord-stats-top-chat-text.png)
+
+Choose **Show image** to return to the chart.
+
+For support queue times and weekly ticket openings, see [ticket stats](/ticketing/commands#ticket-stats-and-lists).

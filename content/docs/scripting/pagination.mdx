@@ -19,7 +19,9 @@ Keep a tournament schedule, match rules and finals in one message. Members use t
 
 ## Set up pagination
 
-You need **Manage Messages**. bored needs permission to add and manage reactions in the channel.
+You need **Manage Messages**. Give bored **Add Reactions** and **Manage Messages** in the channel.
+
+Use the same format on every page. If you start with a [Components V2 message](/scripting/components), use component scripts throughout. Leave buttons out of classic embeds.
 
 <Steps>
   <Step title="Post the schedule">
@@ -50,6 +52,8 @@ You need **Manage Messages**. bored needs permission to add and manage reactions
 ```text
 {embed}$v{title: Match rules}$v{description: Best of three. Both teams must confirm the score before the next round.}
 ```
+
+![The Add a page form contains the match rules script.](/discord-pagination-add-form.png)
   </Step>
 </Steps>
 
@@ -65,13 +69,21 @@ Run `/pagination add` again for the finals. Put `{page.current}` and `{page.tota
 
 ## Restrict access
 
-Choose who can turn the pages. Set `member` to a role or a member. Leave it blank to let everyone turn pages again.
+Set `member` to one role or person. Everyone can still read the current page. Run the command again without `member` to let anyone turn pages.
 
 ```text
 /pagination restrict message:<message_link> member:@VIP
 /pagination restrict message:<message_link> member:@vanity
 /pagination restrict message:<message_link>
 ```
+
+<PreviewSteps labels={["VIP only", "Everyone"]}>
+
+![Only members with the VIP role can turn pages.](/discord-pagination-role.png)
+
+![bored confirms that anyone can turn pages again.](/discord-pagination-clear.png)
+
+</PreviewSteps>
 
 ## Manage pages
 

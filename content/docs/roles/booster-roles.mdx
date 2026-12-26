@@ -95,23 +95,20 @@ With **Manage Server**, run `/boosterrole list` to check who owns each custom ro
 
 ![The list shows Aurora belongs to zorex, Afterglow to vanity and Cloud nine to arz.](/discord-booster-roles.png)
 
-### Hierarchy anchor & award role
+### Role position, limits and rewards
 
-<Tabs items={["Base role position", "Booster limit", "Award role"]}>
+Set `/boosterrole limit limit:1` to let each booster create one role.
+
+![Each booster can create one role.](/discord-booster-role-limit.png)
+
+<Tabs items={["Base role position", "Award role"]}>
   <Tab>
 
 ```text
 /boosterrole base role:<role>
 ```
 
-Positions new booster roles directly above this anchor role in the server hierarchy.
-
-  </Tab>
-  <Tab>
-
-```text
-/boosterrole limit limit:1
-```
+bored places new booster roles just above this role.
 
   </Tab>
   <Tab>
@@ -125,7 +122,7 @@ Positions new booster roles directly above this anchor role in the server hierar
 
 ### Booster role override
 
-Allow specific members to keep and manage a booster role even if they are not actively boosting the server (e.g. server staff, contest winners, or lifetime VIPs):
+An override lets a member keep and edit their role after they stop boosting.
 
 <Tabs items={["Add override", "Remove override", "List overrides", "Reset"]}>
   <Tab>
@@ -133,6 +130,8 @@ Allow specific members to keep and manage a booster role even if they are not ac
 ```text
 /boosterrole override add member:@vanity
 ```
+
+![bored grants vanity a booster role override.](/discord-booster-role-override.png)
 
   </Tab>
   <Tab>

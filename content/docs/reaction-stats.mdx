@@ -9,7 +9,7 @@ Choose up to **3 emojis** to track. Each reaction adds one to the message author
 
 ## Setup and tracked emojis
 
-Enable tracking, add the emojis you want to count, then check the list.
+With **Manage Server**, turn on tracking and add one emoji at a time.
 
 ```text
 /reactstats enable
@@ -19,7 +19,13 @@ Enable tracking, add the emojis you want to count, then check the list.
 /reactstats list
 ```
 
+<PreviewSteps labels={["First emoji", "Tracked emojis"]}>
+
+![bored starts counting stars on member messages.](/discord-reactstats-first-star.png)
+
 ![bored tracks star, fire and 100 reactions.](/discord-reactstats-tracked.png)
+
+</PreviewSteps>
 
 Run `/reactstats remove emoji:💯` to stop counting one emoji or `/reactstats disable` to turn off tracking.
 
@@ -77,30 +83,40 @@ The stats variables also accept a `reactstats.` or `emojistats.` prefix, as in `
 
 ## Bot filtering and channel rules
 
-<Tabs items={["Bots", "Ignore", "Whitelist"]}>
-  <Tab>
+Turn off bot counting to skip reactions from bots and reactions on their messages. Ignore a channel to skip it, or whitelist channels to count reactions only there.
+
+<PreviewSteps labels={["Skip bots", "Ignore #cmd", "Only #chat"]}>
+
+<div>
 
 ```text
-/reactstats bots count:<on|off>
+/reactstats bots count:off
 ```
 
-  </Tab>
-  <Tab>
+![bored stops counting reactions from bots and reactions on bot messages.](/discord-reactstats-ignore-bots.png)
+
+</div>
+
+<div>
 
 ```text
 /reactstats ignore action:add channel:#cmd
-/reactstats ignore action:remove channel:#cmd
 ```
 
-  </Tab>
-  <Tab>
+![bored skips reactions in #cmd.](/discord-reactstats-ignore-cmd.png)
+
+</div>
+
+<div>
 
 ```text
 /reactstats whitelist action:add channel:#chat
-/reactstats whitelist action:remove channel:#chat
 ```
 
-  </Tab>
-</Tabs>
+![bored counts reactions in #chat, the only channel on the whitelist.](/discord-reactstats-allow-chat.png)
 
-Turn off bot counting to skip reactions from bots and reactions on their messages.
+</div>
+
+</PreviewSteps>
+
+Use `action:remove` with the same channel to undo a rule. If a channel is on both lists, bored skips it.

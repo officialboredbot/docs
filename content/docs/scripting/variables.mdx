@@ -41,6 +41,51 @@ Run `/levels message set` and paste this into **Message or Script**. [Leveling](
 
 ![vanity went from level 3 to 4 in bored.](/discord-variables-level.png)
 
+## Try a variable
+
+Run `/customize createembed` and paste a script into **Message or Script**.
+
+<PreviewSteps labels={["Server", "Member", "Channel"]}>
+
+  <div>
+
+Use the server icon beside a member count and boost total.
+
+```text
+{embed}$v{title: {guild.name}}$v{description: **{guild.count_formatted}** members
+**{guild.boost_count}** boosts ({guild.boost_tier})}$v{thumbnail: {guild.icon}}
+```
+
+![The bored server has 3,402 members and 14 boosts at Level 3.](/discord-variables-members.png)
+
+  </div>
+
+  <div>
+
+Use `{user.role_text_list}` for plain names. Switch to `{user.role_list}` for role mentions.
+
+```text
+{embed}$v{author: {user.display_name} && {user.display_avatar}}$v{field: Roles && {user.role_text_list}}$v{field: Top role && {user.top_role}}
+```
+
+![vanity has Member and VIP. VIP is the highest role.](/discord-variables-roles.png)
+
+  </div>
+
+  <div>
+
+Run this in a channel with a topic. A slowmode delay of `0` means slowmode is off.
+
+```text
+{embed}$v{title: {channel.category_name}}$v{description: {channel.mention} · {channel.topic}}$v{footer: Slowmode · {channel.slowmode_delay} seconds}
+```
+
+![The Community card links to #chat, shows its topic and lists a five-second slowmode.](/discord-variables-topic.png)
+
+  </div>
+
+</PreviewSteps>
+
 ## Variable reference
 
 `{guild}` is short for `{guild.name}`. `{channel}` gives the channel name. In a VoiceMaster announcement, that's the new voice channel.
@@ -233,7 +278,7 @@ Use these in moderation replies or DMs for actions like bans, timeouts and warni
   </Tab>
   <Tab>
 
- Ticketing variables are available in ticket welcome message content.
+Use these in a [ticket welcome message](/ticketing/customization).
 
 | Variable | Output |
 | --- | --- |
@@ -252,16 +297,14 @@ Use these in moderation replies or DMs for actions like bans, timeouts and warni
 | `{panel.name}` | Name of the chosen ticket option, or the panel name for older tickets. |
 | `{panel.button_label}` | Public button label for the ticket option the member clicked. |
 
-Ticket welcome messages can also use the shared variables from the `Guild`, `User`, `Channel`, and `Date & Time` tabs above.
-
-In ticket welcome messages, the shared user variables refer to the ticket opener and the shared channel variables refer to the created ticket channel.
+You can also use the **Guild**, **User**, **Channel** and **Date & Time** variables. The user is the person who opened the ticket. The channel is the ticket itself.
 
 Ticket channel naming is separate from the normal variable system. See [Ticketing customization](/ticketing/customization#channel-names) for the built-in formats.
 
   </Tab>
   <Tab>
 
-Last.fm variables are only available in Last.fm custom embeds and use Last.fm-specific context instead of the normal Discord user context.
+Use these in a [custom Last.fm embed](/lastfm). Here, `{user.name}` is the Last.fm username. Use `{author.name}` for the Discord username.
 
 | Variable | Output |
 | --- | --- |
