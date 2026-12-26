@@ -5,11 +5,11 @@ section: Miscellaneous
 icon: gamepad
 ---
 
-[Add bored to your account](/user-app) for free. You can play `/tictactoe` and `/rps` in DMs, group chats and servers. If you use private replies, choose **Send challenge** so the other player can see the invite.
+[Add bored to your account](/user-app) for free. You can play `/tictactoe` and `/rps` in DMs, group chats and servers.
 
 ## Quick games
 
-<PreviewSteps labels={["Tic-tac-toe", "Rock paper scissors"]}>
+<PreviewSteps labels={["Tic-tac-toe", "Rock paper scissors", "Match result"]}>
 <div>
 
 Run `/tictactoe opponent:@vanity`. You start as **X**. Tap an empty square and take turns until someone gets three in a row. The board closes after two minutes of inactivity.
@@ -24,12 +24,97 @@ Run `/rps opponent:@vanity`. Each player locks in a pick. Both picks stay hidden
 ![zorex and vanity start rock paper scissors at 0-0 with three buttons for their picks.](/discord-rps.png)
 
 </div>
+<div>
+
+Paper beats rock. That gives zorex a second point and ends the match. Run `/rps opponent:@vanity` again for a rematch.
+
+![zorex wins 2-0. The final round shows that paper beats rock.](/discord-rps-result.png)
+
+</div>
 </PreviewSteps>
+
+## If only you can see the invite
+
+With [private replies](/user-app#choose-who-sees-replies) on, choose **Send challenge** to post the game for everyone in the chat. Choose **Cancel** to skip the game.
+
+![Only zorex can see the prompt to challenge vanity, with Send challenge and Cancel buttons.](/discord-account-challenge.png)
+
+If the channel blocks **Use External Apps**, try a DM instead.
 
 ## Server games
 
-Type `/games` to browse server games. To start **Black Tea**, run `/games blacktea play` and react with ☕ to join. You need at least two players.
+Run a game in a text channel and react to the signup message. The host needs to react too. You need at least two players.
+
+### Word games
+
+Use the letters in order, without spaces between them. For `CAT`, both `catch` and `scatter` work.
+
+<PreviewSteps labels={["Black Tea", "Green Tea", "Red Tea"]}>
+
+<div>
+
+`/games blacktea play` gives each player two lives. Miss a turn and you lose one. The last player left wins.
 
 ![Black Tea signups close in 30 seconds. Four coffee cup reactions appear below the rules.](/discord-blacktea.png)
+
+</div>
+
+<div>
+
+`/games greentea play` awards points to the first three players with a valid word. First to 30 wins.
+
+![The first three players earn five, three and one point. Members join Green Tea with a check mark.](/discord-greentea.png)
+
+</div>
+
+<div>
+
+`/games redtea play` gives the round to the longest word. If two words tie, the earlier one wins.
+
+![Red Tea signups show a ten-second round and a target of four wins.](/discord-redtea.png)
+
+</div>
+
+</PreviewSteps>
+
+### Picture quizzes
+
+Guess the picture before the other players. The first correct answer earns a point.
+
+<PreviewSteps labels={["Flag", "Logo", "Album", "Artist"]}>
+
+<div>
+
+`/games guesstheflag play`
+
+![The Guess the Flag lobby shows ten rounds on Easy with ten seconds per round.](/discord-guesstheflag.png)
+
+</div>
+
+<div>
+
+`/games guessthelogo play`
+
+![The Guess the Logo lobby shows ten rounds on Easy with ten seconds per round.](/discord-guessthelogo.png)
+
+</div>
+
+<div>
+
+`/games guessthealbum play`
+
+![The Guess the Album lobby shows ten rounds on Easy with ten seconds per round.](/discord-guessthealbum.png)
+
+</div>
+
+<div>
+
+`/games guesstheartist play`
+
+![The Guess the Artist lobby shows ten rounds on Easy with ten seconds per round.](/discord-guesstheartist.png)
+
+</div>
+
+</PreviewSteps>
 
 For a game that stays in one channel, [set up counting](/counting).

@@ -1,6 +1,6 @@
 ---
 title: AutoPFP
-description: Post automatic profile picture, GIF, and banner drops from Pinterest collections.
+description: Send profile pictures, GIFs and banners from Pinterest to your channels.
 section: Miscellaneous
 icon: camera
 ---
@@ -13,11 +13,11 @@ Pick **Females**, **Females GIFs**, **Males**, **Males GIFs**, **Banners** or **
 
 ## Setup drops
 
-With **Administrator**, run `/setup system:autopfp` and choose **Collection** and **Post in**. The first batch goes to that channel as soon as you press **Submit**.
+With **Administrator**, run `/setup system:autopfp`, choose a **Collection** and a channel under **Post in**, then press **Submit**.
 
 ![The private AutoPFP setup form asks for a collection and the channel where images should appear.](/discord-setup-autopfp.png)
 
-You can also pass both options directly to `/autopfp setup`.
+With **Manage Server**, you can choose the collection and channel directly.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -36,13 +36,15 @@ You can also pass both options directly to `/autopfp setup`.
   </Tab>
 </Tabs>
 
-Requires `Manage Server`. The bot needs permissions to send messages, embed links, attach files, and optionally manage webhooks.
+Give bored **View Channel**, **Embed Links** and **Attach Files**. It also needs **Send Messages** or **Manage Webhooks**.
 
 For a banner drop in `#banners`, run `/autopfp setup collection:Banners channel:#banners`.
 
 ![A landscape banner from an automatic drop in #banners.](/discord-autopfp-banner.png)
 
 ## Monitor and manage
+
+Check where each collection goes with `/autopfp status`. Remove one collection to stop its drops or reset to stop all of them.
 
 <Tabs items={["Status", "Remove", "Reset"]}>
   <Tab>
@@ -55,7 +57,7 @@ For a banner drop in `#banners`, run `/autopfp setup collection:Banners channel:
   <Tab>
 
 ```text
-/autopfp remove collection:<string>
+/autopfp remove collection:Females GIFs
 ```
 
   </Tab>
@@ -67,6 +69,14 @@ For a banner drop in `#banners`, run `/autopfp setup collection:Banners channel:
 
   </Tab>
 </Tabs>
+
+<PreviewSteps labels={["Active drops", "Stop one collection"]}>
+
+![Banners go to #banners and Females GIFs go to #pfps.](/discord-autopfp-status.png)
+
+![bored stops posting GIFs in #pfps. Banner drops stay on.](/discord-autopfp-remove.png)
+
+</PreviewSteps>
 
 ## On-demand avatars and banners
 

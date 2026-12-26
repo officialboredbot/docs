@@ -33,6 +33,8 @@ Once tracking is on, `/wordstats leaderboard word:bored` shows who says "bored" 
   </Tab>
 </Tabs>
 
+![bored confirms that word tracking is on and starts counting new messages.](/discord-wordstats-enable-result.png)
+
 ## Word leaderboard
 
 <Tabs items={["Syntax", "Example"]}>
@@ -79,4 +81,10 @@ Use `ignore` to skip a text channel or `whitelist` to choose where to count word
 
 If `#chat` is the only channel on the whitelist, bored counts words only there.
 
+<PreviewSteps labels={["Ignore #cmd", "Only #chat"]}>
+
+![bored skips #cmd when counting words.](/discord-wordstats-ignore-result.png)
+
 ![bored confirms that word tracking is allowed in #chat.](/discord-wordstats-whitelist.png)
+
+</PreviewSteps>

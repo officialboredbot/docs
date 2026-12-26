@@ -13,7 +13,9 @@ import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
   <a href="https://bored.rest/commands?type=apps">Commands</a>
 </div>
 
-Select **Authorize**, then type `/` in any chat and pick **bored**.
+Choose **Add to account** above, or open bored’s Discord profile and choose **Add App** → **Add to My Apps**. Select **Authorize**, then type `/` in a chat and pick **bored**.
+
+![The first option on bored’s Discord profile is Add to My Apps. Add to Server is below it.](/discord-add-app.png)
 
 ## Try it in a DM
 
@@ -23,7 +25,7 @@ Select **Authorize**, then type `/` in any chat and pick **bored**.
 
 Paste a [public post link](/reposting#supported-links) into `/repost` to share a photo or video in the chat.
 
-![zorex uses /repost to share NASA Goddard’s video of the Moon’s shadow moving across Earth.](/discord-repost.png)
+![zorex uses /repost to share NASA Goddard's video of the Moon's shadow moving across Earth.](/discord-repost.png)
 
   </div>
   <div>
@@ -49,6 +51,8 @@ In the message menu, open **Apps** and choose **Remind Me**. Enter `30m` and sub
 
 ## More in the Apps menu
 
+If the server has bored, you can [caption or edit a message’s attachments](/media#edit-a-message-attachment) without adding bored to your account.
+
 <Accordions>
 <Accordion title="On a message">
 
@@ -61,7 +65,7 @@ In the message menu, open **Apps** and choose **Remind Me**. Enter `30m` and sub
 
 Right-click a name and choose **Apps**. Open **User Avatar** or **User Banner** to see the full image. **User Info** shows details like when the account was created.
 
-You can also use `/avatar`, `/banner` and `/userinfo`. [More profile commands](/lookups#use-them-anywhere).
+To look up a friend by name, try `/avatar user:@vanity`, `/banner` or `/userinfo`. [More profile commands](/lookups#use-them-anywhere).
 
 </Accordion>
 </Accordions>
@@ -70,11 +74,15 @@ You can also use `/avatar`, `/banner` and `/userinfo`. [More profile commands](/
 
 **Remind Me** saves a link without copying the message text. It always sends the link by DM, even if your other reminders go to a channel. You'll need access to the original message to open it.
 
-Use `/remind list` to see upcoming reminders. To cancel one, run `/remind remove` and pick it from the suggestions. You can also [set a repeating reminder](/lookups#reminders).
+Run `/remind list` to check when the DM will arrive. Look for **Revisit this message** in the list.
+
+![zorex sees two private reminders. Revisit this message is due in 30 minutes and join voice is due in two hours.](/discord-account-reminders.png)
+
+To cancel one, run `/remind remove` and pick it from the suggestions. To write your own reminder or repeat it, use [`/remind add`](/lookups#reminders).
 
 ## Set your timezone
 
-Save your city with `/timezone set location:London`. Use `/timezone view user:@vanity` to check the time for a friend who’s set theirs.
+Save your city with `/timezone set location:London`. Use `/timezone view user:@vanity` to check the time for a friend who's set theirs.
 
 ![zorex checks the current time for vanity.](/discord-account-timezone.png)
 
@@ -103,7 +111,7 @@ Run `/private` to check your setting. If the server turns off **Use External App
 <Accordions>
 <Accordion title="Can't find bored in a DM?">
 
-Open bored's Discord profile and choose **Add App**, then **Add to My Apps**. Select **Authorize** on the account you use for that chat. Back in the DM, type `/help` and look for bored's icon.
+Check that you authorized bored on the account you’re using. In the DM, type `/help` and look for bored’s icon.
 
 </Accordion>
 </Accordions>
@@ -116,7 +124,7 @@ Give `/misc choose` two to five options. Use a separate field for each one.
 /misc choose option_one:sushi option_two:pizza
 ```
 
-bored replies with just the pick. Spoilers stay hidden and mentions won’t ping anyone.
+bored replies with just the pick. Spoilers stay hidden and mentions won't ping anyone.
 
 ![bored picks sushi.](/discord-account-choose.png)
 
@@ -126,4 +134,4 @@ In a DM or group chat, try [tic-tac-toe](/games#example-tictactoe) with `/tictac
 
 ## Server access
 
-For serious server management, [add the server bot](/#add-bored-to-your-server). After the free trial, you pay once per server, starting at [**$5.99**](/purchase#pricing). User Apps stay free for everyone.
+To manage a server or play music in voice, [add the server bot](/#add-bored-to-your-server). After the free trial, you pay once per server, starting at [**$5.99**](/purchase#pricing). User Apps stay free.

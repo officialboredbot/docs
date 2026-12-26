@@ -103,6 +103,8 @@ Choose **Move** and pick a text channel. The feed keeps its settings and skips p
 
 An age-restricted feed channel can only move to another age-restricted channel. If the destination already follows that account, the two feeds stay where they are.
 
+![The Move form asks where new posts and streams from @vanity should go.](/discord-feed-form-move.png)
+
 ### Notify a role
 
 Press **Ping role** in `/feeds manage` and choose a role. Submit the form with no role to turn it off. For a role that isn't mentionable, both you and bored need **Mention Everyone** in the destination channel.
@@ -111,6 +113,8 @@ Press **Ping role** in `/feeds manage` and choose a role. Submit the form with n
 /feeds move feed:<feed> channel:#uploads
 /feeds ping feed:<feed> role:@Uploads
 ```
+
+![Leave Role to notify empty to turn off pings for @vanity.](/discord-feed-form-ping-role.png)
 
 If you follow an account in several channels, choose the entry with the right channel in the feed picker.
 
@@ -179,11 +183,13 @@ Twitch and Kick feeds post one card when a stream starts. TikTok feeds do the sa
 
 After 90 seconds offline, bored updates the same card with the end time, duration and **View channel** button. The duration uses the first offline check. If the stream comes back during those 90 seconds, the card stays live. Custom scripts keep their own layout.
 
-<PreviewSteps labels={["Live", "Ended"]}>
+<PreviewSteps labels={["Twitch", "Stream ended", "Kick"]}>
 
 ![A live Rocket League stream with a viewer count and the Watch live button.](/discord-feed-twitch-live.png)
 
 ![The same alert after the stream ends, with its duration and a link to the channel.](/discord-feed-twitch-ended.png)
+
+![The Kick alert shows zorex playing Rocket League with 317 viewers and a Watch live button.](/discord-feed-kick-live.png)
 
 </PreviewSteps>
 
@@ -218,48 +224,88 @@ Choose an option without a `state` to toggle it. To change several settings at o
 
 ### Bluesky
 
-* **Reposts**: Post the account's reposts, with the original author on top and who reposted it at the bottom. On for new feeds.
-* **Thread replies**: Post the account's replies inside its own threads. Replies to other people are never posted. Off for new feeds.
+* **Reposts** are on for new feeds. The card shows the original author at the top and who reposted it below.
+* **Thread replies** are off by default. Turn them on to include replies within the account’s own threads. Replies to other people stay hidden.
 
 Bluesky posts labeled as adult content only go to age-restricted channels. Feeds you added before options existed keep posting only the account's own posts until you change them.
 
+<PreviewSteps labels={["Post", "Repost"]}>
+
+![A Bluesky post from vanity asks if anyone has room for one more.](/discord-feed-bluesky.png)
+
+![A repost credits zorex above the original post and vanity below it.](/discord-feed-bluesky-repost.png)
+
+</PreviewSteps>
+
 ### X
 
-* **Retweets**: Post the account's retweets, linking the original post, with the original author on top and who retweeted it at the bottom. Off until you turn it on.
+Turn on **Reposts / retweets** to include reposts. The card links to the original post and credits both accounts. This is off by default.
 
 ```text
 /feeds options feed:<x feed> option:Reposts / retweets state:on
 ```
 
+<PreviewSteps labels={["Post", "Repost"]}>
+
+![An X post from @zorex asks who is still in voice.](/discord-feed-x.png)
+
+![The original post by @vanity appears above Reposted by @zorex.](/discord-feed-x-repost.png)
+
+</PreviewSteps>
+
 ### SoundCloud
 
-* **Albums**: Post the artist's new albums, EPs and singles as one card with the cover, the type and the track count. The tracks that came out with an album aren't posted on top of it. On for new feeds. Feeds you added before this option existed keep posting only tracks until you turn it on, and turning it on doesn't post old releases. The card uses the same SoundCloud variables as a track, with `{sc.url}` linking the album.
+With **Albums** on, each album, EP or single gets one card. bored skips separate posts for tracks on that release.
+
+New feeds have **Albums** on by default. Turning it on for an older feed only affects future releases. In custom messages, `{sc.url}` links to the album.
 
 ```text
 /feeds options feed:<soundcloud feed> option:Albums state:on
 ```
 
+<PreviewSteps labels={["Track", "EP"]}>
+
+![A SoundCloud notification shows vanity’s track “stay up” and a Listen button.](/discord-feed-soundcloud.png)
+
+![One SoundCloud card announces the four-track EP “late checkout”.](/discord-feed-soundcloud-album.png)
+
+</PreviewSteps>
+
 ### TikTok
 
-* **Live streams**: Post a live card when the account goes live, and update it when the stream ends. bored checks for a stream every 90 seconds while this is on. Off until you turn it on.
+Turn on **Live streams** for a notification when the creator goes live. bored checks every 90 seconds and updates the same message when the stream ends.
 
 ```text
 /feeds options feed:<tiktok feed> option:Live streams state:on
 ```
 
-* **Stories**: Post the account's stories while they're up, oldest first, with the story's first photo or video cover and when it ends. Each story is posted once, and the card links to the account's page because a story has no lasting link of its own. Off until you turn it on. Turning it on posts the stories that are still up, up to 5 at a time.
+Turn on **Stories** to share active stories, oldest first, up to five at a time. Each appears once with a cover and a link to the creator’s profile. Both TikTok options are off by default.
 
 ```text
 /feeds options feed:<tiktok feed> option:Stories state:on
 ```
 
+<PreviewSteps labels={["Post", "Live stream", "Story"]}>
+
+![A TikTok post by @zorex includes the caption, Rocket League clip cover and a link to the post.](/discord-feed-tiktok.png)
+
+![A TikTok live alert shows the title, game and viewer count.](/discord-feed-tiktok-live.png)
+
+![A TikTok story from @zorex shows a mountain view, when the story ends and a View story button.](/discord-feed-tiktok-story.png)
+
+</PreviewSteps>
+
 ### Instagram
 
-* **Stories**: Post the account's stories while they're up, oldest first, with the story's picture or video cover and when it ends. Each story is posted once, and the card links to the account's stories page. Off until you turn it on. Turning it on posts the stories that are still up, up to 5 at a time. Stories need bored's Instagram login, so a failed story check never holds back the account's posts.
+**Stories** are off by default. Turn them on to share active stories, oldest first, up to five at a time. Each appears once with a link to the story.
+
+If Instagram won’t load stories, regular posts still go through.
 
 ```text
 /feeds options feed:<instagram feed> option:Stories state:on
 ```
+
+![The Instagram story from @vanity shows a road through the mountains, when the story ends and a View story button.](/discord-feed-instagram-story.png)
 
 ## Pinterest
 

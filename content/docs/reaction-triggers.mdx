@@ -28,7 +28,13 @@ Choose a word and the emojis bored should add when someone types it. A trigger l
   </Tab>
 </Tabs>
 
+<PreviewSteps labels={["Add the trigger", "In chat"]}>
+
+![bored confirms the crying emoji trigger for “sob”.](/discord-reaction-add-result.png)
+
 ![vanity types "sob" and bored reacts with a crying emoji.](/discord-trigger-result.png)
+
+</PreviewSteps>
 
 ## Remove a reaction trigger
 
@@ -141,7 +147,15 @@ Choose one punishment for all blocked emojis. A timeout or jail lasts 10 minutes
 /reactpunish punishment punishment:jail duration:1h
 ```
 
+<PreviewSteps labels={["Block", "Timeout", "Blocked reactions"]}>
+
+![bored confirms the clown emoji is blocked as a reaction.](/discord-reactpunish-add-result.png)
+
+![The punishment for blocked reactions is a 15-minute timeout.](/discord-reactpunish-punishment-result.png)
+
 ![The blocked reactions list shows a 15-minute timeout for the clown emoji.](/discord-reaction-rules.png)
+
+</PreviewSteps>
 
 bored needs **Manage Messages** in the channel. Timeouts also require **Moderate Members**. Jail requires **Manage Roles** and a configured jail role that bored can assign.
 

@@ -7,10 +7,10 @@ icon: lock-closed
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Choose who can run a command and where they can use it. Most rules cover both the prefix and slash versions.
+You can turn off one command in `#chat`, limit it to a role or stop bored from answering in a whole category. Most rules cover both prefix and slash commands.
 
 <Callout title="Owners and admins are exempt">
-The server owner and members with **Administrator** skip this server’s command restrictions. Personal booster perks still require an active boost or a grant.
+The server owner and members with **Administrator** skip this server's command restrictions. Personal booster perks still require an active boost or a grant.
 </Callout>
 
 ## Disable a command
@@ -41,7 +41,7 @@ Turn a command off for one channel, a whole category, a role, or a single member
   </Tab>
 </Tabs>
 
-Turn it back on with the same target:
+Use the same target to turn `fm` back on. If you disabled it everywhere, use `/enablecommand all`.
 
 ```text
 /enablecommand set command:fm channel:#chat
@@ -50,15 +50,15 @@ Turn it back on with the same target:
 
 ### Make an exception
 
-If you disabled `fm` in #chat, you can let @vanity use it there. Everyone else can still use it in the other channels.
+If you disabled `fm` in `#chat`, you can still let `@vanity` use it there. Everyone else can use it in other channels.
 
 ```text
 /enablecommand set command:fm member:@vanity
 ```
 
-The exception applies to channels where you disabled `fm`. If you set an allowlist, @vanity still needs a listed role and an allowed channel.
+The exception applies to channels where you disabled `fm`. If you set an allowlist, `@vanity` still needs a listed role and an allowed channel.
 
-For a member rule, bored needs **Manage Roles**. Keep its highest role above the command role and leave the command role’s permissions and channel overrides empty.
+For a member rule, bored needs **Manage Roles**. Keep its highest role above the command role and leave the command role's permissions and channel overrides empty.
 
 ### Review and copy rules
 
@@ -122,13 +122,13 @@ Pick a category to add every channel in it.
 
 A listed role can use the command in a disabled channel as long as the channel is on any channel allowlist you set. A member-specific block still applies.
 
-Use `/settings restrictcommand list` to see which rules are exceptions. `/settings restrictcommand reset` clears the server’s command restrictions.
+Use `/settings restrictcommand list` to see which rules are exceptions. `/settings restrictcommand reset` clears the server's command restrictions.
 
 ![The list restricts ban to @Moderators and fm to #music.](/discord-restricted-commands.png)
 
 ## Ignore members
 
-Make bored stop replying to someone in this server:
+Use `/ignore add` to stop bored from replying to a member in this server.
 
 <Tabs items={["Ignore", "Unignore", "List"]}>
   <Tab>
@@ -165,7 +165,16 @@ To let staff manage bored without giving them the real Discord permission, see [
 
 ## Ignore a channel or category
 
-Use `/ignore channel channel:#chat state:on` to stop commands in that channel. `/ignore channel channel:#chat state:off` accepts commands again and keeps any rules for individual commands. When you select a category, bored applies the change to its current channels.
+Turn off commands in `#chat` with `state:on`. Choose a category to apply the change to every channel currently in it.
+
+```text
+/ignore channel channel:#chat state:on
+/ignore list
+```
+
+![The ignore list shows both @vanity and #chat.](/discord-ignore-list.png)
+
+Use `/ignore channel channel:#chat state:off` to allow commands again. Rules for individual commands still apply.
 
 ## Clear completed commands
 

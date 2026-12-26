@@ -7,17 +7,20 @@ icon: user-group
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-bored gives new arrivals the **Everyone** roles plus any roles you set for their account type.
+Everyone gets the roles in `/autorole list` when they join. You can also give people and bots their own extra roles.
 
-You need **Manage Server** and **Manage Roles**. Move bored’s highest role above each role you want it to assign.
+You need **Manage Server** and **Manage Roles**. Move bored's highest role above each role you want it to assign.
 
 ## Everyone (Humans & Bots)
+
+For example, give everyone `@Visitor` and `@Community`. Run the add command once per role.
 
 <Tabs items={["Add", "Remove", "List", "Reset"]}>
   <Tab>
 
 ```text
-/autorole add role:<role>
+/autorole add role:@Visitor
+/autorole add role:@Community
 ```
 
   </Tab>
@@ -44,9 +47,13 @@ You need **Manage Server** and **Manage Roles**. Move bored’s highest role abo
   </Tab>
 </Tabs>
 
+![The general autorole list includes @Visitor and @Community.](/discord-autorole-everyone.png)
+
+`/autorole reset` clears this list. It leaves the human and bot lists alone.
+
 ## Human members only
 
-Here, new members get `@Member` and `@New here`. Bots skip both roles.
+New members also get `@Member` and `@New here`. Bots skip both.
 
 <Tabs items={["Add", "Remove", "List", "Reset"]}>
   <Tab>
@@ -80,7 +87,7 @@ Here, new members get `@Member` and `@New here`. Bots skip both roles.
   </Tab>
 </Tabs>
 
-Check the result with `/autorole humans list`. Roles assigned to everyone appear separately in `/autorole list`.
+Use `/autorole humans list` to check the extra roles.
 
 ![zorex checks the two human autoroles, Member and New here.](/discord-human-roles.png)
 
@@ -92,10 +99,8 @@ Give new bots their own role, such as `@Bots`.
   <Tab>
 
 ```text
-/autorole bots add role:<role>
+/autorole bots add role:@Bots
 ```
-
-Example: `/autorole bots add role:@Bots`
 
 ![bored confirms that new bots will get @Bots.](/discord-autorole-bots-add.png)
 

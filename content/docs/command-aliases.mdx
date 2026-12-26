@@ -18,7 +18,7 @@ Type `@bored m10 @vanity` to time out vanity for 10 minutes. bored replaces `{0}
 ![bored saves m10 as a ten-minute timeout with a placeholder for the member.](/discord-alias-added.png)
 
 <Callout title="How to run an alias">
-Aliases don’t appear in the slash menu. Prefixes like `,` still work for now. Once we remove them, you’ll need to mention bored to run an alias.
+Aliases don't appear in the slash menu. Prefixes like `,` still work for now. Once we remove them, you'll need to mention bored to run an alias.
 </Callout>
 
 ### Delete the trigger message
@@ -29,11 +29,13 @@ Add `--delete` at the end to delete the message that ran the alias.
 /alias add shortcut:clean command:purge 50 --delete
 ```
 
-Use `/alias deletetrigger shortcut:clean` to turn this on or off later.
+Run `/alias view shortcut:clean` to check for the `(delete trigger)` label. Use `/alias deletetrigger shortcut:clean` to turn it on or off.
+
+![The clean alias runs purge 50 and deletes the message that triggered it.](/discord-alias-view-trigger.png)
 
 ## Dynamic argument placeholders
 
-If you save a command without placeholders, bored adds whatever you type after the shortcut to the end of the command.
+Without placeholders, bored adds everything after the shortcut to the end of the command.
 
 | Placeholder | What it takes from `@bored post #chat see you at 8` |
 | --- | --- |
@@ -54,27 +56,30 @@ Put a phrase in double quotes to keep it together as one argument.
 
 ## Manage aliases
 
-Run `/alias manage` to add, view or remove a server alias. Only you can use the menu. Pick a single word that isn’t already a command.
+Run `/alias manage` to add, view or remove a server alias. Only you can use the menu. Pick a single word that isn't already a command.
 
 ![zorex selects pic in the alias menu. The list shows the commands for clean, m10 and pic.](/discord-alias-manage.png)
 
 | Command | What it does |
 | --- | --- |
-| `/alias list` | Lists your server’s shortcuts. |
-| `/alias view shortcut:pic` | Shows the full command. Long scripts open as `alias.txt` or in pages if bored can’t attach files. |
+| `/alias list` | Lists your server's shortcuts. |
+| `/alias view shortcut:pic` | Shows the full command. Long scripts open as `alias.txt` or in pages if bored can't attach files. |
 | `/alias remove shortcut:pic` | Removes one shortcut. For a built-in alias, run it again to turn the alias back on. |
 | `/alias removeall command_name:role` | Removes every server alias for `role`. |
 | `/alias reset` | Removes all server aliases. |
 
 ## Personal aliases
 
-Boosters can save shortcuts across servers without **Manage Server**. Only you can use yours.
+Boosters can use their own shortcuts across servers without **Manage Server**. Only you can run yours.
 
 ```text
 /alias self add shortcut:m10 command:timeout {0} 10m
+/alias self add shortcut:pic command:role {0} Pic-Perms
 /alias self list
-/alias self view shortcut:m10
-/alias self remove shortcut:m10
 ```
+
+![zorex has two personal shortcuts, m10 for a timeout and pic for the Pic-Perms role.](/discord-alias-personal.png)
+
+Check one shortcut with `/alias self view shortcut:m10` or delete it with `/alias self remove shortcut:m10`.
 
 If your shortcut matches a server alias, bored uses yours. Command names always take priority.

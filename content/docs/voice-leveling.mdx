@@ -41,6 +41,8 @@ For a daily graph, try [`/stats chart voice days:7`](/activity-stats#check-one-m
 
 With **Manage Server**, run `/voicelevel enable`. Members earn **10 XP per minute** in voice channels that count toward leveling.
 
+![bored confirms that voice leveling is active.](/discord-voicelevel-enable-result.png)
+
 ## Reward roles
 
 Automatically award roles when members reach specific voice levels.
@@ -63,6 +65,8 @@ Automatically award roles when members reach specific voice levels.
 
   </Tab>
 </Tabs>
+
+![Members earn Voice Legend when they reach voice level 5.](/discord-voicelevel-role-result.png)
 
 ### View & remove reward roles
 
@@ -108,6 +112,8 @@ Backfills voice roles for all active members.
   </Tab>
 </Tabs>
 
+![Stack reward roles is off in the voice leveling settings.](/discord-voicelevel-edit-stacking.png)
+
 ## Channel notifications
 
 You need **Manage Server** to set or clear the channel for voice level-up messages.
@@ -129,7 +135,15 @@ You need **Manage Server** to set or clear the channel for voice level-up messag
   </Tab>
 </Tabs>
 
-Omit the channel parameter to clear the announcement channel.
+Leave `channel` empty to stop posting level-up messages in that channel.
+
+<PreviewSteps labels={["Choose a channel", "Confirmation"]}>
+
+![The Level-up messages form asks for a text channel.](/discord-voicelevel-edit-channel.png)
+
+![bored will send voice level-up messages to #voice-levels.](/discord-voicelevel-channel-result.png)
+
+</PreviewSteps>
 
 ## Ignored channels
 
@@ -151,6 +165,8 @@ Prevent XP gain in AFK or muted voice channels:
 
   </Tab>
 </Tabs>
+
+![Time in afk-voice no longer counts toward voice levels.](/discord-voicelevel-ignore-result.png)
 
 ## Leaderboards & Crownboards
 
@@ -200,6 +216,8 @@ Turn on tracking to count time spent sharing a screen or using a camera.
 ```text
 /voicelevel stream enable
 ```
+
+![bored confirms that screen sharing and camera time now count.](/discord-voicelevel-stream-enable-result.png)
 
 The leaderboard adds both times together. In this example, vanity streamed for 2 hours and 34 minutes and used the camera for 47 minutes.
 

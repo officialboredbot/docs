@@ -7,11 +7,11 @@ icon: key
 
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 
-Fake permissions only affect the checks bored runs when someone uses a command.
+Give staff access to a command in bored without changing what they can do in Discord.
 
 ## How Fake Permissions work
 
-For example, give `@Moderator` the fake permission `ban_members` to let moderators use bored's ban commands. This leaves the role's **Ban Members** permission in Discord unchanged.
+With `ban_members`, `@Moderator` can ban through bored. The role's **Ban Members** setting in Discord stays the same.
 
 <Callout type="warning" title="Who can manage fake permissions?">
 Only the **server owner** or an [AntiNuke admin](/antinuke#add-or-remove-an-admin) with **Manage Server** can make changes. Granting `administrator` lets a role pass almost every permission check in bored. You'll need to confirm it first.
@@ -41,6 +41,8 @@ Use these names in the `permissions` field. Separate multiple names with commas 
 
 ## Add fake permissions
 
+To let `@Moderator` ban and kick, put both permissions in the same command.
+
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
 
@@ -58,7 +60,11 @@ Use these names in the `permissions` field. Separate multiple names with commas 
   </Tab>
 </Tabs>
 
+![bored grants @Moderator both ban_members and kick_members.](/discord-fakepermissions-add.png)
+
 ## Remove fake permissions
+
+To keep the ban permission, remove only `kick_members`.
 
 <Tabs items={["Syntax", "Example"]}>
   <Tab>
@@ -71,7 +77,7 @@ Use these names in the `permissions` field. Separate multiple names with commas 
   <Tab>
 
 ```text
-/settings fakepermissions remove role:@Moderator permissions:ban_members, kick_members
+/settings fakepermissions remove role:@Moderator permissions:kick_members
 ```
 
   </Tab>
@@ -96,13 +102,13 @@ Use these names in the `permissions` field. Separate multiple names with commas 
   </Tab>
 </Tabs>
 
-Leave `role` blank to see every role with fake permissions.
+Leave `role` blank to see every role with fake permissions. Here's the list before removing `kick_members`.
 
 ![@Moderator can ban and kick through bored. @Helpers can manage messages.](/discord-fakepermissions-list.png)
 
 ## Reset all fake permissions
 
-This removes fake permissions from every role in the server.
+bored asks you to confirm before it clears fake permissions from every role.
 
 ```text
 /settings fakepermissions reset

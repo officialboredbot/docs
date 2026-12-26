@@ -1,11 +1,150 @@
 ---
 title: Media Tools
-description: Manipulate images, GIFs, and videos from attachments, URLs, or member avatars.
+description: Caption a photo, convert a clip to a GIF or turn a Discord message into a quote.
 section: Miscellaneous
 icon: photo
 ---
 
-Use an attachment, a public image link or a member's avatar with the media commands below.
+## Edit a message attachment
+
+Right-click a message or press and hold it on mobile, then open **Apps**. If the server has bored, you don’t need to add it to your account.
+
+**Caption Media** adds up to 500 characters above or below the image. Choose a white or black background.
+
+<PreviewSteps labels={["Caption Media", "Result"]}>
+
+![The caption “bro said five minutes” goes at the bottom on a black background.](/discord-media-menu-caption.png)
+
+![A cat stares at the camera with “bro said five minutes” below the photo.](/discord-media-menu-caption-result.png)
+
+</PreviewSteps>
+
+**Edit Media** shows the effects that work with the file. If the message has several attachments, pick one by name.
+
+<PreviewSteps labels={["Photo", "Result", "Video", "Two files"]}>
+
+![Speech bubble is selected in Edit Media.](/discord-media-menu-photo.png)
+
+![A speech bubble points at the cat in the photo.](/discord-media-menu-speechbubble-result.png)
+
+![The video menu offers Reverse, Half speed, Double speed and Save the first frame.](/discord-media-menu-clip.png)
+
+![The second attachment, cat.mp4, is selected for Double speed.](/discord-media-menu-files.png)
+
+</PreviewSteps>
+
+bored posts the result in the same channel. Only you see it if the attachment is a spoiler or you can’t send messages or attach files there.
+
+## Captions and meme templates
+
+Use `/media caption` with an attachment, a public link or a member’s avatar. Type the caption in the form and press **Submit**.
+
+<PreviewSteps labels={["Caption", "Result"]}>
+
+![The Caption form contains the line "you said one more game".](/discord-media-caption-form.png)
+
+![The caption appears in black type above a cat looking at the camera.](/discord-media-caption.png)
+
+</PreviewSteps>
+
+Before you open the form, choose `bottom:True` to put the caption below the photo or `black:True` for a black background.
+
+| Command | What it does |
+| --- | --- |
+| `/media speechbubble member:@vanity flip:True` | Add a speech bubble to vanity's avatar and flip the bubble horizontally. Use `solid` for a white fill, `bottom` to move it or `scale` to change its height. |
+| `/media ahshit member:@zorex` | Use zorex's avatar in the Ah Shit meme. |
+
+## GIF and video conversions
+
+Right-click a message with an image or video, then choose **Apps** and **Convert to GIF**. On mobile, press and hold the message.
+
+For a smaller GIF, attach the clip to `/media gif` and try these settings.
+
+```text
+/media gif width:480 fps:12
+```
+
+`width` sets the maximum width in pixels. Lower `fps` to use fewer frames per second. Add `speed:2` to play the clip twice as fast.
+
+| Command | What it does |
+| --- | --- |
+| `/media speed speed:0.5` | Slow a GIF or video to half speed. |
+| `/media reverse` | Play it backwards. |
+| `/media image frame:1` | Save the first frame of a GIF or video as a PNG. |
+
+## Visual filters and distortion
+
+Choose a filter to see how it changes the same photo.
+
+<PreviewSteps labels={["Pixelate", "Grayscale", "Blur", "Deep fry"]}>
+
+<div>
+
+`/media pixelate strength:20` groups pixels into blocks. Choose a size from 2 to 64.
+
+![The cat photo reduced to 20-pixel blocks.](/discord-media-pixelate.png)
+
+</div>
+
+<div>
+
+`/media grayscale` removes the color.
+
+![The cat photo in black and white.](/discord-media-grayscale.png)
+
+</div>
+
+<div>
+
+`/media blur strength:5` softens the image. Choose a strength from 1 to 20.
+
+![The same photo with the edges softened.](/discord-media-blur.png)
+
+</div>
+
+<div>
+
+`/media deepfry` boosts contrast and saturation.
+
+![The cat photo with stronger colors and contrast.](/discord-media-deepfry.png)
+
+</div>
+
+</PreviewSteps>
+
+Try these on an avatar or replace `member` with an attachment or link.
+
+| Command | What it does |
+| --- | --- |
+| `/media bloom member:@zorex radius:10` | Add a glow. Adjust `brightness` and `sharpness` to change the effect. |
+| `/media invert member:@vanity` | Invert the colors. |
+| `/media magik member:@zorex` | Warp the image. |
+
+## Quote a message
+
+From the **Apps** menu on a message, choose **Quote Message** to turn it into an image. To write your own, run `/quote` and enter the text in the form. You can also paste a Discord message link there.
+
+![A quote from vanity, "one more game", with their avatar.](/discord-quote-sample.png)
+
+## Quote defaults
+
+With **Manage Server**, run `/quotechannel channel:#chat` to send quotes from `/quote` to `#chat`. bored needs **View Channel**, **Send Messages** and **Attach Files** there. **Quote Message** in the Apps menu replies where you used it.
+
+To change the style for `#chat`, enter each setting in the `channel` field. Run the last command to check the result.
+
+```text
+/quotechannel channel:default font Playfair Display
+/quotechannel channel:default light on
+/quotechannel channel:default grayscale off
+/quotechannel channel:default
+```
+
+![Quotes in #chat use Playfair Display, a light background and a color avatar.](/discord-quote-defaults.png)
+
+Use `/quotechannel channel:default gif on` for GIFs. `flip` and `watermark` also take `on` or `off`. Each channel keeps its own settings.
+
+- `/quotechannel channel:default reset` restores the style for the selected channel.
+- `/quotechannel channel:off` sends quotes where you run the command.
 
 ## Website screenshots
 
@@ -21,132 +160,9 @@ Use a public link that is safe to share. The capture service receives the URL, s
 
 bored checks the destination and scans the image before posting. Blocked pages get a plain `no`. If bored can't verify the page or the image, it withholds the screenshot. Automated checks can miss content, so only request pages you trust.
 
-## Captions and meme templates
-
-<Tabs items={["Caption", "Speechbubble", "Ah shit"]}>
-  <Tab>
-
-```text
-/media caption [attachment:<attachment>] [url:<string>] [member:<user>] [bottom:<string>] [black:<string>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/media speechbubble [attachment:<attachment>] [url:<string>] [member:<user>] [solid:<string>] [flip:<string>] [bottom:<string>] [scale:<number>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/media ahshit [attachment:<attachment>] [url:<string>] [member:<user>]
-```
-
-  </Tab>
-</Tabs>
-
-## GIF and video conversions
-
-Right-click a message with an image or video, then choose **Convert to GIF** under **Apps**. On mobile, press and hold the message. Use `/media gif` when you want to set the width, frame rate, or speed.
-
-<Tabs items={["Convert to GIF", "Playback speed", "Reverse"]}>
-  <Tab>
-
-```text
-/media gif [attachment:<attachment>] [url:<string>] [width:<integer>] [fps:<integer>] [speed:<number>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/media speed speed:<number> [attachment:<attachment>] [url:<string>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/media reverse [attachment:<attachment>] [url:<string>]
-```
-
-  </Tab>
-</Tabs>
-
-## Visual filters and distortion
-
-Apply stylistic filters, blurs, color inversions, and liquid distortions.
-
-<Tabs items={["Magik", "Deepfry", "Blur", "Bloom", "Invert", "Pixelate"]}>
-  <Tab>
-
-```text
-/media magik [attachment:<attachment>] [url:<string>] [member:<user>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/media deepfry [attachment:<attachment>] [url:<string>] [member:<user>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/media blur [attachment:<attachment>] [url:<string>] [member:<user>] [strength:<number>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/media bloom [attachment:<attachment>] [url:<string>] [member:<user>] [radius:<integer>] [brightness:<number>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/media invert [attachment:<attachment>] [url:<string>] [member:<user>]
-```
-
-  </Tab>
-  <Tab>
-
-```text
-/media pixelate [attachment:<attachment>] [url:<string>] [member:<user>] [strength:<number>]
-```
-
-  </Tab>
-</Tabs>
-
-## Quote a message
-
-From the **Apps** menu on a message, choose **Quote Message** to turn it into an image. To write your own, run `/quote` and enter the text in the form. You can also paste a Discord message link there.
-
-![A quote from vanity, “one more game”, with their avatar.](/discord-quote-sample.png)
-
-## Quote defaults
-
-With **Manage Server**, use `/quotechannel channel:#quotes` to choose where quotes go. Enter the following values in the `channel` field to check or change the defaults for that destination.
-
-```text
-/quotechannel channel:default
-/quotechannel channel:default font Playfair Display
-/quotechannel channel:default light on
-/quotechannel channel:default grayscale off
-/quotechannel channel:default gif on
-```
-
-`flip` and `watermark` also accept `on` or `off`. Each channel keeps its own settings. Use `/quotechannel channel:default reset` to reset the current channel or `/quotechannel channel:off` to send quotes where the command was run.
-
 ## Reverse image search
 
-Attach an image to `/reverseimage` or paste a public image URL. Choose **Google Lens** or **TinEye** in the private reply. The site you open gets the image link. For Discord files, upload the image directly. Links to messages and private attachments won’t work.
+Attach an image to `/reverseimage` or paste a public image URL. Choose **Google Lens** or **TinEye** in the private reply. The site you open gets the image link. For Discord files, upload the image directly. Links to messages and private attachments won't work.
 
 ![bored offers Google Lens and TinEye in a private reply.](/discord-image-search.png)
 
@@ -165,19 +181,8 @@ To mix two standard emojis, use `/emoji combine first:🥳 second:🤠`. Server 
 
 ## File details
 
-<Tabs items={["Media info", "Direct URL"]}>
-  <Tab>
+Attach a file to `/media info` to check its format, dimensions and size. For videos, bored also tells you whether the clip has audio.
 
-```text
-/media info [attachment:<attachment>] [url:<string>]
-```
+![The cat photo is a 750 by 516 JPEG and takes up 44.5 KB.](/discord-media-details.png)
 
-  </Tab>
-  <Tab>
-
-```text
-/media url [attachment:<attachment>] [url:<string>]
-```
-
-  </Tab>
-</Tabs>
+To get a direct link, attach the file to `/media url`.

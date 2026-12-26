@@ -259,7 +259,11 @@ With **Manage Nicknames**, you can give members of one role the same nickname.
 /massnick cancel
 ```
 
-Confirm the role and nickname before the first change. bored waits **10 seconds** before each edit and checks permissions and role membership again. It skips bots, staff, protected members and forced nicknames. You can't target `@everyone`, managed roles or protected roles. Only one job can run per server. Cancelling stops future edits and leaves completed changes in place.
+Confirm the role and nickname to start. Before each edit, bored waits **10 seconds** and checks permissions and role membership again. Only one job can run per server.
+
+- You can’t target `@everyone`, managed roles or protected roles.
+- bored skips bots, staff, protected members and anyone with a forced nickname.
+- Cancelling stops further edits. Members who already have the new nickname keep it.
 
 ![bored asks to rename up to 18 people with @Members to Snowball, one every ten seconds.](/discord-massnick-confirm.png)
 
@@ -387,6 +391,44 @@ Run `/settings config`. Only you see the panel. Choose **Edit** beside a channel
 ![Roles shows the base, DJ and premium role controls alongside the staff and booster roles.](/discord-settings-roles.png)
 
 ![Preferences shows whether Google SafeSearch and custom Last.fm cards are on.](/discord-settings-preferences.png)
+
+</PreviewSteps>
+
+### Log channels and ban history
+
+Under **General**, choose **Edit** beside **Joins and leaves** to pick a log channel. Use **Ban purge** to set how much message history to delete when you ban someone. Enter `12h` for the last 12 hours or `none` to keep the messages.
+
+<PreviewSteps labels={["Joins and leaves", "Ban purge"]}>
+
+![Choose a text channel for join and leave logs.](/discord-settings-edit-joins.png)
+
+![The Ban purge form has 12h in Delete message history.](/discord-settings-edit-ban-purge.png)
+
+</PreviewSteps>
+
+### Server roles
+
+Under **Roles**, choose **Edit** beside the role you want to change.
+
+<PreviewSteps labels={["Base", "DJ", "Premium"]}>
+
+![Pick the server’s base role.](/discord-settings-edit-base.png)
+
+![Pick a role for DJs.](/discord-settings-edit-dj.png)
+
+![Pick the premium role.](/discord-settings-edit-premium.png)
+
+</PreviewSteps>
+
+### Preferences
+
+Under **Preferences**, select the setting to turn **Google SafeSearch** or **Custom Last.fm cards** on or off.
+
+<PreviewSteps labels={["SafeSearch", "Last.fm cards"]}>
+
+![Google SafeSearch set to On.](/discord-settings-edit-safe-search.png)
+
+![Custom Last.fm cards set to On.](/discord-settings-edit-lastfm.png)
 
 </PreviewSteps>
 

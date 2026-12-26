@@ -5,7 +5,7 @@ section: Miscellaneous
 icon: arrow-path-rounded-square
 ---
 
-Run `/repost` in a server, DM or group chat. Paste one public link into `url`. You can leave the caption in.
+Run `/repost` in a server, DM or group chat. Paste a public link into `url`. If you copied a caption along with the link, you can leave it in.
 
 ```text
 /repost url:https://x.com/NASAGoddard/status/899979090509385728
@@ -13,17 +13,17 @@ Run `/repost` in a server, DM or group chat. Paste one public link into `url`. Y
 
 <PreviewSteps labels={["Video", "Photos", "Text post"]}>
 
-![zorex uses /repost to share NASA Goddard’s video of the Moon’s shadow moving across Earth.](/discord-repost.png)
+![zorex uses /repost to share NASA Goddard's video of the Moon's shadow moving across Earth.](/discord-repost.png)
 
-![Two photos from vanity’s Instagram post appear side by side below the caption.](/discord-repost-photos.png)
+![Two photos from vanity's Instagram post appear side by side below the caption.](/discord-repost-photos.png)
 
-![A short X post with a link to the author’s profile.](/discord-repost-text.png)
+![A short X post with a link to the author's profile.](/discord-repost-text.png)
 
 </PreviewSteps>
 
-In Discord, videos play inline and photos appear together in a gallery. The creator’s handle links to their profile.
+In Discord, videos play inline and photos appear together in a gallery. The creator's handle links to their profile.
 
-If a video is too large for Discord, bored compresses it. If it still won’t fit, bored shares a download link or the original post.
+If a video is too large for Discord, bored compresses it. If it still won't fit, bored shares a download link or the original post.
 
 ## Supported links
 
@@ -50,13 +50,17 @@ If a provider limits requests or won't open a post, bored tells you why it could
 
 ## Repost links automatically
 
-You need **Manage Server** to change these settings. Run `/reposter set setting:on`, then send `bored` followed by the link.
+With **Manage Server**, run `/reposter set setting:on` in `#cmd`. Then type `bored` followed by a public link in `#chat`. The setting applies across the server.
 
 ```text
-bored https://bsky.app/profile/bsky.app/post/3myx7vphq3s2j
+bored https://www.instagram.com/p/DB5z4WptuT1/
 ```
 
-To repost links without typing `bored`, run `/reposter prefix setting:off`.
+To show just the photos and a link to the post, run `/reposter embed setting:off`. Here's the same Instagram post without the caption or counts.
+
+![zorex posts a link after the word bored. The reply shows two photos and a View on Instagram button.](/discord-repost-automatic.png)
+
+To repost links without typing `bored`, run `/reposter prefix setting:off`. If a message also includes text, turn on `/reposter strict setting:on` to match the link.
 
 | Command | What it does |
 | --- | --- |
@@ -67,4 +71,4 @@ To repost links without typing `bored`, run `/reposter prefix setting:off`.
 | `/reposter strict setting:on` | Match links in messages that also contain text. Off by default. |
 | `/reposter delete setting:on` | Delete the original message after a successful repost. Off by default. |
 
-bored reposts one link per message. If you send several links together, bored keeps your message and its previews. You can still use `/repost`.
+bored reposts one link per message. If you send several links together, bored keeps your message and its previews even when `delete` or `suppress` is on. Use `/repost` to share a specific link.

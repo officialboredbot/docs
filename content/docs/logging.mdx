@@ -27,7 +27,9 @@ When someone edits a message, staff can compare **Before** and **After** and fol
 
 ### Set up every event
 
-For a separate text channel per event, use `/logs setup`. Administrators can also choose `/setup system:logs`. Give bored **Manage Channels** and **Manage Roles** to create private channels, plus **View Audit Log** for moderation events. It creates or reuses the `logs` category, hides it from `@everyone` and sets up nine channels. Check that your staff roles can see them.
+Run `/logs setup` to create a text channel for each of the nine events. Administrators can also use `/setup system:logs`.
+
+Give bored **Manage Channels** and **Manage Roles**, plus **View Audit Log** for moderation events. bored creates or reuses the `logs` category and hides it from `@everyone`. Check that your staff roles can see it.
 
 <Callout type="warning" title="Already have a logs category?">
 `/logs setup` changes the destination for every event. It reuses matching channels in that category, renames older ones such as `#voice-logs` to `#voice` and syncs their permissions with the category. To change just one event, [choose a destination](#choose-a-destination) for that event.
@@ -47,11 +49,17 @@ For a separate text channel per event, use `/logs setup`. Administrators can als
 | `voice` | Joins, disconnects and moves between voice channels |
 | `moderation` | Discord audit log entries such as kicks, bans, timeouts and AutoMod actions |
 
-<PreviewSteps labels={["Bulk delete", "Channel rename", "Voice move"]}>
+<PreviewSteps labels={["Delete", "Bulk delete", "New channel", "Rename", "Invite", "Voice"]}>
+
+![The log shows arz deleted “wrong channel my bad” from zorex in #cmd.](/discord-log-message-delete.png)
 
 ![The log reports 14 messages deleted in #chat and includes a bulk-delete.txt file.](/discord-log-bulk-delete.png)
 
+![The channel log records when #clips was created and shows its ID.](/discord-log-channel-create.png)
+
 ![The channel log shows that #videos was renamed to #clips.](/discord-log-channel-edit.png)
+
+![The invite log shows zorex created the boredbot invite.](/discord-log-invite-create.png)
 
 ![The voice log shows zorex moving from lobby to duos.](/discord-log-voice-move.png)
 
