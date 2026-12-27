@@ -5,13 +5,13 @@ section: Miscellaneous
 icon: chart-bar-square
 ---
 
-See who says a word most often. Capitalization doesn’t matter, so `gm` and `GM` count together. bored skips commands and webhook messages.
+See how often someone says a word or who says it most. `gm` and `GM` count together. bored skips commands, webhooks and single letters.
 
 ## Enable tracking
 
-You need **Manage Server**. Turn on tracking to count new messages. Mention bored to include bot messages too.
+You need **Manage Server** to change these settings. Turning tracking off keeps the counts you already have.
 
-<PreviewSteps labels={["Enable tracking", "Include bots"]}>
+<PreviewSteps labels={["Turn on", "Turn off"]}>
 
 <div>
 
@@ -19,23 +19,49 @@ You need **Manage Server**. Turn on tracking to count new messages. Mention bore
 /wordstats enable
 ```
 
-![bored confirms that word tracking is on and starts counting new messages.](/discord-wordstats-enable-result.png)
+![bored starts counting words in new messages.](/discord-wordstats-enable-result.png)
 
 </div>
 
 <div>
 
 ```text
-@bored wordstats bots on
+/wordstats disable
 ```
 
-![zorex mentions bored to include bot messages in word counts.](/discord-wordstats-count-bots.png)
+![bored stops counting and keeps the existing totals.](/discord-wordstats-disable.png)
 
 </div>
 
 </PreviewSteps>
 
-Use `@bored wordstats bots off` to skip bot messages or `/wordstats disable` to stop tracking.
+## Check a member’s count
+
+Mention bored with a word to see your count and the server total. Put a member before the word to check theirs.
+
+<PreviewSteps labels={["Your count", "Another member"]}>
+
+<div>
+
+```text
+@bored wordstats gn
+```
+
+![zorex said gn once out of 81 uses in the server.](/discord-wordstats-self.png)
+
+</div>
+
+<div>
+
+```text
+@bored wordstats @vanity bored
+```
+
+![vanity said bored 31 times out of 91 uses in the server.](/discord-wordstats-member.png)
+
+</div>
+
+</PreviewSteps>
 
 ## Word leaderboard
 
@@ -65,35 +91,86 @@ Check a single word or separate up to ten words with commas. For `gm,gn`, the le
 
 </PreviewSteps>
 
+The leaderboard shows up to 25 members, ten per page. Add `page:2` to start at rank 11.
+
+## Bot messages
+
+Bot messages are off by default. Webhooks never count.
+
+<PreviewSteps labels={["Include bots", "Skip bots"]}>
+
+<div>
+
+```text
+/wordstats bots enabled:True
+```
+
+![Bot messages count toward word stats.](/discord-wordstats-count-bots.png)
+
+</div>
+
+<div>
+
+```text
+/wordstats bots enabled:False
+```
+
+![bored skips messages from bots.](/discord-wordstats-skip-bots.png)
+
+</div>
+
+</PreviewSteps>
+
 ## Channel filtering
 
-Use `ignore` to skip a text channel or `whitelist` to choose where to count words.
+Ignore a channel to skip it and its threads.
 
-<Tabs items={["Ignore", "Whitelist"]}>
-  <Tab>
+<PreviewSteps labels={["Ignore #cmd", "Undo"]}>
+
+<div>
 
 ```text
 /wordstats ignore action:add channel:#cmd
-/wordstats ignore action:remove channel:#cmd
 ```
-
-  </Tab>
-  <Tab>
-
-```text
-/wordstats whitelist action:add channel:#chat
-/wordstats whitelist action:remove channel:#chat
-```
-
-  </Tab>
-</Tabs>
-
-If `#chat` is the only channel on the whitelist, bored counts words only there.
-
-<PreviewSteps labels={["Ignore #cmd", "Only #chat"]}>
 
 ![bored skips #cmd when counting words.](/discord-wordstats-ignore-result.png)
 
-![bored confirms that word tracking is allowed in #chat.](/discord-wordstats-whitelist.png)
+</div>
+
+<div>
+
+```text
+/wordstats ignore action:remove channel:#cmd
+```
+
+![bored removes #cmd from the ignored channels.](/discord-wordstats-ignore-remove.png)
+
+</div>
+
+</PreviewSteps>
+
+To count words only in `#chat` and its threads, add it to the whitelist. If you ignore a channel too, the ignore rule wins.
+
+<PreviewSteps labels={["Only #chat", "Undo"]}>
+
+<div>
+
+```text
+/wordstats whitelist action:add channel:#chat
+```
+
+![bored allows word tracking in #chat.](/discord-wordstats-whitelist.png)
+
+</div>
+
+<div>
+
+```text
+/wordstats whitelist action:remove channel:#chat
+```
+
+![bored removes #chat from the whitelist.](/discord-wordstats-whitelist-remove.png)
+
+</div>
 
 </PreviewSteps>
